@@ -1,3 +1,10 @@
+## v4.1.1-vivo-iqoo-ios (41001) — Sửa lỗi nhận diện PMIC Voter (DCHG_FCC)
+
+- **Sửa lỗi máy vivo/iQOO Snapdragon (như iQOO Z9 Turbo V2352A) bị nhận nhầm sang VFCS sysfs khi chưa cắm sạc**:
+  - Sửa bộ phân tích `status` trong `vivo_hal.sh` không bắt nhầm mã lỗi âm `v=-22` (`-EINVAL`) khi rút sạc thành miền phần trăm (`<500`), đồng thời luôn giữ ưu tiên `DCHG_FCC` và kiểm tra file trực tiếp thay vì `stat -L`.
+  - Cứng hóa `_dbg_mount()` thử đầy đủ cú pháp cả `busybox` lẫn `toybox` (`--make-rprivate`, `-o rprivate`, `-o private`) trong mount namespace riêng.
+- **Sửa nhãn hiển thị trên WebUI**: huy hiệu kênh VFCS tự phân biệt theo SoC (**`Dimensity VFCS`** trên chip Dimensity, **`VFCS FlashCharge`** trên Snapdragon) và hiển thị gọn tên kênh `fchg_fcc_ma` / `DCHG_FCC` trên 1 dòng.
+
 ## v4.1-vivo-iqoo-ios (41000) — vivo & iQOO OriginOS Edition
 
 - **Tối ưu chuyên biệt cho toàn bộ hệ sinh thái vivo & iQOO (OriginOS / FuntouchOS)** với lớp **vivo/iQOO HAL (`core/bin/vivo_hal.sh`)**:

@@ -1,7 +1,7 @@
 id=v2352a_charge_boost
 name=vivo / iQOO OriginOS Charge Boost [iOS 18 UI · VI/EN/RU/ZH]
-version=4.1-vivo-iqoo-ios
-versionCode=41000
+version=4.1.1-vivo-iqoo-ios
+versionCode=41001
 author=huyzxr (Huy)
 updateJson=https://raw.githubusercontent.com/huyzxr/v2352a-charge-boost-vi/main/update.json
 description=Module tăng tốc sạc chuyên biệt cho toàn bộ thiết bị vivo & iQOO (OriginOS / FuntouchOS — Snapdragon & Dimensity) bởi huyzxr · Tự động đọc Device Tree từng máy & móc đúng kênh FlashCharge (PMIC Voter / VFCS Sysfs / CMS / PSY) · Hỗ trợ 1S & 2S Dual-Cell · Giao diện iOS 18 Liquid Glass · 4 ngôn ngữ (VI/EN/RU/ZH) · Sạch 100% Play Integrity. GitHub: https://github.com/huyzxr/v2352a-charge-boost-vi
@@ -10,6 +10,11 @@ description=Module tăng tốc sạc chuyên biệt cho toàn bộ thiết bị 
 · Tác giả: huyzxr (Huy)
 · GitHub: https://github.com/huyzxr/v2352a-charge-boost-vi
 · Trang Web & Xem trước UI: https://huyzxr.github.io/v2352a-charge-boost-vi/
+
+【v4.1.1-vivo-iqoo-ios: Sửa nhận diện DCHG_FCC khi rút sạc & nhãn VFCS thông minh】
+· Sửa lỗi _v_probe_votable() bắt nhầm mã lỗi âm (-22) trên DCHG_FCC khi chưa cắm sạc khiến máy Snapdragon bị lùi sang VFCS sysfs.
+· Cứng hóa _dbg_mount() cho cả busybox lẫn toybox mount (--make-rprivate / -o rprivate) để cô lập debugfs ổn định hơn.
+· Huy hiệu VFCS tự phân biệt theo SoC (Dimensity VFCS trên chip Dimensity, VFCS FlashCharge trên Snapdragon) và rút gọn tên kênh fchg_fcc_ma không bị xuống dòng xấu.
 
 【v4.1-vivo-iqoo-ios: Chuyên biệt toàn dòng vivo & iQOO (OriginOS / FuntouchOS)】
 · Bổ sung lớp vivo / iQOO HAL chuyên sâu (core/bin/vivo_hal.sh) tự động nhận diện từng dòng máy vivo/iQOO:

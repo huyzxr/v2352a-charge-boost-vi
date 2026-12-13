@@ -8,7 +8,7 @@
     <img src="https://img.shields.io/badge/Live%20Showcase-huyzxr.github.io-007AFF?style=for-the-badge&logo=apple&logoColor=white" alt="Live Website"/>
   </a>
   <a href="https://github.com/huyzxr/v2352a-charge-boost-vi/releases/latest">
-    <img src="https://img.shields.io/badge/Release-v4.1--vivo--iqoo--ios-34C759?style=for-the-badge&logo=github&logoColor=white" alt="Latest Release"/>
+    <img src="https://img.shields.io/badge/Release-v4.1.1--vivo--iqoo--ios-34C759?style=for-the-badge&logo=github&logoColor=white" alt="Latest Release"/>
   </a>
   <img src="https://img.shields.io/badge/OS-OriginOS%20%2F%20FuntouchOS-415FFF?style=for-the-badge" alt="OriginOS"/>
   <img src="https://img.shields.io/badge/Play%20Integrity-Clean-30D158?style=for-the-badge&logo=googleplay&logoColor=white" alt="Play Integrity Clean"/>
@@ -24,7 +24,7 @@
 </p>
 
 <p>
-  <a href="https://github.com/huyzxr/v2352a-charge-boost-vi/releases/latest/download/vivo_iqoo_charge_boost_v4.1_ios.zip"><b>⬇️ Tải bản vivo / iQOO v4.1 (.zip)</b></a>
+  <a href="https://github.com/huyzxr/v2352a-charge-boost-vi/releases/latest/download/vivo_iqoo_charge_boost_v4.1.1_ios.zip"><b>⬇️ Tải bản vivo / iQOO v4.1.1 (.zip)</b></a>
   &nbsp;·&nbsp;
   <a href="https://huyzxr.github.io/v2352a-charge-boost-vi/"><b>🌐 Trang chủ &amp; Dùng thử 5 máy vivo/iQOO</b></a>
   &nbsp;·&nbsp;
@@ -61,7 +61,7 @@ Vì toàn bộ máy **vivo & iQOO** dùng chung nền tảng **OriginOS / Funtou
 
 ## 📦 Cài đặt
 
-1. Tải tệp **[`vivo_iqoo_charge_boost_v4.1_ios.zip`](https://github.com/huyzxr/v2352a-charge-boost-vi/releases/latest/download/vivo_iqoo_charge_boost_v4.1_ios.zip)** (hoặc bấm Cập nhật trực tiếp qua `updateJson`).
+1. Tải tệp **[`vivo_iqoo_charge_boost_v4.1.1_ios.zip`](https://github.com/huyzxr/v2352a-charge-boost-vi/releases/latest/download/vivo_iqoo_charge_boost_v4.1.1_ios.zip)** (hoặc bấm Cập nhật trực tiếp qua `updateJson`).
 2. Flash trong **KernelSU / SukiSU / APatch / Magisk** — màn hình cài đặt sẽ in ngay **Tên máy · OriginOS · SoC · Backend · Trần DT** dò được trên máy bạn.
 3. **Khởi động lại máy**.
 4. Mở **WebUI** để chọn chế độ sạc (**Mạnh / Êm dịu / Nguyên bản**), ngưỡng nhiệt, mức pin dừng và ngôn ngữ (**VI / EN / RU / ZH**).

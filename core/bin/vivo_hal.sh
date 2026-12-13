@@ -30,6 +30,7 @@ VIVO_CAN_WRITE=0
 VIVO_WROTE=0
 VIVO_LAST_WANT=""
 VIVO_WHY=""
+VIVO_VOT_DIAG=""
 VIVO_IDLE_ZERO=0
 
 VIVO_BRAND=""
@@ -310,12 +311,12 @@ vivo_detect_device() {
 
 # ---- Qualcomm PMIC Votable Domain Analyzer (vivo / iQOO Snapdragon) ----
 # Strictly rejects percentage/multiplier voters (< 500, e.g. USER_IBAT=120)
+# Never rejects DCHG_FCC on vivo/iQOO, and never misparses negative -22 (-EINVAL)
 _v_probe_votable() {
 	local _vroot="$1" _name="$2" _d _st _res _live _val _scale _unit _ma
 	_d="$_vroot/$_name"
 	[ -d "$_d" ] || return 1
-	_v_node_writable "$_d/force_active" || return 1
-	_v_node_writable "$_d/force_val" || return 1
+	[ -f "$_d/force_active" ] && [ -f "$_d/force_val" ] || return 1
 
 	_st=""
 	[ -r "$_d/status" ] && _st=$(cat "$_d/status" 2>/dev/null)
@@ -326,16 +327,22 @@ _v_probe_votable() {
 			{
 				line = $0
 				if (index(line, "DEBUG_FORCE") > 0) next
+				# Ignore negative kernel errno values like v=-22 or val=-22
 				val = -1
-				if (match(line, /v=[0-9]+/)) {
-					val = substr(line, RSTART+2, RLENGTH-2) + 0
-				} else if (match(line, /val=[0-9]+/)) {
-					val = substr(line, RSTART+4, RLENGTH-4) + 0
+				if (match(line, /(^|[^a-zA-Z0-9_])v=-?[0-9]+/)) {
+					s = substr(line, RSTART, RLENGTH)
+					sub(/^.*v=/, "", s)
+					val = s + 0
+				} else if (match(line, /(^|[^a-zA-Z0-9_])val=-?[0-9]+/)) {
+					s = substr(line, RSTART, RLENGTH)
+					sub(/^.*val=/, "", s)
+					val = s + 0
+				} else if (tolower(line) ~ /effective/ && match(line, /(:[ \t]*|now[ \t]+)-?[0-9]+/)) {
+					s = substr(line, RSTART, RLENGTH)
+					sub(/^[^0-9-]*/, "", s)
+					val = s + 0
 				}
 				if (tolower(line) ~ /effective/) {
-					if (val <= 0 && match(line, /[0-9]+/)) {
-						val = substr(line, RSTART, RLENGTH) + 0
-					}
 					if (val > 0 && eff == 0) eff = val
 					next
 				}
@@ -364,7 +371,8 @@ _v_probe_votable() {
 	case "$_live" in ''|*[!0-9]*) _live=0 ;; esac
 
 	# Reject percentage/multiplier domain voters (e.g. vivo USER_IBAT=61..135)
-	if [ "$_val" -gt 0 ] && [ "$_val" -lt 500 ]; then
+	# Exception: DCHG_FCC is always the official mA current votable on vivo/iQOO
+	if [ "$_name" != "DCHG_FCC" ] && [ "$_val" -gt 0 ] && [ "$_val" -lt 500 ]; then
 		return 1
 	fi
 
@@ -417,16 +425,18 @@ vivo_probe_backend() {
 
 	# 1. vivo / iQOO Snapdragon PMIC Voter (highest priority — avoids protocol renegotiation!)
 	_vroot="$_s/sys/kernel/debug/pmic-votable"
+	VIVO_VOT_DIAG="mntns=${_VFCS_MNTNS:-0}"
 	if [ -z "$_s" ] && [ ! -d "$_vroot" ] && command -v _dbg_mount >/dev/null 2>&1; then
 		_dbg_mount
+		VIVO_VOT_DIAG="${VIVO_VOT_DIAG} dbg_rc=$?"
 	fi
 	if [ -d "$_vroot" ]; then
+		VIVO_VOT_DIAG="${VIVO_VOT_DIAG} vroot=1"
 		for _t in DCHG_FCC FCC MAIN_FCC CP_FCC USER_FCC USER_IBAT USER_IBUS USB_ICL; do
 			_info=$(_v_probe_votable "$_vroot" "$_t") || continue
 			_live="${_info%%|*}"; _info="${_info#*|}"
 			_sc="${_info%%|*}";   _info="${_info#*|}"
 			_unit="${_info%%|*}"; _ma="${_info#*|}"
-			# Always prefer DCHG_FCC if present & valid on vivo Snapdragon
 			if [ "$_t" = "DCHG_FCC" ]; then
 				_best_t="$_t"; _best_sc="$_sc"; _best_u="$_unit"; _best_ma="$_ma"
 				break
@@ -449,16 +459,19 @@ vivo_probe_backend() {
 			VIVO_CAN_WRITE=1
 			return 0
 		fi
+		VIVO_VOT_DIAG="${VIVO_VOT_DIAG} match=0"
+	else
+		VIVO_VOT_DIAG="${VIVO_VOT_DIAG} vroot=0"
 	fi
 
-	# 2. vivo / iQOO Dimensity / MediaTek VFCS Sysfs (/sys/class/vfcs_class/fchg_fcc_ma)
+	# 2. vivo / iQOO VFCS FlashCharge Sysfs (/sys/class/vfcs_class/fchg_fcc_ma)
 	_p="$_s/sys/class/vfcs_class/fchg_fcc_ma"
 	if _v_node_writable "$_p"; then
 		VIVO_BACKEND="vivo_vfcs"
 		VIVO_NODE="$_p"
 		VIVO_UNIT="mA"
 		VIVO_SCALE=1
-		VIVO_CHANNEL="vfcs_class/fchg_fcc_ma"
+		VIVO_CHANNEL="fchg_fcc_ma"
 		VIVO_CAN_WRITE=1
 		return 0
 	fi
@@ -788,6 +801,7 @@ vivo_hwinfo() {
 	echo "Can Write   : $VIVO_CAN_WRITE"
 	echo "HW Cap (mA) : $VIVO_HW_CAP_MA (src=$VIVO_HW_CAP_SRC, est=${VIVO_EST_W}W)"
 	echo "Presets (mA): $VIVO_VALID_CURRENTS"
+	[ -n "$VIVO_VOT_DIAG" ] && echo "Voter Diag  : $VIVO_VOT_DIAG"
 	[ -n "$VIVO_WHY" ] && echo "Note        : $VIVO_WHY"
 	return 0
 }

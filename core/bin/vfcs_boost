@@ -11,9 +11,10 @@ if [ "${_VFCS_MNTNS:-0}" != "1" ] && [ ! -d /sys/kernel/debug/pmic-votable ]; th
 		__alive|table|cells|probe) ;;
 		*)
 			_vfcs_bb=""
-			for _b in /data/adb/ksu/bin/busybox /data/adb/ap/bin/busybox /data/adb/magisk/busybox; do
+			for _b in /data/adb/ksu/bin/busybox /data/adb/ap/bin/busybox /data/adb/magisk/busybox /sbin/busybox; do
 				[ -x "$_b" ] && { _vfcs_bb="$_b"; break; }
 			done
+			[ -n "$_vfcs_bb" ] || _vfcs_bb=$(command -v busybox 2>/dev/null)
 			if [ -n "$_vfcs_bb" ] && "$_vfcs_bb" unshare -m true 2>/dev/null; then
 				export _VFCS_MNTNS=1
 				exec "$_vfcs_bb" unshare -m /system/bin/sh "$0" "$@"
@@ -45,30 +46,40 @@ _dbg_mount() {
 	[ -d /sys/kernel/debug/pmic-votable ] && return 0
 	[ "${_VFCS_MNTNS:-0}" = "1" ] || return 1
 	local _bb="" _b _ns1 _nss
-	for _b in /data/adb/ksu/bin/busybox /data/adb/ap/bin/busybox /data/adb/magisk/busybox; do
+	for _b in /data/adb/ksu/bin/busybox /data/adb/ap/bin/busybox /data/adb/magisk/busybox /sbin/busybox; do
 		[ -x "$_b" ] && { _bb="$_b"; break; }
 	done
-	if [ -n "$_bb" ]; then
-		"$_bb" mount --make-rprivate / 2>/dev/null || "$_bb" mount --make-private /sys 2>/dev/null
-	else
-		mount --make-rprivate / 2>/dev/null || mount --make-private /sys 2>/dev/null || mount -o rprivate / 2>/dev/null
-	fi
+	[ -n "$_bb" ] || _bb=$(command -v busybox 2>/dev/null)
 	_ns1=$(readlink /proc/1/ns/mnt 2>/dev/null)
 	_nss=$(readlink /proc/self/ns/mnt 2>/dev/null)
 	if [ -n "$_ns1" ] && [ -n "$_nss" ] && [ "$_ns1" = "$_nss" ]; then
 		return 1
 	fi
+	# Make / and /sys private inside our isolated namespace (try both busybox and toybox syntax)
 	if _sys_is_shared; then
 		if [ -n "$_bb" ]; then
-			"$_bb" mount --make-rprivate /sys 2>/dev/null
-		else
-			mount --make-rprivate /sys 2>/dev/null || mount --make-private /sys 2>/dev/null
+			"$_bb" mount --make-rprivate / 2>/dev/null || \
+			"$_bb" mount --make-private /sys 2>/dev/null || \
+			"$_bb" mount -o rprivate / 2>/dev/null || \
+			"$_bb" mount -o private /sys 2>/dev/null
 		fi
+	fi
+	if _sys_is_shared; then
+		mount --make-rprivate / 2>/dev/null || \
+		mount --make-rprivate /sys 2>/dev/null || \
+		mount --make-private /sys 2>/dev/null || \
+		mount -o rprivate / 2>/dev/null || \
+		mount -o private /sys 2>/dev/null
 	fi
 	if _sys_is_shared; then
 		return 1
 	fi
-	mount -t debugfs none /sys/kernel/debug 2>/dev/null
+	if [ -n "$_bb" ]; then
+		"$_bb" mount -t debugfs none /sys/kernel/debug 2>/dev/null || \
+		mount -t debugfs none /sys/kernel/debug 2>/dev/null
+	else
+		mount -t debugfs none /sys/kernel/debug 2>/dev/null
+	fi
 }
 
 # ---- vivo / iQOO OriginOS Hardware Adapter Layer (v4.1) ----
