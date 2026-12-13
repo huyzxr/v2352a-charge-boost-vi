@@ -1,3 +1,14 @@
+## v4.3-z9turbo-80w (43000) — Mở khóa Turbo 80W & 3 Cấu hình Nhiệt độ Pin
+
+- **Giải quyết triệt để tình trạng bóp dòng sớm ở 41–42°C**: thay vì khóa cứng ngưỡng nhiệt pin ở `40.5 / 41.0 / 42.0 / 43.0°C`, thêm 3 cấu hình nhiệt độ pin tùy chọn ngay trong WebUI (`BATT_THERM_PROF`):
+  - **An toàn (Gốc):** `40.5–43.0°C` (`CAP_A=9720 mA`, `CAP_B=5765 mA`)
+  - **Turbo 80W (Mặc định mới):** `45.0–49.5°C` (`CAP_A=13500 mA`, `CAP_B=10500 mA`, hồi ở `43.5°C`)
+  - **Sò lạnh / Tối đa:** `47.5–51.0°C` (`CAP_A=14100 mA`, `CAP_B=11720 mA`, hồi ở `45.5°C`)
+- **Mở lại nút Ép xung trần dòng (`CAL_OC`) ngay trên WebUI & nâng trần lên `17500 mA`**: hỗ trợ kéo công suất đầu vào sát **75–80W** trên iQOO Z9 Turbo khi pin thấp (<50%) với củ & cáp FlashCharge 80W zin, đồng thời hiển thị thêm nút chọn nhanh `15600 / 16500 / 17500 mA` trong bảng phân đoạn SOC.
+- **Thẻ Preset 1 chạm `Chế độ Turbo 80W`** trên tab **Sạc** (`vfcs_boost turbo80 on|off`): 1 chạm tự bật Mạnh + Ép xung `17500 mA` + Nhiệt pin Turbo `45–49.5°C` + Mức dừng `95%` (và 1 chạm quay về chuẩn DT `14100 mA` bất kỳ lúc nào).
+- **Vá lỗi tiềm ẩn trong `set_cal()`**: nạp `load_profile` trước khi kiểm tra `cal_max`, khắc phục lỗi không lưu được dòng phân đoạn > `14100 mA` khi đang bật `CAL_OC=1`.
+- **Giữ trọn 100% Play Integrity Clean** (`0` mount `/system`, `debugfs` cô lập trong `unshare -m`) và giao diện iOS 18 Liquid Glass 4 ngôn ngữ (`VI` / `EN` / `RU` / `ZH`).
+
 ## v4.2-z9turbo-ios (42000) — Bản thuần iQOO Z9 Turbo (V2352A)
 
 - **Quay về lõi thuần tối ưu riêng 100% cho iQOO Z9 Turbo (`V2352A · Snapdragon 8s Gen 3`)**: loại bỏ hoàn toàn lớp trung gian đa máy để đảm bảo hiệu quả sạc tối đa, phản hồi nhanh, không bị lùi kênh và khớp chuẩn gốc `DCHG_FCC` + trần Device Tree `14100 mA`.

@@ -58,6 +58,7 @@ _dbg_mount() {
 	if _sys_is_shared; then
 		if [ -n "$_bb" ]; then
 			"$_bb" mount --make-rprivate / 2>/dev/null || \
+			"$_bb" mount --make-rprivate /sys 2>/dev/null || \
 			"$_bb" mount --make-private /sys 2>/dev/null || \
 			"$_bb" mount -o rprivate / 2>/dev/null || \
 			"$_bb" mount -o private /sys 2>/dev/null
@@ -154,25 +155,26 @@ TB_CAP_B=750
 TB_RELEASE=790
 TB_RECOVER=600
 
-TC_WARN=405
-TC_CAP_A=410
-TC_CAP_B=420
-TC_RELEASE=430
-TC_RECOVER=390
+TC_WARN=450
+TC_CAP_A=465
+TC_CAP_B=480
+TC_RELEASE=495
+TC_RECOVER=435
 
-# 电池侧阈值的出厂副本：温控开关切换时用来复原。
-#   为什么需要副本：therm_sync 会把 TC_* 推到 9999 来"关掉"这一路，
-#   再次开启时必须能恢复原值；直接硬编码会导致两处常量不一致。
+# Cấu hình nhiệt độ pin (0=An toàn gốc 40.5-43C, 1=Turbo 80W 45-49.5C, 2=Tối đa/Sò lạnh 47.5-51C)
+BATT_THERM_PROF=1
+
+# Bản gốc ngưỡng nhiệt độ pin (mức An toàn 0)
 TC_WARN_F=405
 TC_CAP_A_F=410
 TC_CAP_B_F=420
 TC_RELEASE_F=430
 TC_RECOVER_F=390
 
-TEMP_RECOVER_SEC=20
+TEMP_RECOVER_SEC=15
 
-CAP_A=9720
-CAP_B=5765
+CAP_A=13500
+CAP_B=10500
 
 TEMP_WARN=$TB_WARN
 TEMP_CAP_A=$TB_CAP_A
@@ -389,8 +391,8 @@ VALID_CURRENTS="4765 5765 7720 9720 11720 14100"
 #
 #   【想要 80W 就必须开它】14100mA × 4.45V = 62.7W 电池侧 ≈ 70W 输入侧；
 #   15600mA × 4.45V = 69.4W 电池侧 ≈ 77W 输入侧（按 90% 效率）。
-CAL_OC=0                 # Công tắc ép xung dòng: 0=dùng giá trị DT máy, 1=cho phép đến CAL_OC_MAX
-CAL_OC_MAX=15600         # Dòng tối đa khi bật ép xung dòng
+CAL_OC=0                 # Công tắc ép xung dòng: 0=dùng giá trị DT máy (14100), 1=mở khóa Turbo 80W đến CAL_OC_MAX
+CAL_OC_MAX=17500         # Dòng tối đa khi bật ép xung dòng Turbo 80W (iQOO Z9 Turbo 11V/7.3A)
 # ★ v3515：兜底值也改成本机 14100（原来是 15600）。
 #   兜底只在「DT 完全读不到」时触发；此时没有任何本机依据，
 #   取本机标定值 14100 比取外来 15600 更保守。
@@ -638,11 +640,18 @@ PLF_CAL_OC="0"
 PLF_LOG_EN="1"
 PLF_SAFE_EN="1"
 PLF_THERM_EN="1"
+PLF_BATT_THERM="1"
 prof_live_flags() {
-	PLF_CAL_OC="0"; PLF_LOG_EN="1"; PLF_SAFE_EN="1"; PLF_THERM_EN="1"
+	PLF_CAL_OC="0"; PLF_LOG_EN="1"; PLF_SAFE_EN="1"; PLF_THERM_EN="1"; PLF_BATT_THERM="1"
 	[ -f "$PROFILE_FILE" ] || return 0
 	local _k _v
 	while IFS='=' read -r _k _v; do
+		case "$_k" in
+			BATT_THERM_PROF)
+				case "$_v" in 0|1|2) PLF_BATT_THERM="$_v" ;; esac
+				continue
+				;;
+		esac
 		case "$_v" in 0|1) ;; *) continue ;; esac
 		case "$_k" in
 			CAL_OC)   PLF_CAL_OC="$_v" ;;
@@ -1943,9 +1952,25 @@ therm_sync() {
 		TC_RECOVER=9999
 		VT_T1=9999; VT_T2=9999; VT_T3=9999; VT_T4=9999; VT_T5=9999
 	else
-		# 电池侧恢复出厂阈值（不随用户填的板级线变化）
-		TC_WARN=$TC_WARN_F; TC_CAP_A=$TC_CAP_A_F; TC_CAP_B=$TC_CAP_B_F
-		TC_RELEASE=$TC_RELEASE_F; TC_RECOVER=$TC_RECOVER_F
+		# Cấu hình ngưỡng nhiệt độ pin theo BATT_THERM_PROF (0=An toàn, 1=Turbo 80W, 2=Tối đa/Sò lạnh)
+		case "$BATT_THERM_PROF" in
+			0)
+				TC_WARN=$TC_WARN_F; TC_CAP_A=$TC_CAP_A_F; TC_CAP_B=$TC_CAP_B_F
+				TC_RELEASE=$TC_RELEASE_F; TC_RECOVER=$TC_RECOVER_F
+				CAP_A=9720; CAP_B=5765
+				;;
+			2)
+				TC_WARN=475; TC_CAP_A=490; TC_CAP_B=500
+				TC_RELEASE=510; TC_RECOVER=455
+				CAP_A=14100; CAP_B=11720
+				;;
+			*)
+				BATT_THERM_PROF=1
+				TC_WARN=450; TC_CAP_A=465; TC_CAP_B=480
+				TC_RELEASE=495; TC_RECOVER=435
+				CAP_A=13500; CAP_B=10500
+				;;
+		esac
 		# 板级状态机：START ~ STOP 三等分（降档A/降档B）
 		d=$(( (e - s) / 3 ))
 		[ "$d" -lt 1 ] && d=1
@@ -2545,8 +2570,9 @@ load_profile() {
 			''|*[!0-9]*) continue ;;
 		esac
 		case "$k" in
-			THERM_EN)    case "$v" in 0|1) THERM_EN=$v ;; esac ;;
-			THERM_START) THERM_START=$v ;;
+			THERM_EN)        case "$v" in 0|1) THERM_EN=$v ;; esac ;;
+			BATT_THERM_PROF) case "$v" in 0|1|2) BATT_THERM_PROF=$v ;; esac ;;
+			THERM_START)     THERM_START=$v ;;
 			THERM_STOP)  THERM_STOP=$v  ;;
 			SAFE_EN)     case "$v" in 0|1) SAFE_EN=$v ;; esac ;;
 			SAFE_CAP)    SAFE_CAP=$v    ;;
@@ -3233,7 +3259,7 @@ profile_fingerprint() {
 			ACTIVE|\
 			I_LOW|I_MID|I_PEAK|I_MID2|I_LOW2|\
 			VOTE_MODE|VOTE_IBAT|VOTE_T1|VOTE_T2|VOTE_T3|VOTE_T4|VOTE_T5|\
-			THERM_EN|THERM_START|THERM_STOP|SAFE_EN|SAFE_CAP|\
+			THERM_EN|BATT_THERM_PROF|THERM_START|THERM_STOP|SAFE_EN|SAFE_CAP|\
 			CAL_OC|LOG_EN|SOC_STOP)
 				fp="$fp$k=$v;"
 				;;
@@ -3261,7 +3287,7 @@ profile_fingerprint_fast() {
 			ACTIVE|\
 			I_LOW|I_MID|I_PEAK|I_MID2|I_LOW2|\
 			VOTE_MODE|VOTE_IBAT|VOTE_T1|VOTE_T2|VOTE_T3|VOTE_T4|VOTE_T5|\
-			THERM_EN|THERM_START|THERM_STOP|SAFE_EN|SAFE_CAP|\
+			THERM_EN|BATT_THERM_PROF|THERM_START|THERM_STOP|SAFE_EN|SAFE_CAP|\
 			CAL_OC|LOG_EN|SOC_STOP)
 				fp="$fp$k=$v;"
 				;;
@@ -3465,6 +3491,7 @@ save_profile() {
 		echo "VOTE_T4=$VOTE_T4"
 		echo "VOTE_T5=$VOTE_T5"
 		echo "THERM_EN=$THERM_EN"
+		echo "BATT_THERM_PROF=$BATT_THERM_PROF"
 		echo "THERM_START=$THERM_START"
 		echo "THERM_STOP=$THERM_STOP"
 		# ★ v3536：停止介入电量。必须写，否则下次 load_profile 读不到，
@@ -5488,9 +5515,14 @@ emit_json() {
 	#   原因见 _prof_flag() 处的长注释。缓存会导致：
 	#     · status.json 写旧值 → 前端弹回
 	#     · log() 用旧值判断 → 日志开关不生效
-	local _caloc_live
+	local _caloc_live _bprof_live
 	prof_live_flags
 	_caloc_live="$PLF_CAL_OC"
+	_bprof_live="$PLF_BATT_THERM"
+	if [ "$_bprof_live" != "$BATT_THERM_PROF" ]; then
+		BATT_THERM_PROF="$_bprof_live"
+		therm_sync
+	fi
 
 	# 按 live 的 oc 值现算上限（与 cal_max() 同一规则）
 	# ★ v3543：cal_dt_max 内部本来就有 CAL_DT_MAX_CACHE 全局缓存，
@@ -5548,8 +5580,12 @@ emit_json() {
 	_S_vwhy=${_S_vwhy//\\/}
 	_S_why=${_why//\"/}
 	_S_why=${_S_why//\\/}
-	_S_valid=${VALID_CURRENTS//\"/}
-	_S_valid=${_S_valid//\\/}
+	if [ "$_caloc_live" = "1" ]; then
+		_S_valid="4765 5765 7720 9720 11720 14100 15600 16500 17500"
+	else
+		_S_valid=${VALID_CURRENTS//\"/}
+		_S_valid=${_S_valid//\\/}
+	fi
 
 	local _psrc_j="null"
 	case "$_psrc" in in|bat) _psrc_j="\"$_psrc\"" ;; esac
@@ -5564,7 +5600,7 @@ emit_json() {
 	local _j_calmax _j_caldanger _j_caldt _j_calabs _j_caloc _j_calocmax _j_logen
 	local _j_vrmode _j_vribat _j_vt1 _j_vt2 _j_vt3 _j_vt4 _j_vt5
 	local _j_l1 _j_l2 _j_l3 _j_l4 _j_lf
-	local _j_ten _j_tstart _j_tstop _j_warn _j_capa _j_capb _j_rel _j_rec
+	local _j_ten _j_bprof _j_tstart _j_tstop _j_warn _j_capa _j_capb _j_rel _j_rec
 	local _j_tcwarn _j_tccapa _j_tccapb _j_tcrel _j_tcrec
 	local _j_sfen _j_sfcap _j_sfdrop
 	local _j_cwarn _j_ccapa _j_ccapb _j_crel _j_crec _j_capaV _j_capbV
@@ -5629,8 +5665,9 @@ emit_json() {
 	jset "$_L3";         _j_l3=$JR
 	jset "$_L4";         _j_l4=$JR
 	jset "$_LF";         _j_lf=$JR
-	jset "$THERM_EN";    _j_ten=$JR
-	jset "$THERM_START"; _j_tstart=$JR
+	jset "$THERM_EN";        _j_ten=$JR
+	jset "$BATT_THERM_PROF"; _j_bprof=$JR
+	jset "$THERM_START";     _j_tstart=$JR
 	jset "$THERM_STOP";  _j_tstop=$JR
 	jset "$TEMP_WARN";   _j_warn=$JR
 	jset "$TEMP_CAP_A";  _j_capa=$JR
@@ -5696,7 +5733,7 @@ emit_json() {
 	_J="${_J}\"why\":\"${_S_vwhy}\"},"
 	# ---- 温控 / 防掉档 / 设备类别（WebUI 可读写）----
 	#   therm.start/stop 单位 0.1C；safe.cap 单位 mA（0=反应式不静态封顶）
-	_J="${_J}\"therm\":{\"en\":${_j_ten},\"start\":${_j_tstart},\"stop\":${_j_tstop},"
+	_J="${_J}\"therm\":{\"en\":${_j_ten},\"battProf\":${_j_bprof},\"start\":${_j_tstart},\"stop\":${_j_tstop},"
 	_J="${_J}\"warn\":${_j_warn},\"capA\":${_j_capa},\"capB\":${_j_capb},\"release\":${_j_rel},\"recover\":${_j_rec},"
 	# 电池侧固定保护线（不可调）：界面要如实告诉用户还有这一路，
 	#   所以由后端输出，避免前端硬编码与脚本常量漂移。
@@ -5837,6 +5874,9 @@ _cfg_set() {
 		therm_en)
 			case "$_v" in 0|1) THERM_EN=$_v ;; *) echo "ERR: Công tắc kiểm soát nhiệt chỉ nhận 0 hoặc 1"; return 1 ;; esac
 			;;
+		batt_therm)
+			case "$_v" in 0|1|2) BATT_THERM_PROF=$_v; therm_sync ;; *) echo "ERR: Cấu hình nhiệt pin chỉ nhận 0 (An toàn), 1 (Turbo 80W), hoặc 2 (Tối đa)"; return 1 ;; esac
+			;;
 		therm_start)
 			# 合理区间 30.0~100.0C
 			[ "$_v" -lt 300 ] && { echo "ERR: Nhiệt độ bắt đầu giảm dòng $_v thấp hơn 30.0℃"; return 1; }
@@ -5962,6 +6002,21 @@ _cfg_set() {
 				[ -s "$_tc" ] && mv -f "$_tc" "$CACHE_FILE" 2>/dev/null || rm -f "$_tc" 2>/dev/null
 			fi
 			;;
+		batt_therm)
+			if [ -f "$CACHE_FILE" ]; then
+				local _tb="${CACHE_FILE}.cfg.$$"
+				sed -e "s/\"battProf\":[0-9]*/\"battProf\":$BATT_THERM_PROF/" \
+				    -e "s/\"tcWarn\":[0-9]*/\"tcWarn\":$TC_WARN/" \
+				    -e "s/\"tcCapA\":[0-9]*/\"tcCapA\":$TC_CAP_A/" \
+				    -e "s/\"tcCapB\":[0-9]*/\"tcCapB\":$TC_CAP_B/" \
+				    -e "s/\"tcRelease\":[0-9]*/\"tcRelease\":$TC_RELEASE/" \
+				    -e "s/\"tcRecover\":[0-9]*/\"tcRecover\":$TC_RECOVER/" \
+				    -e "s/\"capAVal\":[0-9]*/\"capAVal\":$CAP_A/" \
+				    -e "s/\"capBVal\":[0-9]*/\"capBVal\":$CAP_B/" \
+				    "$CACHE_FILE" > "$_tb" 2>/dev/null
+				[ -s "$_tb" ] && mv -f "$_tb" "$CACHE_FILE" 2>/dev/null || rm -f "$_tb" 2>/dev/null
+			fi
+			;;
 		log_en)
 			if [ -f "$CACHE_FILE" ]; then
 				local _tl="${CACHE_FILE}.cfg.$$"
@@ -6019,7 +6074,7 @@ set_cal() {
 			_vote_set "$_seg" "$_val"
 			return $?
 			;;
-		therm_en|therm_start|therm_stop|safe_en|safe_cap|cal_oc|log_en|soc_stop)
+		therm_en|batt_therm|therm_start|therm_stop|safe_en|safe_cap|cal_oc|log_en|soc_stop)
 			_cfg_set "$_seg" "$_val"
 			return $?
 			;;
@@ -6030,6 +6085,7 @@ set_cal() {
 		*) echo "ERR: Tên phân đoạn phải là low|mid|peak|mid2|low2 (hoặc tham số nâng cao tương ứng)"; return 1 ;;
 	esac
 
+	load_profile
 	local _cap
 	_cap=$(cal_max)
 	case "$_val" in
@@ -6040,7 +6096,6 @@ set_cal() {
 		return 1
 	fi
 
-	load_profile
 	case "$_seg" in
 		low)  I_LOW=$_val  ;;
 		mid)  I_MID=$_val  ;;
@@ -6638,28 +6693,6 @@ case "$1" in
 		fi
 		;;
 	setoc)
-		# ============================================================
-		#  ★ v3516：超频档开关 —— 彻底重做的单一入口
-		# ------------------------------------------------------------
-		#  【上一版为什么混乱】
-		#    v3515e 在脚本顶部塞了一个「前置快速分支」，它自己内联算一遍上限、
-		#    自己改 profile、然后 exit。问题在于：
-		#      · 它绕开了 load_profile，所以 cal_max 的缓存 / 段位默认 /
-		#        IBAT_VER 迁移全都没被正确刷新；
-		#      · 守护进程下一轮 load_profile 会按【它自己那套】重算并落盘，
-		#        于是用户刚设的值被覆盖 —— 这就是"设好会自动弹回"。
-		#      · 两条路径各自维护一份「只同步等于旧上限的项」逻辑，
-		#        改一处忘一处，行为必然漂移。
-		#
-		#  【现在的做法：只留一条路径】
-		#    1) 先校验并写入 CAL_OC 到内存 + profile；
-		#    2) cal_max_refresh 让 cal_max() 立刻吐新值；
-		#    3) 调 load_profile 走完整重载（含 IBAT_VER 迁移、段位钳制、落盘）；
-		#    4) load_profile 内部已保证「先读 CAL_OC → 再算上限 → 再钳段位」，
-		#       所以它算出来的结果和 cal_max() 永远一致，不会互相对打。
-		#    代价是比 v3515e 的野路子慢一点（约 400ms），但换来的是
-		#    「点完之后值不会自己变回去」—— 这才是用户真正在意的。
-		# ============================================================
 		case "$2" in
 			0|1) ;;
 			*) echo "ERR: Công tắc ép xung dòng chỉ nhận 0 (Tắt) hoặc 1 (Bật)"; exit 1 ;;
@@ -6742,8 +6775,66 @@ case "$1" in
 			fi
 		}
 		_upd_cache
+		refresh_cache >/dev/null 2>&1
 
 		echo "OK cal_oc=$CAL_OC cap=$_newcap dt=$(cal_dt_max 2>/dev/null)"
+		;;
+	turbo80)
+		case "$2" in
+			on|1)
+				load_profile
+				ACTIVE=1
+				PROFILE_NAME="Mạnh"
+				VOTE_MODE=1
+				CAL_OC=1
+				cal_max_refresh
+				_tcap=$(cal_max 2>/dev/null)
+				case "$_tcap" in ''|*[!0-9]*|0) _tcap=$CAL_OC_MAX ;; esac
+				I_LOW=$_tcap
+				I_MID=$_tcap
+				I_PEAK=$_tcap
+				I_MID2=$_tcap
+				I_LOW2=$_tcap
+				VOTE_IBAT=$_tcap
+				SAFE_CAP=0
+				THERM_EN=1
+				BATT_THERM_PROF=1
+				[ "${SOC_MAX:-90}" -lt 95 ] && SOC_MAX=95
+				therm_sync
+				soc_bounds_clamp
+				rm -f "$PAUSE_FLAG" 2>/dev/null
+				save_profile || { echo "ERR: Ghi cấu hình thất bại"; exit 1; }
+				daemon_running || spawn_daemon
+				refresh_cache >/dev/null 2>&1
+				log "Turbo 80W ON: ACTIVE=1 CAL_OC=1 cap=${_tcap}mA BATT_THERM_PROF=1 SOC_STOP=${SOC_MAX}%"
+				echo "OK turbo80=1 cap=${_tcap}"
+				;;
+			off|0)
+				load_profile
+				CAL_OC=0
+				cal_max_refresh
+				_tcap=$(cal_max 2>/dev/null)
+				case "$_tcap" in ''|*[!0-9]*|0) _tcap=14100 ;; esac
+				I_LOW=$_tcap
+				I_MID=$_tcap
+				I_PEAK=$_tcap
+				I_MID2=$_tcap
+				I_LOW2=$_tcap
+				VOTE_IBAT=$_tcap
+				BATT_THERM_PROF=0
+				[ "${SOC_MAX:-90}" -gt 90 ] && SOC_MAX=90
+				therm_sync
+				soc_bounds_clamp
+				save_profile || { echo "ERR: Ghi cấu hình thất bại"; exit 1; }
+				refresh_cache >/dev/null 2>&1
+				log "Turbo 80W OFF: về chuẩn DT cap=${_tcap}mA BATT_THERM_PROF=0 SOC_STOP=${SOC_MAX}%"
+				echo "OK turbo80=0 cap=${_tcap}"
+				;;
+			*)
+				echo "ERR: turbo80 chỉ nhận on|1 hoặc off|0"
+				exit 1
+				;;
+		esac
 		;;
 	cells)
 

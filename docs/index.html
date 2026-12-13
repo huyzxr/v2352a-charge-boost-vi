@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<title>iQOO Z9 Turbo (V2352A) Charge Boost · v4.2 iOS 18 UI</title>
+<title>iQOO Z9 Turbo (V2352A) Charge Boost · Turbo 80W v4.3 · iOS 18 UI</title>
 <meta name="description" content="Module tăng tốc sạc thuần túy tối ưu riêng cho iQOO Z9 Turbo (V2352A · Snapdragon 8s Gen 3 · FlashCharge 80W). Giao diện iOS 18 Liquid Glass, 4 ngôn ngữ VI/EN/RU/ZH và sạch 100% Play Integrity.">
 <style>
 :root{
@@ -394,19 +394,19 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
     <div>
       <div class="pill-badge">
         <span class="dot"></span>
-        <span data-k="badge">v4.2-z9turbo-ios · Bản thuần V2352A · Sạch Play Integrity</span>
+        <span data-k="badge">v4.3-z9turbo-80w · Turbo 80W · 17500 mA OC · Sạch Play Integrity</span>
       </div>
       <h1>
-        <span data-k="h1a">Tăng tốc sạc tối ưu riêng cho</span><br>
+        <span data-k="h1a">Tăng tốc sạc Turbo 80W riêng cho</span><br>
         <span class="grad-txt">iQOO Z9 Turbo</span>
       </h1>
       <p class="hero-desc" data-k="heroDesc">
-        Lõi thuần dành riêng cho iQOO Z9 Turbo (V2352A · Snapdragon 8s Gen 3 · FlashCharge 80W). Tiêm trực tiếp tầng PMIC Voter DCHG_FCC theo chuẩn Device Tree 14100 mA không qua lớp trung gian, giao diện iOS 18 Liquid Glass 4 ngôn ngữ và sạch 100% Play Integrity.
+        Lõi thuần dành riêng cho iQOO Z9 Turbo (V2352A · Snapdragon 8s Gen 3 · FlashCharge 80W). Mở khóa ép xung 17500 mA + 3 cấu hình nhiệt độ pin (43 / 49.5 / 51°C) giải quyết triệt để bóp dòng 41°C, 1 chạm Turbo 80W, giao diện iOS 18 Liquid Glass 4 ngôn ngữ và sạch 100% Play Integrity.
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/huyzxr/v2352a-charge-boost-vi/releases/latest/download/v2352a_charge_boost_v4.2_z9turbo_ios.zip">
+        <a class="btn btn-primary" href="https://github.com/huyzxr/v2352a-charge-boost-vi/releases/latest/download/v2352a_charge_boost_v4.3_z9turbo_80w.zip">
           <span>⬇</span>
-          <span data-k="btnDl">Tải bản Z9 Turbo v4.2 (.zip)</span>
+          <span data-k="btnDl">Tải Turbo 80W v4.3 (.zip)</span>
         </a>
         <a class="btn btn-secondary" href="https://github.com/huyzxr/v2352a-charge-boost-vi" target="_blank" rel="noopener">
           <span data-k="btnGh">Xem mã nguồn GitHub</span>
@@ -414,8 +414,8 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
       </div>
       <div class="hero-stats">
         <div class="hstat">
-          <b>14100 mA</b>
-          <span data-k="st1">DT chuẩn · DCHG_FCC</span>
+          <b>17500 mA</b>
+          <span data-k="st1">OC Turbo 80W · DCHG_FCC</span>
         </div>
         <div class="hstat">
           <b>4 <span data-k="st2u">Ngôn ngữ</span></b>
@@ -480,16 +480,16 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
         <div class="bic i">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L4.5 13.5h6l-1 8.5L19.5 10.5h-6L13 2z"/></svg>
         </div>
-        <h3 data-k="f3t">Tiêm thẳng DCHG_FCC · Chuẩn 80W</h3>
-        <p data-k="f3d">Không qua lớp chuyển đổi trung gian: đọc chuẩn trần DT <code>14100 mA</code>, tiêm trực tiếp <code>DCHG_FCC</code> tránh tụt áp giao thức, tùy biến 3 chế độ sạc, 5 đoạn SOC và ngưỡng pin ngừng can thiệp.</p>
+        <h3 data-k="f3t">Turbo 80W · Tiêm thẳng DCHG_FCC (17500 mA OC)</h3>
+        <p data-k="f3d">Nút 1 chạm <b>Turbo 80W</b> &amp; công tắc Ép xung <code>CAL_OC</code> mở trần từ <code>14100 mA</code> lên <code>17500 mA</code>, tiêm trực tiếp <code>DCHG_FCC</code> kéo công suất đầu vào sát 75–80W khi pin thấp.</p>
       </div>
 
       <div class="bcard">
         <div class="bic o">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
         </div>
-        <h3 data-k="f4t">Bảo vệ nhiệt 2 cảm biến</h3>
-        <p data-k="f4d">Theo dõi song song Bo mạch (<code>65.0–79.0°C</code>) và Pin (<code>40.5–43.0°C</code>), lọc trung vị 3 mẫu chống nhiễu, tự động hạ dòng hoặc trả về hệ thống khi quá nóng.</p>
+        <h3 data-k="f4t">3 Cấu hình Nhiệt độ Pin thông minh</h3>
+        <p data-k="f4d">Hết bị bóp sớm ở <code>41–42°C</code>: chọn trực tiếp trên WebUI giữa <b>An toàn</b> (<code>40.5–43°C</code>), <b>Turbo 80W</b> (<code>45–49.5°C</code>) hoặc <b>Sò lạnh</b> (<code>47.5–51°C</code>) song song cảm biến bo mạch.</p>
       </div>
 
       <div class="bcard">
@@ -511,10 +511,10 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
         <div class="spec-list">
           <div class="spec-row"><span data-k="sp1">Thiết bị mục tiêu</span><b>iQOO Z9 Turbo (V2352A)</b></div>
           <div class="spec-row"><span data-k="sp2">Vi xử lý</span><b>Snapdragon 8s Gen 3 (SM8635)</b></div>
-          <div class="spec-row"><span data-k="sp3">Trần dòng DT gốc</span><b>14100 mA</b></div>
+          <div class="spec-row"><span data-k="sp3">Trần dòng DT / Ép xung OC</span><b>14100 mA / 17500 mA</b></div>
           <div class="spec-row"><span data-k="sp4">Kênh tiêm dòng PMIC</span><b>DCHG_FCC</b></div>
-          <div class="spec-row"><span data-k="sp5">Bậc giảm nhiệt độ</span><b>97 / 91 / 81 / 72 / 63%</b></div>
-          <div class="spec-row"><span data-k="sp6">Ngưỡng bảo vệ pin</span><b>40.5 / 41.0 / 42.0 / 43.0°C</b></div>
+          <div class="spec-row"><span data-k="sp5">Chế độ nhanh 1 chạm</span><b>Turbo 80W (95% SOC)</b></div>
+          <div class="spec-row"><span data-k="sp6">3 Cấu hình nhiệt độ pin</span><b>43°C · 49.5°C · 51°C</b></div>
           <div class="spec-row"><span data-k="sp7">Ngưỡng bảo vệ bo mạch</span><b>65.0°C → 79.0°C</b></div>
           <div class="spec-row"><span data-k="sp8">Khôi phục nguyên bản</span><b>force_active=0 · fchg_fcc_ma=0</b></div>
         </div>
@@ -532,7 +532,7 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
         <div class="steps">
           <div class="step">
             <div class="step-num">1</div>
-            <div class="step-body"><b data-k="s1t">Tải gói Z9 Turbo v4.2 (.zip)</b><span data-k="s1d">Bấm nút Tải xuống ở đầu trang hoặc cập nhật trực tiếp qua updateJson trong KernelSU / Magisk.</span></div>
+            <div class="step-body"><b data-k="s1t">Tải gói Turbo 80W v4.3 (.zip)</b><span data-k="s1d">Bấm nút Tải xuống ở đầu trang hoặc cập nhật trực tiếp qua updateJson trong KernelSU / Magisk.</span></div>
           </div>
           <div class="step">
             <div class="step-num">2</div>
@@ -544,7 +544,7 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
           </div>
           <div class="step">
             <div class="step-num">4</div>
-            <div class="step-body"><b data-k="s4t">Mở WebUI &amp; Chọn chế độ</b><span data-k="s4d">Chọn Mạnh / Êm dịu, chỉnh mức pin dừng và chọn ngôn ngữ VI / EN / RU / ZH.</span></div>
+            <div class="step-body"><b data-k="s4t">Mở WebUI &amp; Bật Turbo 80W</b><span data-k="s4d">Vào tab Sạc bấm 1 chạm Kích hoạt Turbo 80W, hoặc chọn cấu hình nhiệt độ pin &amp; ngôn ngữ VI/EN/RU/ZH.</span></div>
           </div>
         </div>
         <div class="codebox">
@@ -571,7 +571,7 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
 
   <footer>
     <div>
-      <strong>iQOO Z9 Turbo (V2352A) Charge Boost</strong> · by <strong>huyzxr (Huy)</strong> · v4.2-z9turbo-ios<br>
+      <strong>iQOO Z9 Turbo (V2352A) Charge Boost</strong> · by <strong>huyzxr (Huy)</strong> · v4.3-z9turbo-80w<br>
       <a href="https://github.com/huyzxr/v2352a-charge-boost-vi" target="_blank" rel="noopener">GitHub Repository</a> ·
       <a href="https://github.com/huyzxr/v2352a-charge-boost-vi/releases" target="_blank" rel="noopener">Releases</a> ·
       <a href="./webui.html" target="_blank">Standalone iOS WebUI</a>
@@ -584,136 +584,136 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
   var L = {
     vi: {
       navFeat:'Tính năng', navSpec:'Thông số V2352A', navInstall:'Cài đặt',
-      badge:'v4.2-z9turbo-ios · Bản thuần V2352A · Sạch Play Integrity',
-      h1a:'Tăng tốc sạc tối ưu riêng cho',
-      heroDesc:'Lõi thuần dành riêng cho iQOO Z9 Turbo (V2352A · Snapdragon 8s Gen 3 · FlashCharge 80W). Tiêm trực tiếp tầng PMIC Voter DCHG_FCC theo chuẩn Device Tree 14100 mA không qua lớp trung gian, giao diện iOS 18 Liquid Glass 4 ngôn ngữ và sạch 100% Play Integrity.',
-      btnDl:'Tải bản Z9 Turbo v4.2 (.zip)', btnGh:'Xem mã nguồn GitHub',
-      st1:'DT chuẩn · DCHG_FCC', st2u:'Ngôn ngữ', st3:'Sạch Play Integrity',
+      badge:'v4.3-z9turbo-80w · Turbo 80W · 17500 mA OC · Sạch Play Integrity',
+      h1a:'Tăng tốc sạc Turbo 80W riêng cho',
+      heroDesc:'Lõi thuần dành riêng cho iQOO Z9 Turbo (V2352A · Snapdragon 8s Gen 3 · FlashCharge 80W). Mở khóa ép xung 17500 mA + 3 cấu hình nhiệt độ pin (43 / 49.5 / 51°C) giải quyết triệt để bóp dòng 41°C, 1 chạm Turbo 80W, giao diện iOS 18 Liquid Glass 4 ngôn ngữ và sạch 100% Play Integrity.',
+      btnDl:'Tải Turbo 80W v4.3 (.zip)', btnGh:'Xem mã nguồn GitHub',
+      st1:'OC Turbo 80W · DCHG_FCC', st2u:'Ngôn ngữ', st3:'Sạch Play Integrity',
       demoCap:'Tương tác trực tiếp giao diện WebUI ngay trong khung máy!', demoFull:'Mở toàn màn hình ↗',
-      featEye:'CHUẨN PHẦN CỨNG V2352A', featTitle:'Lõi thuần tối ưu. Giao diện chuẩn iOS 18.',
-      featSub:'Không thừa mã đa máy — mọi dòng lệnh từ PMIC Voter DCHG_FCC đến bảo vệ nhiệt 2 nguồn đều được tinh chỉnh đúng phần cứng iQOO Z9 Turbo.',
+      featEye:'CHUẨN PHẦN CỨNG V2352A · TURBO 80W', featTitle:'Sạc sát 80W. Giao diện chuẩn iOS 18.',
+      featSub:'Mọi dòng lệnh từ PMIC Voter DCHG_FCC, ép xung 17500 mA đến 3 cấu hình nhiệt pin đều tinh chỉnh đúng phần cứng iQOO Z9 Turbo.',
       f1t:'iOS 18 Liquid Glass WebUI · 4 Ngôn ngữ tức thì',
       f1d:'Thiết kế chuẩn Apple HIG với True OLED Dark / iOS Light, thanh điều hướng kính mờ nổi, iOS Slider, thẻ công suất & nhiệt độ trực quan, Dynamic Island Toast và đổi 4 ngôn ngữ tức thì ngay trong WebUI.',
       f2t:'Sạch 100% Play Integrity',
       f2d:'Loại bỏ hoàn toàn system/ (core/bin/vfcs_boost + skip_mount) và cô lập debugfs trong mount namespace riêng (unshare -m + rprivate, hỗ trợ cả busybox & toybox).',
-      f3t:'Tiêm thẳng DCHG_FCC · Chuẩn 80W',
-      f3d:'Không qua lớp chuyển đổi trung gian: đọc chuẩn trần DT 14100 mA, tiêm trực tiếp DCHG_FCC tránh tụt áp giao thức, tùy biến 3 chế độ sạc, 5 đoạn SOC và ngưỡng pin ngừng can thiệp.',
-      f4t:'Bảo vệ nhiệt 2 cảm biến',
-      f4d:'Theo dõi song song Bo mạch (65.0–79.0°C) và Pin (40.5–43.0°C), lọc trung vị 3 mẫu chống nhiễu, tự động hạ dòng hoặc trả về hệ thống khi quá nóng.',
+      f3t:'Turbo 80W · Tiêm thẳng DCHG_FCC (17500 mA OC)',
+      f3d:'Nút 1 chạm Turbo 80W & công tắc Ép xung CAL_OC mở trần từ 14100 mA lên 17500 mA, tiêm trực tiếp DCHG_FCC kéo công suất đầu vào sát 75–80W khi pin thấp.',
+      f4t:'3 Cấu hình Nhiệt độ Pin thông minh',
+      f4d:'Hết bị bóp sớm ở 41–42°C: chọn trực tiếp trên WebUI giữa An toàn (40.5–43°C), Turbo 80W (45–49.5°C) hoặc Sò lạnh (47.5–51°C) song song cảm biến bo mạch.',
       f5t:'Ngủ sâu & Chống đóng băng',
       f5d:'Rút sạc là ngủ sâu gần 0% pin nền, tự chuyển tiến trình sang /sys/fs/cgroup/unfrozen, đo CPU 10 giây trực tiếp và xuất gói chẩn đoán 1 chạm.',
       spEye:'THÔNG SỐ PHẦN CỨNG V2352A', spTitle:'Chuẩn đo đạc thực tế trên Z9 Turbo',
-      sp1:'Thiết bị mục tiêu', sp2:'Vi xử lý', sp3:'Trần dòng DT gốc', sp4:'Kênh tiêm dòng PMIC',
-      sp5:'Bậc giảm nhiệt độ', sp6:'Ngưỡng bảo vệ pin', sp7:'Ngưỡng bảo vệ bo mạch', sp8:'Khôi phục nguyên bản',
+      sp1:'Thiết bị mục tiêu', sp2:'Vi xử lý', sp3:'Trần dòng DT / Ép xung OC', sp4:'Kênh tiêm dòng PMIC',
+      sp5:'Chế độ nhanh 1 chạm', sp6:'3 Cấu hình nhiệt độ pin', sp7:'Ngưỡng bảo vệ bo mạch', sp8:'Khôi phục nguyên bản',
       piT:'✓ Giữ nguyên tích xanh Play Integrity',
       piD:'0 OverlayFS vào /system (core/bin/ + skip_mount) và cô lập hoàn toàn debugfs trong private mount namespace.',
       inEye:'HƯỚNG DẪN CÀI ĐẶT', inTitle:'4 bước nhanh gọn',
-      s1t:'Tải gói Z9 Turbo v4.2 (.zip)', s1d:'Bấm nút Tải xuống ở đầu trang hoặc cập nhật trực tiếp qua updateJson trong KernelSU / Magisk.',
+      s1t:'Tải gói Turbo 80W v4.3 (.zip)', s1d:'Bấm nút Tải xuống ở đầu trang hoặc cập nhật trực tiếp qua updateJson trong KernelSU / Magisk.',
       s2t:'Flash trong KernelSU / SukiSU / APatch / Magisk', s2d:'Tự động cấp quyền 0755 và dọn sạch tệp tạm bản cũ nếu có.',
       s3t:'Khởi động lại thiết bị', s3d:'Để khởi chạy daemon trong mount namespace cô lập sạch Play Integrity.',
-      s4t:'Mở WebUI & Chọn chế độ', s4d:'Chọn Mạnh / Êm dịu, chỉnh mức pin dừng và chọn ngôn ngữ VI / EN / RU / ZH.',
+      s4t:'Mở WebUI & Bật Turbo 80W', s4d:'Vào tab Sạc bấm 1 chạm Kích hoạt Turbo 80W, hoặc chọn cấu hình nhiệt độ pin & ngôn ngữ VI/EN/RU/ZH.',
       authDesc:'Tác giả & Bảo trì dự án iQOO Z9 Turbo (V2352A) Charge Boost · Mở mã nguồn trên GitHub',
       authRel:'Bản phát hành mới nhất',
       copy:'Sao chép', copied:'Đã chép!'
     },
     en: {
       navFeat:'Features', navSpec:'V2352A Specs', navInstall:'Install',
-      badge:'v4.2-z9turbo-ios · Pure V2352A Core · Play Integrity Clean',
-      h1a:'Dedicated Charge Boost for',
-      heroDesc:'Pure, zero-overhead engine tuned exclusively for iQOO Z9 Turbo (V2352A · Snapdragon 8s Gen 3 · 80W FlashCharge). Injects directly via PMIC Voter DCHG_FCC using the 14100 mA Device Tree spec, wrapped in an iOS 18 Liquid Glass 4-language WebUI with 100% Play Integrity isolation.',
-      btnDl:'Download Z9 Turbo v4.2 (.zip)', btnGh:'View on GitHub',
-      st1:'DT Spec · DCHG_FCC', st2u:'Languages', st3:'Play Integrity Clean',
+      badge:'v4.3-z9turbo-80w · Turbo 80W · 17500 mA OC · Play Integrity Clean',
+      h1a:'Turbo 80W Charge Boost for',
+      heroDesc:'Dedicated pure engine for iQOO Z9 Turbo (V2352A · Snapdragon 8s Gen 3 · 80W FlashCharge). Unlocks 17500 mA OC + 3 battery thermal profiles (43 / 49.5 / 51°C) fixing early 41°C throttling, 1-tap Turbo 80W preset, iOS 18 Liquid Glass 4-language WebUI & 100% Play Integrity Clean.',
+      btnDl:'Download Turbo 80W v4.3 (.zip)', btnGh:'View on GitHub',
+      st1:'OC Turbo 80W · DCHG_FCC', st2u:'Languages', st3:'Play Integrity Clean',
       demoCap:'Try the live interactive iOS WebUI inside the phone frame!', demoFull:'Open Fullscreen ↗',
-      featEye:'PURE V2352A HARDWARE CORE', featTitle:'Zero Bloat. iOS 18 Craftsmanship.',
-      featSub:'Every line from PMIC Voter DCHG_FCC to dual-sensor thermal protection is tuned strictly for iQOO Z9 Turbo hardware.',
+      featEye:'PURE V2352A HARDWARE CORE · TURBO 80W', featTitle:'Near-80W Power. iOS 18 Craftsmanship.',
+      featSub:'From PMIC Voter DCHG_FCC and 17500 mA overclocking to 3-tier battery thermal curves — calibrated strictly for iQOO Z9 Turbo.',
       f1t:'iOS 18 Liquid Glass WebUI · Instant 4 Languages',
       f1d:'Apple HIG styling with True OLED Dark & iOS Light themes, floating glass capsule tabs, custom iOS slider, Dynamic Island toasts, and instant VI/EN/RU/ZH switching.',
       f2t:'100% Play Integrity Clean',
       f2d:'Zero system/ directory (core/bin/vfcs_boost + skip_mount) and hardened private debugfs isolation (unshare -m + rprivate for both busybox & toybox).',
-      f3t:'Direct DCHG_FCC · Native 80W Ready',
-      f3d:'No multi-device abstraction overhead: reads the 14100 mA DT ceiling, injects directly into DCHG_FCC without protocol renegotiation drops, with 3 profiles & 5 SOC segments.',
-      f4t:'Dual-Sensor Thermal Guard',
-      f4d:'Monitors Board (65.0–79.0°C) and Battery (40.5–43.0°C) independently with 3-sample median filtering, throttling smoothly or releasing back to stock when hot.',
+      f3t:'Turbo 80W · Direct DCHG_FCC (17500 mA OC)',
+      f3d:'One-tap Turbo 80W preset & CAL_OC toggle lift the ceiling from 14100 mA to 17500 mA via direct DCHG_FCC injection to approach 75–80W at low SOC.',
+      f4t:'3 Smart Battery Thermal Profiles',
+      f4d:'Fixes early 41–42°C throttling: switch directly in WebUI between Safe (40.5–43°C), Turbo 80W (45–49.5°C), or Cooler (47.5–51°C) alongside board thermal monitoring.',
       f5t:'Deep Idle & Anti-Freeze',
       f5d:'Near-zero unplugged battery drain, automatic /sys/fs/cgroup/unfrozen migration, 10s live CPU sampling, and one-tap diagnostic bundle export.',
       spEye:'V2352A HARDWARE SPECS', spTitle:'Calibrated Strictly for Z9 Turbo',
-      sp1:'Target Device', sp2:'Processor', sp3:'Native DT Ceiling', sp4:'PMIC Voter Channel',
-      sp5:'Thermal Derating Steps', sp6:'Battery Safeguards', sp7:'Board Safeguards', sp8:'Stock Restore',
+      sp1:'Target Device', sp2:'Processor', sp3:'DT / Overclock Ceiling', sp4:'PMIC Voter Channel',
+      sp5:'One-Tap Fast Preset', sp6:'3 Battery Thermal Tiers', sp7:'Board Safeguards', sp8:'Stock Restore',
       piT:'✓ Play Integrity Green Checkmarks Preserved',
       piD:'Zero /system OverlayFS mounts (core/bin/ + skip_mount) and complete private mount-namespace debugfs isolation.',
       inEye:'INSTALLATION', inTitle:'Ready in 4 Steps',
-      s1t:'Download Z9 Turbo v4.2 (.zip)', s1d:'Click Download above or update seamlessly in-app via updateJson.',
+      s1t:'Download Turbo 80W v4.3 (.zip)', s1d:'Click Download above or update seamlessly in-app via updateJson.',
       s2t:'Flash in KernelSU / SukiSU / APatch / Magisk', s2d:'Automatically sets 0755 permissions and cleans up legacy temp files.',
       s3t:'Reboot your phone', s3d:'Launches the daemon inside a clean isolated mount namespace.',
-      s4t:'Open WebUI & Customize', s4d:'Pick Aggressive or Balanced mode, set stop-charge SOC, and choose VI/EN/RU/ZH.',
+      s4t:'Open WebUI & Tap Turbo 80W', s4d:'Tap Enable Turbo 80W on the Charge tab, or pick a battery thermal tier & VI/EN/RU/ZH.',
       authDesc:'Author & Maintainer of iQOO Z9 Turbo (V2352A) Charge Boost · Open Source on GitHub',
       authRel:'Latest Release',
       copy:'Copy', copied:'Copied!'
     },
     ru: {
       navFeat:'Функции', navSpec:'Параметры V2352A', navInstall:'Установка',
-      badge:'v4.2-z9turbo-ios · Чистое ядро V2352A · Play Integrity Clean',
-      h1a:'Ускорение зарядки специально для',
-      heroDesc:'Чистый модуль без лишних прослоек, настроенный исключительно для iQOO Z9 Turbo (V2352A · Snapdragon 8s Gen 3 · FlashCharge 80 Вт). Прямая инъекция PMIC Voter DCHG_FCC по заводскому DT 14100 мА, интерфейс iOS 18 Liquid Glass на 4 языках и чистый Play Integrity.',
-      btnDl:'Скачать Z9 Turbo v4.2 (.zip)', btnGh:'Открыть GitHub',
-      st1:'Калибровка DT · DCHG_FCC', st2u:'Языка', st3:'Чистый Integrity',
+      badge:'v4.3-z9turbo-80w · Turbo 80W · 17500 mA OC · Play Integrity Clean',
+      h1a:'Turbo 80W ускорение зарядки для',
+      heroDesc:'Чистое ядро специально для iQOO Z9 Turbo (V2352A · Snapdragon 8s Gen 3 · FlashCharge 80 Вт). Разгон до 17500 мА + 3 термопрофиля батареи (43 / 49.5 / 51°C) без раннего сброса на 41°C, режим Turbo 80W в 1 клик, интерфейс iOS 18 на 4 языках и чистый Play Integrity.',
+      btnDl:'Скачать Turbo 80W v4.3 (.zip)', btnGh:'Открыть GitHub',
+      st1:'OC Turbo 80W · DCHG_FCC', st2u:'Языка', st3:'Чистый Integrity',
       demoCap:'Попробуйте интерактивный iOS WebUI прямо в рамке смартфона!', demoFull:'На весь экран ↗',
-      featEye:'ЧИСТОЕ ЯДРО V2352A', featTitle:'Ничего лишнего. Эстетика iOS 18.',
-      featSub:'Без сторонних адаптеров — каждая строка настроена точно под железо iQOO Z9 Turbo.',
+      featEye:'ЧИСТОЕ ЯДРО V2352A · TURBO 80W', featTitle:'Мощность до 80 Вт. Эстетика iOS 18.',
+      featSub:'Прямой канал DCHG_FCC, разгон 17500 мА и 3 профиля температуры батареи — точно под iQOO Z9 Turbo.',
       f1t:'iOS 18 Liquid Glass WebUI · 4 языка сразу',
       f1d:'Темы True OLED Dark и iOS Light, парящая стеклянная панель вкладок, слайдер iOS, уведомления Dynamic Island и мгновенный выбор VI/EN/RU/ZH.',
       f2t:'100% Чистый Play Integrity',
       f2d:'Без папки system/ (core/bin/vfcs_boost + skip_mount) и усиленная изоляция debugfs в приватном mount namespace (unshare -m + rprivate для busybox и toybox).',
-      f3t:'Прямой канал DCHG_FCC · Поддержка 80 Вт',
-      f3d:'Читает заводской предел DT 14100 мА, управляет DCHG_FCC напрямую без сброса протокола, 3 профиля, 5 сегментов SOC и порог остановки по заряду.',
-      f4t:'Двойная термозащита',
-      f4d:'Контроль платы (65.0–79.0°C) и батареи (40.5–43.0°C) с медианным фильтром: плавное снижение тока или возврат системе при нагреве.',
+      f3t:'Turbo 80W · Прямой DCHG_FCC (17500 мА OC)',
+      f3d:'Кнопка Turbo 80W в 1 клик и переключатель CAL_OC поднимают потолок с 14100 до 17500 мА для зарядки ~75–80 Вт при низком заряде.',
+      f4t:'3 профиля температуры батареи',
+      f4d:'Решает сброс на 41–42°C: выбирайте прямо в WebUI между Безопасный (40.5–43°C), Turbo 80W (45–49.5°C) и Кулер (47.5–51°C) вместе с контролем платы.',
       f5t:'Глубокий сон и анти-фриз',
       f5d:'Почти нулевой расход без зарядки, автоперенос в /sys/fs/cgroup/unfrozen, 10-секундный замер ЦП и экспорт диагностики в один клик.',
       spEye:'ХАРАКТЕРИСТИКИ V2352A', spTitle:'Точная калибровка для Z9 Turbo',
-      sp1:'Устройство', sp2:'Процессор', sp3:'Заводской лимит DT', sp4:'Канал PMIC Voter',
-      sp5:'Ступени термоснижения', sp6:'Защита батареи', sp7:'Защита платы', sp8:'Возврат в сток',
+      sp1:'Устройство', sp2:'Процессор', sp3:'Лимит DT / Разгон OC', sp4:'Канал PMIC Voter',
+      sp5:'Пресет в 1 клик', sp6:'3 профиля батареи', sp7:'Защита платы', sp8:'Возврат в сток',
       piT:'✓ Галочки Play Integrity в безопасности',
       piD:'Ноль OverlayFS в /system (core/bin/ + skip_mount) и полная изоляция debugfs в приватном пространстве имён.',
       inEye:'УСТАНОВКА', inTitle:'4 простых шага',
-      s1t:'Скачайте Z9 Turbo v4.2 (.zip)', s1d:'Нажмите кнопку выше или обновитесь прямо через updateJson.',
+      s1t:'Скачайте Turbo 80W v4.3 (.zip)', s1d:'Нажмите кнопку выше или обновитесь прямо через updateJson.',
       s2t:'Прошейте в KernelSU / SukiSU / APatch / Magisk', s2d:'Автоматическая выдача прав 0755 и очистка временных файлов.',
       s3t:'Перезагрузите смартфон', s3d:'Для чистого запуска демона в изолированном mount namespace.',
-      s4t:'Откройте WebUI и настройте', s4d:'Выберите режим, порог SOC и язык VI/EN/RU/ZH.',
+      s4t:'Откройте WebUI и включите Turbo 80W', s4d:'На вкладке Зарядка нажмите Turbo 80W или выберите термопрофиль батареи и язык VI/EN/RU/ZH.',
       authDesc:'Автор и разработчик iQOO Z9 Turbo (V2352A) Charge Boost · Open Source на GitHub',
       authRel:'Последний релиз',
       copy:'Копировать', copied:'Скопировано!'
     },
     zh: {
       navFeat:'核心特性', navSpec:'V2352A 参数', navInstall:'安装步骤',
-      badge:'v4.2-z9turbo-ios · V2352A 纯净专版 · Play Integrity 洁净版',
-      h1a:'专属深度调校充电加速 ·',
-      heroDesc:'专为 iQOO Z9 Turbo（V2352A · 骁龙 8s Gen 3 · 80W 闪充）打造的纯净专版内核。无任何多机型中间层开销，直读本机 14100 mA Device Tree 并直控 DCHG_FCC 判决层，配 iOS 18 液态玻璃 4 国语言界面与 100% 洁净 Play Integrity。',
-      btnDl:'下载 Z9 Turbo 专版 v4.2 (.zip)', btnGh:'查看 GitHub 仓库',
-      st1:'本机 DT · DCHG_FCC', st2u:'种语言', st3:'零 /system 挂载',
+      badge:'v4.3-z9turbo-80w · 80W 极速 · 17500 mA 超频 · Play Integrity 洁净版',
+      h1a:'80W 极速充电专版 ·',
+      heroDesc:'专为 iQOO Z9 Turbo（V2352A · 骁龙 8s Gen 3 · 80W 闪充）打造的极速专版。解锁 17500 mA 超频上限与三档电池温控（43 / 49.5 / 51°C）彻底解决 41°C 过早降流，一键开启 80W 极速模式，配 iOS 18 液态玻璃 4 语界面与 100% 洁净 Play Integrity。',
+      btnDl:'下载 80W 极速版 v4.3 (.zip)', btnGh:'查看 GitHub 仓库',
+      st1:'80W 超频 · DCHG_FCC', st2u:'种语言', st3:'零 /system 挂载',
       demoCap:'可直接在手机框内体验 iOS 18 风格交互界面！', demoFull:'全屏预览 ↗',
-      featEye:'V2352A 原生专调', featTitle:'纯净无冗余，精致如 iOS 18。',
-      featSub:'剥离多机型兼容层，从 DCHG_FCC 判决层到双源温控全链路为 iQOO Z9 Turbo 原生精调。',
+      featEye:'V2352A 原生极速调校', featTitle:'直逼 80W 满血，精致如 iOS 18。',
+      featSub:'DCHG_FCC 直控、17500 mA 超频与三档电池温控策略，全链路为 iQOO Z9 Turbo 深度精调。',
       f1t:'iOS 18 液态玻璃 WebUI · 4 国语言实时切换',
       f1d:'遵循 Apple HIG：纯黑 OLED 深色 / iOS 浅色、悬浮毛玻璃胶囊栏、灵动岛风格提示，以及 VI/EN/RU/ZH 四语一键实时切换。',
       f2t:'100% 洁净 Play Integrity',
       f2d:'彻底移除 system/ 目录（core/bin/vfcs_boost + skip_mount），并强化独立私有命名空间挂载 debugfs（同时兼容 busybox 与 toybox）。',
-      f3t:'直控 DCHG_FCC · 释放 80W 闪充',
-      f3d:'直读本机 DT 14100 mA，直接注入 DCHG_FCC 避免协议重协商掉档，提供三档模式、五段 SOC 电流与自定义停止介入电量。',
-      f4t:'板级 + 电池双源温控',
-      f4d:'独立监控板温（65.0–79.0°C）与电池温度（40.5–43.0°C），三点中位滤波抗抖动，高温平滑降流或交回系统。',
+      f3t:'80W 极速 · DCHG_FCC 直控 (17500 mA 超频)',
+      f3d:'一键 80W 极速模式与 CAL_OC 开关将上限由 14100 mA 提升至 17500 mA，低电量搭配原装 80W 充电头可直逼 75–80W。',
+      f4t:'三档智能电池温控策略',
+      f4d:'告别 41–42°C 提前降流：WebUI 随时切换 安全 (40.5–43°C)、80W 极速 (45–49.5°C) 或 散热背夹 (47.5–51°C)，并同步守护板级温度。',
       f5t:'待机深度休眠与防冻结',
       f5d:'未插电深度休眠几乎零耗电，自动迁移至 /sys/fs/cgroup/unfrozen 防系统冻结，内置 10 秒 CPU 体检与诊断包导出。',
-      spEye:'V2352A 实测规格', spTitle:'iQOO Z9 Turbo 精准标定参数',
-      sp1:'专属机型', sp2:'处理器平台', sp3:'原生 DT 电流上限', sp4:'PMIC 注入通道',
-      sp5:'温度降额阶梯', sp6:'电池保护阈值', sp7:'板级保护阈值', sp8:'原厂交回方式',
+      spEye:'V2352A 实测规格', spTitle:'iQOO Z9 Turbo 极速标定参数',
+      sp1:'专属机型', sp2:'处理器平台', sp3:'原生 DT / 超频上限', sp4:'PMIC 注入通道',
+      sp5:'一键极速模式', sp6:'三档电池温控', sp7:'板级保护阈值', sp8:'原厂交回方式',
       piT:'✓ 完整保留 Play Integrity 绿标',
       piD:'零 /system OverlayFS 挂载（core/bin/ + skip_mount），debugfs 完全隔离于私有挂载命名空间。',
       inEye:'安装指南', inTitle:'四步快速启用',
-      s1t:'下载 Z9 Turbo 专版 v4.2 (.zip)', s1d:'点击上方按钮下载，或通过 KernelSU / Magisk updateJson 直接在线升级。',
-      s2t:'在 KernelSU / SukiSU / APatch / Magisk 刷入', s2d:'自动赋权 0755 并清理旧版多机型残留临时文件。',
+      s1t:'下载 80W 极速版 v4.3 (.zip)', s1d:'点击上方按钮下载，或通过 KernelSU / Magisk updateJson 直接在线升级。',
+      s2t:'在 KernelSU / SukiSU / APatch / Magisk 刷入', s2d:'自动赋权 0755 并清理旧版残留临时文件。',
       s3t:'重启手机', s3d:'确保守护进程在洁净隔离的命名空间内启动。',
-      s4t:'打开 WebUI 自由定制', s4d:'选择激进 / 温和档、停止介入电量，并自由切换 VI/EN/RU/ZH 语言。',
+      s4t:'打开 WebUI 一键开启 80W 极速', s4d:'在「充电」页点击一键开启 80W 极速，或自由定制电池温控与四语界面。',
       authDesc:'iQOO Z9 Turbo (V2352A) 充电加速模块作者与维护者 · GitHub 开源项目',
       authRel:'查看最新发行版',
       copy:'复制', copied:'已复制!'

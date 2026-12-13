@@ -1,26 +1,22 @@
 id=v2352a_charge_boost
-name=Tăng tốc sạc iQOO Z9 Turbo (V2352A) [iOS 18 UI · VI/EN/RU/ZH]
-version=4.2-z9turbo-ios
-versionCode=42000
+name=Tăng tốc sạc iQOO Z9 Turbo (V2352A) [Turbo 80W · iOS 18 UI]
+version=4.3-z9turbo-80w
+versionCode=43000
 author=huyzxr (Huy)
 updateJson=https://raw.githubusercontent.com/huyzxr/v2352a-charge-boost-vi/main/update.json
-description=Module tăng tốc sạc thuần túy tối ưu riêng cho iQOO Z9 Turbo (V2352A · Snapdragon 8s Gen 3) bởi huyzxr · Kênh DCHG_FCC · Chuẩn DT 14100 mA · Giao diện iOS 18 Liquid Glass · 4 ngôn ngữ (VI/EN/RU/ZH) · Sạch 100% Play Integrity. GitHub: https://github.com/huyzxr/v2352a-charge-boost-vi
+description=Module tăng tốc sạc Turbo 80W tối ưu riêng cho iQOO Z9 Turbo (V2352A · Snapdragon 8s Gen 3) bởi huyzxr · Mở khóa ép xung 17500 mA · 3 mức nhiệt độ pin (43°C / 49.5°C / 51°C) · Preset 1 chạm Turbo 80W · Giao diện iOS 18 Liquid Glass 4 ngôn ngữ · Sạch 100% Play Integrity. GitHub: https://github.com/huyzxr/v2352a-charge-boost-vi
 
 【Tác giả & Liên kết】
 · Tác giả: huyzxr (Huy)
 · GitHub: https://github.com/huyzxr/v2352a-charge-boost-vi
 · Trang Web & Xem trước UI: https://huyzxr.github.io/v2352a-charge-boost-vi/
 
-【v4.2-z9turbo-ios: Bản thuần iQOO Z9 Turbo (V2352A) + iOS 18 UI + 4 Ngôn ngữ + Sạch Play Integrity】
-· Loại bỏ hoàn toàn lớp trung gian đa máy để quay về lõi thuần V2352A nguyên bản (nhanh, gọn, không bị lùi kênh, không overhead).
-· Cứng hóa _dbg_mount() cho cả busybox & toybox trong mount namespace riêng (unshare -m + rprivate) giúp DCHG_FCC luôn nhận chuẩn mà 100% sạch Play Integrity (0 mount /system).
-· Giao diện WebUI iOS 18 / Liquid Glass, hỗ trợ Tự động / Tối (True OLED Black) / Sáng và chuyển đổi tức thì 4 ngôn ngữ: Tiếng Việt (VI), English (EN), Русский (RU), 简体中文 (ZH).
-
-【Thông số phần cứng máy V2352A】
-· Giới hạn dòng DT: 14100 mA (vivo,fchg-curr-max-ma)
-· Kênh tiêm dòng: DCHG_FCC (pmic-votable)
-· Dòng tiêm thực tế = min(Phân đoạn SOC, Dòng tổng × Giảm nhiệt 97/91/81/72/63%)
-· Bảo vệ nhiệt 2 cảm biến: Bo mạch 65.0–79.0°C · Pin 40.5–43.0°C
+【v4.3-z9turbo-80w: Mở khóa Turbo 80W (17500 mA OC) + 3 Cấu hình Nhiệt độ Pin】
+· Giải quyết triệt để tình trạng bóp dòng sớm ở 41–42°C của bản gốc: bổ sung 3 cấu hình nhiệt độ pin tùy chọn ngay trên WebUI — An toàn (40.5–43.0°C), Turbo 80W (45.0–49.5°C, mặc định mới) và Sò lạnh (47.5–51.0°C).
+· Mở lại công tắc Ép xung trần dòng (CAL_OC) ngay trên WebUI và nâng trần từ 14100/15600 mA lên 17500 mA để kéo công suất đầu vào sát 75–80W khi pin thấp (<50%) với củ & cáp FlashCharge 80W zin.
+· Thêm nút 1 chạm "Kích hoạt Turbo 80W" trong tab Sạc (tự bật Mạnh + 17500 mA OC + nhiệt pin 45–49.5°C + dừng 95%).
+· Vá lỗi set_cal() kiểm tra trần trước khi nạp CAL_OC từ profile, giúp lưu dòng phân đoạn 15600–17500 mA không bị từ chối.
+· Giữ 100% Play Integrity Clean (0 mount /system + unshare -m cô lập debugfs) & giao diện iOS 18 Liquid Glass 4 ngôn ngữ (VI/EN/RU/ZH).
 
 【Chẩn đoán】
-sh /data/adb/modules/v2352a_charge_boost/core/bin/vfcs_boost {status|getjson|table|votdiag|debugdump|health}
+sh /data/adb/modules/v2352a_charge_boost/core/bin/vfcs_boost {status|getjson|turbo80|setoc|table|votdiag|debugdump|health}
