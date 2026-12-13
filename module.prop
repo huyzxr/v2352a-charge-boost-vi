@@ -1,36 +1,24 @@
 id=v2352a_charge_boost
-name=Tăng tốc sạc iQOO Z9 Turbo (V2352A) [iOS UI · Việt hóa]
-version=3578-vi-ios
-versionCode=35783
-author=huyzxr · V2352A (iOS UI & Việt hóa)
+name=Tăng tốc sạc iQOO Z9 Turbo (V2352A) [iOS UI · VI/EN/RU/ZH]
+version=3578-vi-ios-ml
+versionCode=35784
+author=huyzxr · V2352A (iOS UI · Multi-Lang)
 updateJson=https://raw.githubusercontent.com/huyzxr/v2352a-charge-boost-vi/main/update.json
-description=Module tăng tốc sạc tối ưu riêng cho iQOO Z9 Turbo (V2352A / SM8635) giao diện iOS 18 / Liquid Glass, Việt hóa 100% và sạch Play Integrity (bỏ mount /system + cô lập debugfs trong mount namespace riêng).
+description=Module tăng tốc sạc tối ưu riêng cho iQOO Z9 Turbo (V2352A / SM8635) · Giao diện iOS 18 / Liquid Glass · Hỗ trợ 4 ngôn ngữ (Tiếng Việt / English / Русский / 简体中文) · Sạch Play Integrity (không mount /system + cô lập debugfs trong mount namespace riêng).
 
-【v3578: Làm lại kiểm tra tài nguyên + Sửa xung đột ô nhập/bộ gõ + Dọn chữ ký】
-· Hiệu chỉnh đơn vị (quan trọng): ba luồng dữ liệu tức thời/vòng đời/tiến trình con trước đây dùng 3 thang đo khác nhau (%×100, %×1000 nhưng cùng tên x10000), khiến 3 số trên cùng màn hình không so sánh được và cảnh báo ngưỡng không bao giờ kích hoạt. Thực đo 27 jiffies / 10.16s là 2.66%, bản cũ hiển thị 0.027% (thấp hơn 100 lần). Nay toàn module thống nhất đơn vị "% × 10000".
-· Loại bỏ dữ liệu không hợp lệ: giá trị không đọc được/vượt ngưỡng/phi lý đều xuất -1, giao diện hiển thị "—"; trong cửa sổ 10 giây không có jiffies tăng thêm sẽ báo "Không có hoạt động trong cửa sổ này", không vẽ 0.000% giả; chạy chưa đủ 2 phút sẽ báo "Chưa đủ mẫu", không hiển thị mức trung bình khởi động cao ảo; không đọc được SOC / usb_online không còn hiện "?%".
-· Nội dung đánh giá (verdict) chuyển sang phần trăm thực, không gắn ký hiệu ‱ vào số nguyên thô.
-· Sửa xung đột ô nhập và bộ gõ: toàn bộ ô số chuyển sang text + inputmode=numeric + pattern; bỏ qua kiểm tra và vẽ lại toàn khối trong lúc gõ tổ hợp (compositionstart/end); khi đang nhập chỉ viền đỏ không bật toast, thông báo vượt ngưỡng dời sang lúc rời ô và không lặp lại trong 2.5 giây; làm mới mỗi 2 giây không ghi đè ô đang nhập; thiếu d.valid không còn văng lỗi.
-· Dọn chữ ký: toàn bộ chữ ký/nhãn nguồn trong module đã được gỡ bỏ và thay bằng thông tin tối ưu theo máy.
+【v3578-vi-ios-ml: iOS 18 UI + 4 Ngôn ngữ + Sạch Play Integrity】
+· Giao diện WebUI thiết kế mới theo phong cách iOS 18 / Liquid Glass, hỗ trợ Tự động / Sáng / Tối (True OLED Black).
+· Hỗ trợ chuyển đổi tức thì 4 ngôn ngữ ngay trên WebUI: Tiếng Việt (VI), English (EN), Русский (RU), 简体中文 (ZH).
+· Sạch Play Integrity: loại bỏ hoàn toàn thư mục system/ (dùng core/bin/vfcs_boost + skip_mount + customize.sh) và cô lập debugfs bằng unshare -m + rprivate để không rò rỉ vào /proc/1/mountinfo.
+· Giữ nguyên 100% logic phần cứng an toàn của v3578: DT 14100mA, kênh DCHG_FCC, bảo vệ nhiệt 2 nguồn, tạm dừng nhanh và khôi phục nguyên bản một chạm.
 
 【Thông số phần cứng máy V2352A】
 · Giới hạn dòng DT: 14100mA (vivo,fchg-curr-max-ma)
-· Phân đoạn SOC bảng DT 200:349, giá trị đoạn lưu xen kẽ "Dòng:Áp"
-· Kênh tiêm dòng tự động chọn theo phần cứng khi chạy (thực đo trên máy: DCHG_FCC)
-· Dòng tiêm thực tế = Dòng tổng × Hệ số giảm theo nhiệt độ (97/91/81/72/63%)
-
-【Tính năng】
-· 3 chế độ: Mạnh / Êm dịu / Nguyên bản
-· Dòng tổng: mặc định 14100mA (chuẩn DT của máy), dòng tiêm = Dòng tổng × Giảm theo nhiệt độ
-· 5 phân đoạn dòng theo mức pin: dùng làm hạn mức đề xuất, mặc định đồng đều
-· Ngưỡng nhiệt độ và phần trăm giảm dòng tùy chỉnh được (mặc định 340/346/401/450/500 → 97/91/81/72/63%)
-· Tạm dừng tăng tốc / Khôi phục nguyên bản một chạm
-· Công tắc nhật ký: tùy chọn bật/tắt ghi nhật ký hoạt động
-· Kiểm tra sức khỏe một chạm trên WebUI (trạng thái daemon/watchdog, nhịp tim, mức chiếm CPU, tồn dư tầng voter)
+· Kênh tiêm dòng: DCHG_FCC (pmic-votable)
+· Dòng tiêm thực tế = min(Phân đoạn SOC, Dòng tổng × Giảm nhiệt 97/91/81/72/63%)
 
 【Chẩn đoán】
-sh <module>/core/bin/vfcs_boost {getjson|table|debugdump|logs|votdiag|health}
-Có thể xuất gói chẩn đoán ra /sdcard/Download ngay tại trang chủ WebUI.
+sh /data/adb/modules/v2352a_charge_boost/core/bin/vfcs_boost {getjson|table|debugdump|logs|votdiag|health}
 
-【An toàn】
-Toàn bộ chỉ ghi sysfs / debugfs ở tầng người dùng (userspace), không sửa phân vùng hệ thống, không flash, không remount, không bind mount. Gỡ cài đặt sẽ tự động khôi phục về mặc định nhà sản xuất.
+【GitHub & Trang Web】
+https://huyzxr.github.io/v2352a-charge-boost-vi/

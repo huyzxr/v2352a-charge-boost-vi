@@ -1,11 +1,12 @@
-## v3578-vi-ios (35783)
+## v3578-vi-ios-ml (35784)
 
-- **Thiết kế lại toàn bộ WebUI theo phong cách iOS 18 / Liquid Glass**:
-  - Hỗ trợ chế độ Sáng (iOS Light), Tối (OLED Black) và Tự động theo hệ thống (có nút đổi nhanh ngay thanh tiêu đề).
-  - Bố cục Inset Grouped Cards, thẻ công suất + nhiệt độ nổi bật, lưới thông số 2×2 kiểu Widget iOS, thanh điều hướng kính mờ nổi, thanh trượt iOS Slider, thông báo Dynamic Island và hộp thoại chuẩn iOS Alert.
-  - Bổ sung chế độ xem trước trực tiếp trên trình duyệt cho trang GitHub Pages (tự động dùng dữ liệu thật khi mở trong KernelSU).
+- **Hỗ trợ đa ngôn ngữ (4 ngôn ngữ ngay trong WebUI)**:
+  - **Tiếng Việt (VI)** · **English (EN)** · **Русский (RU)** · **简体中文 (ZH)**
+  - Nút chuyển nhanh kiểu **iOS Action Sheet** ngay trên thanh tiêu đề + thẻ chọn nhanh trong mục **Nâng cao / Advanced**, chuyển đổi tức thì toàn bộ giao diện, cảnh báo, hộp thoại và báo cáo kiểm tra sức khỏe.
+- **Giao diện iOS 18 / Liquid Glass**:
+  - Hỗ trợ Tự động / Sáng (iOS Grouped) / Tối (True OLED Black).
+  - Thẻ Công suất + Nhiệt độ kiểu Apple Battery Health, lưới widget 2×2, thanh điều hướng kính mờ nổi, iOS Slider, iOS Alert và thông báo kiểu Dynamic Island.
 - **Sạch Play Integrity**:
-  - Xóa thư mục `system/` (dùng `core/bin/vfcs_boost` + `skip_mount` + `customize.sh`) để không mount `/system/bin`.
-  - Cô lập `debugfs` bằng `unshare -m` + `rprivate` để không rò rỉ vào global mountinfo.
-- **Việt hóa 100%** toàn bộ WebUI, `module.prop`, `action.sh`, `service.sh`, `logdump.sh`, `uninstall.sh` và `vfcs_boost`.
-- **Hỗ trợ cập nhật trực tiếp** qua `updateJson` từ GitHub.
+  - Bỏ hoàn toàn thư mục `system/` (`core/bin/vfcs_boost` + `skip_mount` + `customize.sh`) → không mount `/system/bin`.
+  - Cô lập `debugfs` trong mount namespace riêng (`unshare -m` + `rprivate`) → không rò rỉ `/sys/kernel/debug` vào `/proc/1/mountinfo`.
+- **Trang giới thiệu GitHub Pages mới** với mô phỏng điện thoại tương tác trực tiếp WebUI (4 ngôn ngữ + Sáng/Tối).
