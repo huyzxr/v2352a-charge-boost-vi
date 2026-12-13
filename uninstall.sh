@@ -696,7 +696,16 @@ fi
 if [ "$WROTE_NODE" = "0" ]; then
 	DONE="Node đã là 0 (trạng thái nguyên bản = không tham gia đề xuất), không cần thay đổi"
 elif [ -z "$UNINST_RESTORE_BY" ]; then
-	if [ -e "$NODE" ]; then
+	# Dimensity / legacy vivo/iQOO: ưu tiên khôi phục bản sao lưu .vivo_orig (giá trị gốc khác 0)
+	if [ -s /data/adb/v2352a_charge_boost.vivo_orig ]; then
+		while IFS='|' read -r _vtag _vpath _vval; do
+			[ -n "$_vpath" ] && [ -e "$_vpath" ] && [ -n "$_vval" ] || continue
+			printf '%s\n' "$_vval" > "$_vpath" 2>/dev/null
+			[ "$_vpath" = "$NODE" ] && DONE="Khôi phục nguyên bản vivo_hal (${_vval}mA)"
+		done < /data/adb/v2352a_charge_boost.vivo_orig 2>/dev/null
+	fi
+	# V2352A / vivo Snapdragon voter: trạng thái xuất xưởng fchg_fcc_ma = 0
+	if [ -z "$DONE" ] && [ -e "$NODE" ]; then
 		echo 0 > "$NODE" 2>/dev/null
 		if [ "$(cat "$NODE" 2>/dev/null)" = "0" ]; then
 			DONE="Đã trả về 0 (nguyên bản: không tham gia đề xuất, giá trị cũ ${_cur_node:-không rõ} đã hủy)"
@@ -858,21 +867,18 @@ for _ut in DCHG_FCC FCC MAIN_FCC CP_FCC USER_FCC USER_IBAT USER_INPUT USER_IBUS 
 	_vote_release "$_ut"
 done
 
-# ---- 1.2 Khôi phục dự phòng cho các node Universal HAL (Xiaomi/OPPO/Samsung/MTK/AOSP) ----
-_UNIV_ORIG="/data/adb/v2352a_charge_boost.univ_orig"
-if [ -s "$_UNIV_ORIG" ]; then
-	while IFS='|' read -r _utag _upath _uval; do
-		[ -n "$_upath" ] && [ -e "$_upath" ] || continue
-		if [ "$_utag" = "mtk_cmd" ]; then
-			printf '%s\n' "-1 -1" > "$_upath" 2>/dev/null
-		elif [ -n "$_uval" ]; then
-			printf '%s\n' "$_uval" > "$_upath" 2>/dev/null
-		fi
-	done < "$_UNIV_ORIG" 2>/dev/null
-	echo "v2352a_charge_boost: Đã khôi phục bản ghi Universal HAL ($_UNIV_ORIG)" \
-		>> /data/adb/v2352a_charge_boost.log 2>/dev/null
-fi
-rm -f "$_UNIV_ORIG" 2>/dev/null
+# ---- 1.2 Khôi phục dự phòng cho các node vivo/iQOO HAL (Dimensity vfcs / cms / psy) ----
+for _V_ORIG in /data/adb/v2352a_charge_boost.vivo_orig /data/adb/v2352a_charge_boost.univ_orig; do
+	if [ -s "$_V_ORIG" ]; then
+		while IFS='|' read -r _vtag _vpath _vval; do
+			[ -n "$_vpath" ] && [ -e "$_vpath" ] && [ -n "$_vval" ] || continue
+			printf '%s\n' "$_vval" > "$_vpath" 2>/dev/null
+		done < "$_V_ORIG" 2>/dev/null
+		echo "v2352a_charge_boost: Đã khôi phục bản ghi vivo/iQOO HAL ($_V_ORIG)" \
+			>> /data/adb/v2352a_charge_boost.log 2>/dev/null
+	fi
+	rm -f "$_V_ORIG" 2>/dev/null
+done
 
 # ---- 1.5 防掉档还原：场景节点回 1、vivo 属性群回原值 ----
 #   防掉档期间把 7 个 scene_ctrl 节点压成 0、并改了 5 个 persist.vivo.*
@@ -959,6 +965,7 @@ rm -f /data/adb/v2352a_charge_boost.status.json.tmp
 # ★ v3534：DT 表探测缓存。不清的话卸载后会在 /data/adb 留一个孤儿文件。
 rm -f /data/adb/v2352a_charge_boost.dtcache
 rm -f /data/adb/v2352a_charge_boost.dtcache.tmp
+rm -f /data/adb/v2352a_charge_boost.vivo_orig
 rm -f /data/adb/v2352a_charge_boost.univ_orig
 rm -f /data/adb/v2352a_charge_boost.beat
 rm -f /data/adb/v2352a_charge_boost.mark

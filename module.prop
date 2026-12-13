@@ -1,27 +1,23 @@
 id=v2352a_charge_boost
-name=Universal Android Charge Boost [iOS 18 UI · VI/EN/RU/ZH]
-version=4.0-universal-ios
-versionCode=40000
+name=vivo / iQOO OriginOS Charge Boost [iOS 18 UI · VI/EN/RU/ZH]
+version=4.1-vivo-iqoo-ios
+versionCode=41000
 author=huyzxr (Huy)
 updateJson=https://raw.githubusercontent.com/huyzxr/v2352a-charge-boost-vi/main/update.json
-description=Module tăng tốc sạc đa thiết bị Android (Universal HAL) bởi huyzxr · Tự động dò phần cứng & móc đúng kênh sạc (vivo/iQOO, Xiaomi/HyperOS, OPPO/OnePlus/Realme, Samsung SIOP, Qualcomm PMIC Voter, MediaTek, Generic power_supply) · Giao diện iOS 18 Liquid Glass · 4 ngôn ngữ (VI/EN/RU/ZH) · Sạch Play Integrity. GitHub: https://github.com/huyzxr/v2352a-charge-boost-vi
+description=Module tăng tốc sạc chuyên biệt cho toàn bộ thiết bị vivo & iQOO (OriginOS / FuntouchOS — Snapdragon & Dimensity) bởi huyzxr · Tự động đọc Device Tree từng máy & móc đúng kênh FlashCharge (PMIC Voter / VFCS Sysfs / CMS / PSY) · Hỗ trợ 1S & 2S Dual-Cell · Giao diện iOS 18 Liquid Glass · 4 ngôn ngữ (VI/EN/RU/ZH) · Sạch 100% Play Integrity. GitHub: https://github.com/huyzxr/v2352a-charge-boost-vi
 
 【Tác giả & Liên kết】
 · Tác giả: huyzxr (Huy)
 · GitHub: https://github.com/huyzxr/v2352a-charge-boost-vi
 · Trang Web & Xem trước UI: https://huyzxr.github.io/v2352a-charge-boost-vi/
 
-【v4.0-universal-ios: Universal Multi-OEM Android Edition】
-· Bổ sung lớp Universal Hardware Adapter Layer (core/bin/univ_hal.sh) tự động dò cấu hình từng máy khi chạy:
-  - vivo / iQOO (Qualcomm & Dimensity): giữ nguyên 100% logic gốc V2352A (DT 14100mA + DCHG_FCC), không hồi quy.
-  - Xiaomi / Redmi / POCO (HyperOS/MIUI): tự động móc qcom-battery/restricted_current hoặc battery/constant_charge_current* (tự nhận diện µA/mA) + đồng bộ charge_control_limit.
-  - OPPO / OnePlus / Realme (SuperVOOC/VOOC): hỗ trợ pin 1S & 2S Dual-Cell, tự động điều phối oplus_chg/cool_down + bcc_current.
-  - Samsung Galaxy (Snapdragon & Exynos): tự động điều phối battery/siop_level (0–100%) theo bảo vệ nhiệt 2 nguồn.
-  - Qualcomm tổng quát (Nothing, Pixel, Motorola, ASUS, Nubia, AOSP): tự quét pmic-votable (FCC/MAIN_FCC/CP_FCC/USB_ICL) trong namespace riêng, tự nhận diện µA/mA và bỏ qua voter miền %.
-  - MediaTek (Dimensity / Helio): hỗ trợ mtk-master-charger và proc/mtk_battery_cmd/current_cmd (tự trả -1 -1 khi ngừng).
-  - Generic Linux power_supply + chế độ Chỉ giám sát an toàn nếu kernel khóa ghi.
-· Cân bằng & An toàn: tự suy trần dòng từ phần cứng từng máy (không ép 14100mA sang máy khác), sao lưu giá trị gốc trước khi ghi và khôi phục đối xứng khi tạm dừng / quá nhiệt / rút sạc / gỡ module.
-· Giao diện WebUI iOS 18 Liquid Glass hiển thị động tên máy, SoC, 1S/2S, backend & công suất ước tính · 4 ngôn ngữ (VI/EN/RU/ZH) · Sạch Play Integrity.
+【v4.1-vivo-iqoo-ios: Chuyên biệt toàn dòng vivo & iQOO (OriginOS / FuntouchOS)】
+· Bổ sung lớp vivo / iQOO HAL chuyên sâu (core/bin/vivo_hal.sh) tự động nhận diện từng dòng máy vivo/iQOO:
+  - vivo / iQOO Snapdragon (iQOO Z9 Turbo, iQOO 12/13, Neo9/Neo10, X100/X200 Ultra...): tự móc pmic-votable (ưu tiên DCHG_FCC, tự dự phòng FCC/MAIN_FCC/CP_FCC, tự nhận diện mA/µA và lọc bỏ voter miền %).
+  - vivo / iQOO Dimensity (vivo X200/X200 Pro, X100/X100 Pro, iQOO Neo9S/Neo10 Pro...): tự móc vfcs_class/fchg_fcc_ma, tự sao lưu & khôi phục chính xác giá trị gốc khác 0 (không ghi 0 gây tụt sạc khi dừng/gỡ).
+  - Hỗ trợ tự nhận diện pin 1S & 2S Dual-Cell, tự đọc OriginOS / FuntouchOS & trần dòng Device Tree (vivo,fchg-curr-max-ma) của từng máy.
+  - Hỗ trợ máy vivo V/Y/S/FuntouchOS đời cũ (cms_class / power_supply), đồng thời khóa ghi an toàn nếu cài nhầm sang máy hãng khác.
+· Giao diện iOS 18 Liquid Glass hiển thị động tên máy, SoC, phiên bản OriginOS, pin 1S/2S & kênh tiêm thực tế · 4 ngôn ngữ (VI/EN/RU/ZH) · Sạch 100% Play Integrity.
 
 【Chẩn đoán】
-sh /data/adb/modules/v2352a_charge_boost/core/bin/vfcs_boost {hwinfo|status|getjson|debugdump|health}
+sh /data/adb/modules/v2352a_charge_boost/core/bin/vfcs_boost {hwinfo|status|getjson|votdiag|debugdump|health}

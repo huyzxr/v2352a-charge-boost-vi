@@ -335,7 +335,7 @@ draw_menu() {
 
 	echo ""
 	echo "========================================"
-	echo "  Universal Charge Boost · ${dev_name}"
+	echo "  vivo / iQOO Charge Boost · ${dev_name}"
 	[ -n "$dev_model" ] && echo "  Model: ${dev_model}"
 	echo "  Tác giả: huyzxr (Huy)"
 	echo "  GitHub: https://github.com/huyzxr/v2352a-charge-boost-vi"
@@ -451,7 +451,7 @@ main() {
 		logs|logdump|dump)
 			echo ""
 			echo "========================================"
-			echo "  Universal Charge Boost · Xuất nhật ký gỡ lỗi"
+			echo "  vivo / iQOO Charge Boost · Xuất nhật ký gỡ lỗi"
 			echo "========================================"
 			echo ""
 			DUMP_SH="$MODDIR/logdump.sh"

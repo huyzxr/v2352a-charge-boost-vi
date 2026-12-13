@@ -71,10 +71,10 @@ _dbg_mount() {
 	mount -t debugfs none /sys/kernel/debug 2>/dev/null
 }
 
-# ---- Universal Multi-OEM Hardware Adapter Layer (v4.0) ----
-_UNIV_HAL="${0%/*}/univ_hal.sh"
-[ -f "$_UNIV_HAL" ] || _UNIV_HAL="/data/adb/modules/v2352a_charge_boost/core/bin/univ_hal.sh"
-[ -f "$_UNIV_HAL" ] && . "$_UNIV_HAL"
+# ---- vivo / iQOO OriginOS Hardware Adapter Layer (v4.1) ----
+_VIVO_HAL="${0%/*}/vivo_hal.sh"
+[ -f "$_VIVO_HAL" ] || _VIVO_HAL="/data/adb/modules/v2352a_charge_boost/core/bin/vivo_hal.sh"
+[ -f "$_VIVO_HAL" ] && . "$_VIVO_HAL"
 #
 # vivo / iQOO 充电加速（跨平台：天玑 + 骁龙）
 # 纯 userspace 实现，不修改任何分区 / 内核 / DT。
@@ -429,9 +429,9 @@ cal_dt_max() {
 	local v
 	[ -n "$CAL_DT_MAX_CACHE" ] && { echo "$CAL_DT_MAX_CACHE"; return 0; }
 
-	if [ "${UNIV_IS_VIVO:-1}" = "0" ] && [ -n "${UNIV_HW_CAP_MA:-}" ]; then
-		CAL_DT_MAX_CACHE="$UNIV_HW_CAP_MA"
-		echo "$UNIV_HW_CAP_MA"
+	if [ -n "${VIVO_HW_CAP_MA:-}" ] && [ "${VIVO_MODEL:-}" != "V2352A" ]; then
+		CAL_DT_MAX_CACHE="$VIVO_HW_CAP_MA"
+		echo "$VIVO_HW_CAP_MA"
 		return 0
 	fi
 
@@ -483,7 +483,7 @@ cal_max() {
 	else
 		# 读不到 DT：不编造，用 CAL_MAX 兜底并记录（WebUI 会显示 calDt=null）
 		v="$CAL_MAX"
-		case "$v" in ''|*[!0-9]*) v="${UNIV_HW_CAP_MA:-14100}" ;; esac
+		case "$v" in ''|*[!0-9]*) v="${VIVO_HW_CAP_MA:-14100}" ;; esac
 	fi
 
 	# 绝对保护线：任何情形都不允许超过
@@ -516,25 +516,25 @@ SEG_LOW2_NAME="Thấp"
 
 RESTORE_MA=9720
 
-# ---- Universal Multi-OEM Runtime Calibration ----
-# On vivo/iQOO (UNIV_IS_VIVO=1): keeps 100% original V2352A/vivo defaults.
-# On all other Android devices (UNIV_IS_VIVO=0): auto-derives safe hardware
-# ceiling, presets, and thermal caps from the device's own kernel/sysfs.
-if command -v univ_init >/dev/null 2>&1; then
-	univ_init
-	if [ "$UNIV_IS_VIVO" = "0" ]; then
-		CAL_MAX="$UNIV_HW_CAP_MA"
-		CAL_OC_MAX="$UNIV_HW_CAP_MA"
-		IBAT_DEFAULT="$UNIV_HW_CAP_MA"
-		I_FALLBACK="$UNIV_HW_CAP_MA"
-		I_LOW="$UNIV_HW_CAP_MA"; I_MID="$UNIV_HW_CAP_MA"; I_PEAK="$UNIV_HW_CAP_MA"
-		I_MID2="$UNIV_HW_CAP_MA"; I_LOW2="$UNIV_HW_CAP_MA"
-		VALID_CURRENTS="$UNIV_VALID_CURRENTS"
-		CAP_A=$((UNIV_HW_CAP_MA * 70 / 100))
-		CAP_B=$((UNIV_HW_CAP_MA * 45 / 100))
-		RESTORE_MA="$UNIV_HW_CAP_MA"
+# ---- vivo / iQOO Per-Model Runtime Calibration ----
+# On V2352A (iQOO Z9 Turbo): preserves exact tested 14100 mA / CAP_A=9720 / CAP_B=5765.
+# On every other vivo / iQOO (Snapdragon & Dimensity): derives ceiling, presets & thermal
+# caps dynamically from that device's own Device Tree / voter / sysfs.
+if command -v vivo_init >/dev/null 2>&1; then
+	vivo_init
+	if [ "$VIVO_MODEL" != "V2352A" ]; then
+		CAL_MAX="$VIVO_HW_CAP_MA"
+		CAL_OC_MAX="$VIVO_HW_CAP_MA"
+		IBAT_DEFAULT="$VIVO_HW_CAP_MA"
+		I_FALLBACK="$VIVO_HW_CAP_MA"
+		I_LOW="$VIVO_HW_CAP_MA"; I_MID="$VIVO_HW_CAP_MA"; I_PEAK="$VIVO_HW_CAP_MA"
+		I_MID2="$VIVO_HW_CAP_MA"; I_LOW2="$VIVO_HW_CAP_MA"
+		VALID_CURRENTS="$VIVO_VALID_CURRENTS"
+		CAP_A=$((VIVO_HW_CAP_MA * 70 / 100))
+		CAP_B=$((VIVO_HW_CAP_MA * 45 / 100))
+		RESTORE_MA="$VIVO_HW_CAP_MA"
 		CAL_DANGER=1500
-		[ "$UNIV_HW_CAP_MA" -lt 3000 ] && CAL_DANGER=1000
+		[ "$VIVO_HW_CAP_MA" -lt 3000 ] && CAL_DANGER=1000
 	fi
 fi
 
@@ -922,9 +922,9 @@ read_temp_board() {
 		BOARD_ZONE_CACHE=""
 	fi
 
-	# Only use blind thermal_zone index fallback on vivo devices; on non-vivo
-	# phones thermal_zone43/45/50 may be CPU/GPU sensors (>80C) and cause false release.
-	if [ "${UNIV_IS_VIVO:-1}" = "1" ]; then
+	# Only use blind thermal_zone50/45/43 fallback on V2352A; other vivo/iQOO models
+	# use named board/charger/skin/pmic zones to avoid reading a CPU core by accident.
+	if [ "${VIVO_MODEL:-}" = "V2352A" ]; then
 		for f in \
 			/sys/class/thermal/thermal_zone50/temp \
 			/sys/class/thermal/thermal_zone45/temp \
@@ -1380,22 +1380,25 @@ DROP_SESSION=0
 
 load_safe_table() {
 	local m
-	m="${UNIV_MODEL:-$(getprop ro.product.vendor.model 2>/dev/null)}"
+	m="${VIVO_MODEL:-$(getprop ro.product.vendor.model 2>/dev/null)}"
 	[ -n "$m" ] || m=$(getprop ro.product.model 2>/dev/null)
 	DEV_MODEL="$m"
 
-	if [ "${UNIV_IS_VIVO:-1}" = "0" ]; then
-		DEV_CLASS="${UNIV_BACKEND:-readonly}"
-	else
-		if [ ! -d /sys/kernel/debug/pmic-votable ]; then
-			_dbg_mount
-		fi
-		if _vot_any_ready; then
-			DEV_CLASS="qcom"
-		else
-			DEV_CLASS="mtk"
-		fi
-	fi
+	case "${VIVO_BACKEND:-}" in
+		vivo_voter) DEV_CLASS="qcom" ;;
+		vivo_vfcs)  DEV_CLASS="mtk" ;;
+		vivo_cms|vivo_psy|readonly) DEV_CLASS="$VIVO_BACKEND" ;;
+		*)
+			if [ ! -d /sys/kernel/debug/pmic-votable ]; then
+				_dbg_mount
+			fi
+			if _vot_any_ready; then
+				DEV_CLASS="qcom"
+			else
+				DEV_CLASS="mtk"
+			fi
+			;;
+	esac
 
 	# 安全上限：SAFE_CAP>0 时用户自定义统一上限；=0 时不做静态封顶
 	# （仅保留反应式防掉压，见 apply_safe_ceiling）。
@@ -1603,8 +1606,8 @@ protocol_ready() {
 	# 此时放行等于在协议协商前就抢跑，反而会钉死 IC。
 	case "$uv" in
 		''|*[!0-9]*)
-			# Universal non-vivo fallback: some MTK/Samsung/VOOC kernels do not expose usb/voltage_now
-			if [ "${UNIV_IS_VIVO:-1}" = "0" ]; then
+			# Fallback for Dimensity/FuntouchOS vivo models without usb/voltage_now
+			if [ "${VIVO_MODEL:-}" != "V2352A" ] && [ "${VIVO_IS_VIVO_DEV:-0}" = "1" ]; then
 				local _bst=""
 				read -r _bst < /sys/class/power_supply/battery/status 2>/dev/null
 				case "$_bst" in
@@ -1614,8 +1617,7 @@ protocol_ready() {
 			;;
 		*)
 			local _min_uv=5000000
-			# Universal non-vivo: allow >=4.0V for VOOC/SuperVOOC low-voltage high-current charging
-			[ "${UNIV_IS_VIVO:-1}" = "0" ] && _min_uv=4000000
+			[ "${VIVO_MODEL:-}" != "V2352A" ] && _min_uv=4500000
 			[ "$uv" -ge "$_min_uv" ] || return 1
 			[ "$PROTO_WARNED" = "1" ] || {
 				PROTO_WARNED=1
@@ -2149,10 +2151,8 @@ therm_name() {
 why_inactive() {
 	local soc=$1 tb=$2 tc=$3 online=$4 tstate=$5
 
-	if [ "${UNIV_IS_VIVO:-1}" = "1" ]; then
-		[ -e "$NODE" ] || { echo "Máy không có node $NODE, module không thể can thiệp"; return; }
-	elif [ "${UNIV_CAN_WRITE:-0}" != "1" ]; then
-		echo "${UNIV_WHY:-Kernel máy không mở giao diện điều khiển dòng sạc (chỉ giám sát)}"
+	if [ "${VIVO_CAN_WRITE:-0}" != "1" ]; then
+		echo "${VIVO_WHY:-Module này chỉ hỗ trợ thiết bị vivo / iQOO có kênh điều khiển sạc khả dụng}"
 		return
 	fi
 
@@ -2399,8 +2399,8 @@ apply_defaults() {
 		_I=$(sed -n 's/^VOTE_IBAT=\([0-9][0-9]*\)$/\1/p' "$PROFILE_FILE" 2>/dev/null | head -n 1)
 	fi
 	case "$_I" in ''|*[!0-9]*) _I="$IBAT_DEFAULT" ;; esac
-	case "$_I" in ''|*[!0-9]*) _I="${UNIV_HW_CAP_MA:-9000}" ;; esac
-	[ "$_I" -le 0 ] && _I="${UNIV_HW_CAP_MA:-9000}"
+	case "$_I" in ''|*[!0-9]*) _I="${VIVO_HW_CAP_MA:-9000}" ;; esac
+	[ "$_I" -le 0 ] && _I="${VIVO_HW_CAP_MA:-9000}"
 
 # 保留用户已设的 I_*（仅切换档位名，不复位电流）
 _KEEP_I="$APPLY_DEFAULTS_KEEP_I"
@@ -2553,7 +2553,7 @@ load_profile() {
 	#       ③ 无标记 / 非法值 → 用新默认 14100
 	#   已是最新版本（_iv == IBAT_VER）的 profile 完全不动。
 	_ibtgt="$IBAT_DEFAULT"
-	case "$_ibtgt" in ''|*[!0-9]*|0) _ibtgt="${UNIV_HW_CAP_MA:-14100}" ;; esac
+	case "$_ibtgt" in ''|*[!0-9]*|0) _ibtgt="${VIVO_HW_CAP_MA:-14100}" ;; esac
 	if [ "$MIGRATING" != "1" ]; then
 		if [ "$_iv" != "$IBAT_VER" ]; then
 			case "$VOTE_IBAT" in
@@ -2561,8 +2561,7 @@ load_profile() {
 					VOTE_IBAT="$_ibtgt"
 					;;
 				*)
-					# ① vivo v<=5 且值恰为 9000 -> 那是 v5 的旧默认，抬到 14100
-					if [ "${UNIV_IS_VIVO:-1}" = "1" ] && [ -n "$_iv" ] && [ "$_iv" -le 5 ]; then
+					if [ "${VIVO_MODEL:-}" = "V2352A" ] && [ -n "$_iv" ] && [ "$_iv" -le 5 ]; then
 						if [ "$VOTE_IBAT" = "9000" ]; then
 							log "Dòng tổng 9000mA là mặc định cũ của v5, đã nâng lên chuẩn DT của máy ${_ibtgt}mA"
 							VOTE_IBAT="$_ibtgt"
@@ -2573,8 +2572,8 @@ load_profile() {
 			IBAT_MIGRATE=1
 		fi
 	fi
-	# Universal safety clamp: never allow VOTE_IBAT from a copied profile to exceed this phone's safe ceiling
-	if [ "${UNIV_IS_VIVO:-1}" = "0" ] && [ -n "$_cap" ]; then
+	# Safety clamp for per-model vivo/iQOO DT ceiling
+	if [ -n "$_cap" ]; then
 		case "$VOTE_IBAT" in
 			''|*[!0-9]*) VOTE_IBAT="$_ibtgt" ;;
 			*) [ "$VOTE_IBAT" -gt "$_cap" ] && VOTE_IBAT="$_cap" ;;
@@ -2715,12 +2714,9 @@ VOTE_MODE=1
 #   实测往 DCHG_FCC 写 6000 → 电池电流立刻从 1.77A 拉到 4.92A；
 #     写 14100 → 4.48A；释放 → 掉回 0.72A。因果明确。
 VOTE_TARGETS="DCHG_FCC"
-VOTE_TARGETS_KNOWN="DCHG_FCC USER_IBAT USER_IBUS USER_INPUT"
-if [ "${UNIV_IS_VIVO:-1}" = "0" ]; then
-	VOTE_TARGETS_KNOWN="${UNIV_VOT_KNOWN:-DCHG_FCC FCC MAIN_FCC CP_FCC USER_FCC USER_IBAT USER_IBUS USER_INPUT USB_ICL}"
-	if [ "${UNIV_BACKEND:-}" = "qcom_voter" ] && [ -n "${UNIV_VOT_TARGET:-}" ]; then
-		VOTE_TARGETS="$UNIV_VOT_TARGET"
-	fi
+VOTE_TARGETS_KNOWN="${VIVO_VOT_KNOWN:-DCHG_FCC FCC MAIN_FCC CP_FCC USER_FCC USER_IBAT USER_IBUS USER_INPUT USB_ICL}"
+if [ "${VIVO_BACKEND:-}" = "vivo_voter" ] && [ -n "${VIVO_VOT_TARGET:-}" ]; then
+	VOTE_TARGETS="$VIVO_VOT_TARGET"
 fi
 VOTE_TARGETS_RESOLVED=""
 VOT_SEL_WHY=""
@@ -2847,13 +2843,13 @@ vot_resolve_targets() {
 	[ -n "$VOTE_TARGETS_RESOLVED" ] && return 0
 	VOTE_TARGETS_RESOLVED=1
 
-	if [ "${UNIV_IS_VIVO:-1}" = "0" ]; then
-		if [ "${UNIV_BACKEND:-}" = "qcom_voter" ] && [ -n "${UNIV_VOT_TARGET:-}" ]; then
-			VOTE_TARGETS="$UNIV_VOT_TARGET"
-			VOT_SEL_WHY="Universal HAL (${UNIV_CHANNEL}, ${UNIV_UNIT})"
+	if [ "${VIVO_MODEL:-}" != "V2352A" ]; then
+		if [ "${VIVO_BACKEND:-}" = "vivo_voter" ] && [ -n "${VIVO_VOT_TARGET:-}" ]; then
+			VOTE_TARGETS="$VIVO_VOT_TARGET"
+			VOT_SEL_WHY="vivo/iQOO HAL (${VIVO_CHANNEL}, ${VIVO_UNIT})"
 		else
 			VOTE_TARGETS=""
-			VOT_SEL_WHY="Universal HAL (${UNIV_BACKEND:-readonly}: ${UNIV_CHANNEL:-monitor-only})"
+			VOT_SEL_WHY="vivo/iQOO HAL (${VIVO_BACKEND:-readonly}: ${VIVO_CHANNEL:-monitor-only})"
 		fi
 		return 0
 	fi
@@ -3640,9 +3636,7 @@ ST_CUR=""; ST_GEAR=""; ST_PWR=""; ST_PSRC=""
 ST_THERM=""; ST_CAP=""; ST_TMED=""
 
 do_once() {
-	if [ "${UNIV_IS_VIVO:-1}" = "1" ]; then
-		[ -e "$NODE" ] || return 1
-	elif [ "${UNIV_CAN_WRITE:-0}" != "1" ]; then
+	if [ "${VIVO_CAN_WRITE:-0}" != "1" ]; then
 		return 1
 	fi
 
@@ -3820,22 +3814,22 @@ do_once() {
 	#    并叠加防降流安全封顶。
 	# ============================================================
 	# ============================================================
-	#  Universal Multi-OEM Backend Dispatch (v4.0)
+	#  vivo / iQOO Multi-Model Backend Dispatch (v4.1)
 	# ------------------------------------------------------------
-	#  Non-vivo devices route through univ_hal.sh (oplus_chg,
-	#  samsung_siop, xiaomi_sysfs, qcom_voter, mtk_sysfs, generic_psy).
-	#  vivo/iQOO devices (UNIV_IS_VIVO=1) fall straight through to the
-	#  original calibrated V2352A/vivo voter/sysfs engine below.
+	#  · V2352A (iQOO Z9 Turbo) keeps its exact native voter path below.
+	#  · All other vivo & iQOO models (Snapdragon DCHG_FCC/FCC/MAIN_FCC,
+	#    Dimensity vfcs_class/fchg_fcc_ma, legacy cms_class & power_supply)
+	#    dispatch cleanly through vivo_apply() with unit scaling & backup.
 	# ============================================================
-	if [ "${UNIV_IS_VIVO:-1}" = "0" ]; then
+	if [ "${VIVO_MODEL:-}" != "V2352A" ] || [ "${VIVO_BACKEND:-}" != "vivo_voter" ]; then
 		if [ "$VOTE_MODE" != "1" ]; then
 			ST_GEAR="Đã tắt điều khiển trực tiếp"
 			ST_CAP="VOTE_MODE=0"
-			univ_restore >/dev/null 2>&1
+			vivo_restore >/dev/null 2>&1
 			return 1
 		fi
-		if [ "${UNIV_CAN_WRITE:-0}" != "1" ]; then
-			ST_GEAR="Chỉ giám sát (${UNIV_BACKEND:-readonly})"
+		if [ "${VIVO_CAN_WRITE:-0}" != "1" ]; then
+			ST_GEAR="Chỉ giám sát (${VIVO_BACKEND:-readonly})"
 			ST_CAP="readonly"
 			return 1
 		fi
@@ -3850,13 +3844,13 @@ do_once() {
 		if [ -n "$_vot_ib" ] && [ "$_vot_ib" -lt "$VOTE_FLOOR_MIN" ]; then
 			_vot_ib=$VOTE_FLOOR_MIN
 		fi
-		if [ -n "$_vot_ib" ] && univ_apply "$_vot_ib" "$THERM_STATE"; then
+		if [ -n "$_vot_ib" ] && vivo_apply "$_vot_ib"; then
 			ST_CUR="$_vot_ib"
-			ST_GEAR="Universal HAL (${UNIV_BACKEND})"
+			ST_GEAR="vivo/iQOO HAL (${VIVO_BACKEND})"
 			ST_CAP="$_vot_ib"
 			return 0
 		fi
-		ST_CAP="Ngắt mạch Universal HAL"
+		ST_CAP="Ngắt mạch vivo/iQOO HAL"
 		return 1
 	fi
 
@@ -4110,8 +4104,10 @@ read_original() {
 restore_to_system() {
 	local stage mv bval orig back
 
-	if [ "${UNIV_IS_VIVO:-1}" = "0" ] && command -v univ_restore >/dev/null 2>&1; then
-		univ_restore
+	# Model-aware restore: Dimensity vivo_vfcs restores exact non-0 backup,
+	# V2352A voter path releases DCHG_FCC and keeps fchg_fcc_ma=0.
+	if [ "${VIVO_MODEL:-}" != "V2352A" ] && command -v vivo_restore >/dev/null 2>&1; then
+		vivo_restore
 		return $?
 	fi
 
@@ -5298,8 +5294,8 @@ loop() {
 			if [ "$last_online" = "1" ]; then
 				# 刚拔线：这一轮负责把干预撤干净，然后才进休眠
 				VOT_SWEEP_ALL=0
-				if [ "${UNIV_IS_VIVO:-1}" = "0" ] && command -v univ_restore >/dev/null 2>&1; then
-					[ "${UNIV_WROTE:-0}" != "0" ] && univ_restore >/dev/null 2>&1
+				if [ "${VIVO_WROTE:-0}" != "0" ] && command -v vivo_restore >/dev/null 2>&1; then
+					vivo_restore >/dev/null 2>&1
 				else
 					vot_release
 				fi
@@ -5416,9 +5412,9 @@ loop() {
 			vot_release
 			log "Trả về hệ thống: rc=$rc $(fmt_state "$rc") (đã hủy mức tiêm gần nhất ${VOT_LAST_WANT:-Không rõ}mA)"
 		fi
-		if [ "$rc" != "0" ] && [ "${UNIV_IS_VIVO:-1}" = "0" ] && [ "${UNIV_WROTE:-0}" != "0" ]; then
-			_ur=$(univ_restore 2>/dev/null)
-			log "Trả về hệ thống Universal: rc=$rc $(fmt_state "$rc") (${_ur:-ok})"
+		if [ "$rc" != "0" ] && [ "${VIVO_WROTE:-0}" != "0" ] && command -v vivo_restore >/dev/null 2>&1; then
+			_vr_msg=$(vivo_restore 2>/dev/null)
+			log "Trả về hệ thống vivo/iQOO: rc=$rc $(fmt_state "$rc") (${_vr_msg:-ok})"
 		fi
 
 		# ---- 静默状态也要留痕（修诊断盲区）----
@@ -5526,14 +5522,12 @@ emit_json() {
 	_online="$PF_ONLINE"
 	# ★ v3543：read 内建，三处 cat → 零 fork。
 	_nv=""
-	if [ "${UNIV_IS_VIVO:-1}" = "0" ]; then
-		if [ "${UNIV_BACKEND:-}" = "qcom_voter" ] && [ -n "${UNIV_VOT_TARGET:-}" ]; then
-			read -r _nv < "$VOT_ROOT/$UNIV_VOT_TARGET/force_val" 2>/dev/null
-			case "$_nv" in ''|*[!0-9]*) _nv="" ;; *) [ "${UNIV_SCALE:-1}" = "1000" ] && [ "$_nv" -ge 100000 ] && _nv=$((_nv / 1000)) ;; esac
-		elif [ -n "${UNIV_NODE:-}" ] && [ -r "$UNIV_NODE" ]; then
-			read -r _nv < "$UNIV_NODE" 2>/dev/null
-			case "$_nv" in ''|*[!0-9-]*) _nv="" ;; *) [ "${UNIV_SCALE:-1}" = "1000" ] && [ "$_nv" -ge 100000 ] && _nv=$((_nv / 1000)) ;; esac
-		fi
+	if [ "${VIVO_BACKEND:-}" = "vivo_voter" ] && [ -n "${VIVO_VOT_TARGET:-}" ] && [ "${VIVO_MODEL:-}" != "V2352A" ]; then
+		read -r _nv < "$VOT_ROOT/$VIVO_VOT_TARGET/force_val" 2>/dev/null
+		case "$_nv" in ''|*[!0-9]*) _nv="" ;; *) [ "${VIVO_SCALE:-1}" = "1000" ] && [ "$_nv" -ge 100000 ] && _nv=$((_nv / 1000)) ;; esac
+	elif [ -n "${VIVO_NODE:-}" ] && [ -r "$VIVO_NODE" ]; then
+		read -r _nv < "$VIVO_NODE" 2>/dev/null
+		case "$_nv" in ''|*[!0-9-]*) _nv="" ;; *) [ "${VIVO_SCALE:-1}" = "1000" ] && [ "$_nv" -ge 100000 ] && _nv=$((_nv / 1000)) ;; esac
 	else
 		read -r _nv < "$NODE" 2>/dev/null
 	fi
@@ -5655,11 +5649,11 @@ emit_json() {
 	local _logen_live="$PLF_LOG_EN"
 
 	local _vr=0
-	if [ "${UNIV_IS_VIVO:-1}" = "0" ]; then
-		[ "${UNIV_CAN_WRITE:-0}" = "1" ] && _vr=1
-		VOT_WHY="${UNIV_WHY:-}"
+	if [ "${VIVO_CAN_WRITE:-0}" = "1" ]; then
+		_vr=1
+		[ "${VIVO_BACKEND:-}" = "vivo_voter" ] && votable_ready >/dev/null 2>&1
 	else
-		votable_ready >/dev/null 2>&1 && _vr=1
+		VOT_WHY="${VIVO_WHY:-}"
 	fi
 
 	local _why _active
@@ -5678,43 +5672,33 @@ emit_json() {
 
 	# ---- 字符串清洗：一次性去引号/反斜杠/换行，避免逐字段 fork ----
 	local _S_name _S_devc _S_devm _S_vt _S_vwhy _S_why _S_valid
-	local _S_brand _S_market _S_soc _S_and _S_backend _S_chan _S_unit _S_capsrc
-	# ★ v3543：零 fork 版本。原来 7 次 $(printf | tr) = 14 个进程，
-	#   现在用 shell 参数展开纯内建完成，零 fork。
-	_S_name=${PROFILE_NAME//\"/}
-	_S_name=${_S_name//\\/}
-	_S_devc=${DEV_CLASS//\"/}
-	_S_devc=${_S_devc//\\/}
-	_S_devm=${DEV_MODEL//\"/}
-	_S_devm=${_S_devm//\\/}
-	if [ "${UNIV_IS_VIVO:-1}" = "0" ]; then
-		_S_vt=${UNIV_CHANNEL//\"/}
+	local _S_brand _S_market _S_soc _S_and _S_oos _S_backend _S_chan _S_unit _S_capsrc
+	_S_name=${PROFILE_NAME//\"/}; _S_name=${_S_name//\\/}
+	_S_devc=${DEV_CLASS//\"/};    _S_devc=${_S_devc//\\/}
+	_S_devm=${DEV_MODEL//\"/};    _S_devm=${_S_devm//\\/}
+	if [ -n "${VIVO_CHANNEL:-}" ]; then
+		_S_vt=${VIVO_CHANNEL//\"/}
 	else
 		_S_vt=${VOTE_TARGETS//\"/}
 	fi
 	_S_vt=${_S_vt//\\/}
-	_S_vwhy=${VOT_WHY//\"/}
-	_S_vwhy=${_S_vwhy//\\/}
-	_S_why=${_why//\"/}
-	_S_why=${_S_why//\\/}
-	_S_valid=${VALID_CURRENTS//\"/}
-	_S_valid=${_S_valid//\\/}
-	_S_brand=${UNIV_BRAND//\"/};     _S_brand=${_S_brand//\\/}
-	_S_market=${UNIV_MARKET//\"/};   _S_market=${_S_market//\\/}
-	_S_soc=${UNIV_SOC//\"/};         _S_soc=${_S_soc//\\/}
-	_S_and=${UNIV_ANDROID//\"/};     _S_and=${_S_and//\\/}
-	_S_backend=${UNIV_BACKEND//\"/}; _S_backend=${_S_backend//\\/}
-	_S_chan=${UNIV_CHANNEL//\"/};    _S_chan=${_S_chan//\\/}
-	_S_unit=${UNIV_UNIT//\"/};       _S_unit=${_S_unit//\\/}
-	_S_capsrc=${UNIV_HW_CAP_SRC//\"/}; _S_capsrc=${_S_capsrc//\\/}
+	_S_vwhy=${VOT_WHY//\"/};      _S_vwhy=${_S_vwhy//\\/}
+	_S_why=${_why//\"/};          _S_why=${_S_why//\\/}
+	_S_valid=${VALID_CURRENTS//\"/}; _S_valid=${_S_valid//\\/}
+	_S_brand=${VIVO_BRAND//\"/};     _S_brand=${_S_brand//\\/}
+	_S_market=${VIVO_MARKET//\"/};   _S_market=${_S_market//\\/}
+	_S_soc=${VIVO_SOC//\"/};         _S_soc=${_S_soc//\\/}
+	_S_and=${VIVO_ANDROID//\"/};     _S_and=${_S_and//\\/}
+	_S_oos=${VIVO_ORIGIN_OS//\"/};   _S_oos=${_S_oos//\\/}
+	_S_backend=${VIVO_BACKEND//\"/}; _S_backend=${_S_backend//\\/}
+	_S_chan=${VIVO_CHANNEL//\"/};    _S_chan=${_S_chan//\\/}
+	_S_unit=${VIVO_UNIT//\"/};       _S_unit=${_S_unit//\\/}
+	_S_capsrc=${VIVO_HW_CAP_SRC//\"/}; _S_capsrc=${_S_capsrc//\\/}
 
-	local _est_w="${UNIV_EST_W:-40}"
-	if [ "${UNIV_IS_VIVO:-1}" = "1" ] && [ "$UNIV_MODEL" != "V2352A" ] && [ -n "$_cap_live" ]; then
-		_est_w=$((_cap_live * _cells * 42 / 10000))
-	fi
+	local _est_w="${VIVO_EST_W:-40}"
 	local _j_estw _j_dmah
 	jset "$_est_w"; _j_estw=$JR
-	jset "${UNIV_DESIGN_MAH:-5000}"; _j_dmah=$JR
+	jset "${VIVO_DESIGN_MAH:-5000}"; _j_dmah=$JR
 
 	local _psrc_j="null"
 	case "$_psrc" in in|bat) _psrc_j="\"$_psrc\"" ;; esac
@@ -5867,7 +5851,7 @@ emit_json() {
 	#   所以由后端输出，避免前端硬编码与脚本常量漂移。
 	_J="${_J}\"tcWarn\":${_j_tcwarn},\"tcCapA\":${_j_tccapa},\"tcCapB\":${_j_tccapb},\"tcRelease\":${_j_tcrel},\"tcRecover\":${_j_tcrec}},"
 	_J="${_J}\"safecap\":{\"en\":${_j_sfen},\"cap\":${_j_sfcap},\"dropTotal\":${_j_sfdrop}},"
-	_J="${_J}\"dev\":{\"class\":\"${_S_devc}\",\"model\":\"${_S_devm}\",\"brand\":\"${_S_brand}\",\"market\":\"${_S_market}\",\"soc\":\"${_S_soc}\",\"android\":\"${_S_and}\",\"backend\":\"${_S_backend}\",\"channel\":\"${_S_chan}\",\"unit\":\"${_S_unit}\",\"canWrite\":${UNIV_CAN_WRITE:-1},\"isVivo\":${UNIV_IS_VIVO:-1},\"estW\":${_j_estw},\"capSrc\":\"${_S_capsrc}\",\"designMah\":${_j_dmah}},"
+	_J="${_J}\"dev\":{\"class\":\"${_S_devc}\",\"model\":\"${_S_devm}\",\"brand\":\"${_S_brand}\",\"market\":\"${_S_market}\",\"soc\":\"${_S_soc}\",\"originOs\":\"${_S_oos}\",\"android\":\"${_S_and}\",\"backend\":\"${_S_backend}\",\"channel\":\"${_S_chan}\",\"unit\":\"${_S_unit}\",\"canWrite\":${VIVO_CAN_WRITE:-1},\"isVivo\":${VIVO_IS_VIVO_DEV:-1},\"estW\":${_j_estw},\"capSrc\":\"${_S_capsrc}\",\"designMah\":${_j_dmah}},"
 	_J="${_J}\"caps\":{\"warn\":${_j_cwarn},\"capA\":${_j_ccapa},\"capB\":${_j_ccapb},\"release\":${_j_crel},\"recover\":${_j_crec},\"capAVal\":${_j_capaV},\"capBVal\":${_j_capbV}}"
 	_J="${_J},\"ts\":$(date +%s 2>/dev/null)}"
 	echo "$_J"
@@ -5935,18 +5919,9 @@ _vote_set() {
 
 			if [ "$_v" = "1" ]; then
 				load_profile
-				if [ "${UNIV_IS_VIVO:-1}" = "0" ]; then
-					if [ "${UNIV_CAN_WRITE:-0}" != "1" ]; then
-						echo "ERR: Máy này không mở giao diện điều khiển trực tiếp (${UNIV_WHY:-readonly})"
-						return 1
-					fi
-				else
-					votable_ready
-					if [ "$VOT_OK" != "1" ]; then
-						echo "ERR: Máy này không hỗ trợ điều khiển trực tiếp ($VOT_WHY)"
-						echo "HINT: Khả dụng trên máy Snapdragon (V2408A/V2463A/V2352A); không khả dụng trên máy MTK như V2405A"
-						return 1
-					fi
+				if [ "${VIVO_CAN_WRITE:-0}" != "1" ]; then
+					echo "ERR: Máy này không mở giao diện điều khiển trực tiếp (${VIVO_WHY:-readonly})"
+					return 1
 				fi
 			fi
 			VOTE_MODE=$_v
@@ -6508,14 +6483,14 @@ case "$1" in
 		esac
 		;;
 	hwinfo)
-		if command -v univ_hwinfo >/dev/null 2>&1; then
-			univ_hwinfo
+		if command -v vivo_hwinfo >/dev/null 2>&1; then
+			vivo_hwinfo
 		else
-			echo "Universal HAL chưa được nạp"
+			echo "vivo/iQOO HAL chưa được nạp"
 		fi
 		;;
 	status)
-		echo "=== Universal Charge Boost (${UNIV_MARKET:-$DEV_MODEL} · ${UNIV_BACKEND:-vivo}) ==="
+		echo "=== vivo / iQOO Charge Boost (${VIVO_MARKET:-$DEV_MODEL} · ${VIVO_BACKEND:-vivo}) ==="
 		load_profile
 		SOC=$(read_soc); TEMP=$(read_temp); V=$(read_vbat); I=$(read_ibat "$V")
 		TBD=$(read_temp_desc)
@@ -7314,16 +7289,16 @@ case "$1" in
 		# ============================================================
 		load_profile >/dev/null 2>&1
 		echo "=============================================="
-		echo " Universal Charge Boost · Ảnh chụp chẩn đoán"
-		echo " Thiết bị : ${UNIV_MARKET:-?} (${UNIV_MODEL:-?}) · ${UNIV_SOC:-?}"
-		echo " Backend  : ${UNIV_BACKEND:-?} · Kênh: ${UNIV_CHANNEL:-?}"
+		echo " vivo / iQOO OriginOS Charge Boost · Chẩn đoán"
+		echo " Thiết bị : ${VIVO_MARKET:-?} (${VIVO_MODEL:-?}) · ${VIVO_ORIGIN_OS:-OriginOS} · ${VIVO_SOC:-?}"
+		echo " Backend  : ${VIVO_BACKEND:-?} · Kênh: ${VIVO_CHANNEL:-?}"
 		echo " Phiên bản: $(sed -n 's/^version=//p' "${0%/*}/../../module.prop" 2>/dev/null)"
 		echo " Thời gian: $(date '+%Y-%m-%d %H:%M:%S')"
 		echo " Phiên boot: $(read_boot_id)"
 		echo "=============================================="
-		if command -v univ_hwinfo >/dev/null 2>&1; then
+		if command -v vivo_hwinfo >/dev/null 2>&1; then
 			echo ""
-			univ_hwinfo
+			vivo_hwinfo
 		fi
 		echo ""
 		echo "---- 1. Thiết bị ----"

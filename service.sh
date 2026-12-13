@@ -170,7 +170,7 @@ read_log_en
 trap 'release_svc_lock; exit 0' EXIT
 trap 'exit 0' INT TERM HUP
 
-log "service.sh khởi động (pid=$$) [v4.0-universal]"
+log "service.sh khởi động (pid=$$) [v4.1-vivo-iqoo]"
 
 # ------------------------------------------------------------
 # Chờ node sysfs sẵn sàng (vivo vfcs_class HOẶC battery power_supply, tối đa 30s)
@@ -190,7 +190,7 @@ fi
 log "Hệ thống sạc đã sẵn sàng (mất ${i}s)"
 
 chmod 755 "$BOOST" 2>/dev/null
-[ -f "$MODDIR/core/bin/univ_hal.sh" ] && chmod 755 "$MODDIR/core/bin/univ_hal.sh" 2>/dev/null
+[ -f "$MODDIR/core/bin/vivo_hal.sh" ] && chmod 755 "$MODDIR/core/bin/vivo_hal.sh" 2>/dev/null
 [ -f "$MODDIR/action.sh" ] && chmod 755 "$MODDIR/action.sh" 2>/dev/null
 
 # ------------------------------------------------------------

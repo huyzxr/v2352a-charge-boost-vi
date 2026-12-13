@@ -64,8 +64,9 @@ say() { echo "$*"; }
 # 0. 说明
 # ------------------------------------------------------------------
 {
-	echo "Universal Charge Boost · Gói nhật ký gỡ lỗi"
-	echo "Thiết bị: $(getprop ro.product.marketname 2>/dev/null) ($(getprop ro.product.model 2>/dev/null))"
+	echo "vivo / iQOO OriginOS Charge Boost · Gói nhật ký gỡ lỗi"
+	echo "Thiết bị: $(getprop ro.vivo.market.name 2>/dev/null || getprop ro.product.marketname 2>/dev/null) ($(getprop ro.product.model 2>/dev/null))"
+	echo "Hệ điều hành: $(getprop ro.vivo.os.build.display.id 2>/dev/null)"
 	echo "Thời gian tạo: $(date '+%Y-%m-%d %H:%M:%S')"
 	echo "Thư mục module: $MODDIR"
 	echo ""
@@ -216,19 +217,12 @@ fi
 		printf '%-30s = %s\n' "$n" "$(cat "$f" 2>/dev/null)"
 	done
 	echo ""
-	echo "===== Universal OEM Charging Nodes ====="
+	echo "===== Các node sạc bổ sung của vivo / iQOO ====="
 	for p in \
-		/sys/class/qcom-battery/restricted_current \
-		/sys/class/oplus_chg/battery/cool_down \
-		/sys/class/oplus_chg/common/cool_down \
-		/sys/class/oplus_chg/battery/bcc_current \
-		/proc/charger/cool_down \
+		/sys/class/cms_class/fchg_fcc_ma \
+		/sys/class/cms_class/chg_cur_limit \
 		/sys/class/power_supply/main/constant_charge_current \
-		/sys/class/power_supply/main/constant_charge_current_max \
-		/sys/class/power_supply/mtk-master-charger/constant_charge_current \
-		/sys/class/power_supply/mtk-master-charger/constant_charge_current_max \
-		/sys/class/power_supply/mtk-master-charger/input_current_limit \
-		/proc/mtk_battery_cmd/current_cmd
+		/sys/class/power_supply/main/constant_charge_current_max
 	do
 		[ -e "$p" ] || continue
 		printf '%-54s = %s\n' "$p" "$(cat "$p" 2>/dev/null | head -c 160 | tr '\n' '|')"
@@ -308,6 +302,8 @@ fi
 	echo ""
 	echo "===== Thiết bị ====="
 	echo "ro.product.brand        = $(getprop ro.product.brand)"
+	echo "ro.vivo.market.name     = $(getprop ro.vivo.market.name)"
+	echo "ro.vivo.os.build.display.id = $(getprop ro.vivo.os.build.display.id)"
 	echo "ro.product.marketname   = $(getprop ro.product.marketname)"
 	echo "ro.product.model        = $(getprop ro.product.model)"
 	echo "ro.product.model.bbk    = $(getprop ro.product.model.bbk)"
