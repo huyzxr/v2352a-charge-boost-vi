@@ -33,7 +33,6 @@ SVC_LOCK="$LOCKDIR/service"
 HEARTBEAT=/data/adb/v2352a_charge_boost.beat
 
 CTL=/sys/class/vfcs_class/fchg_fcc_ma
-BAT_DIR=/sys/class/power_supply/battery
 
 # ★ v3572：巡检间隔 20s -> 60s
 #   【为什么】daemon 未插电时 20s 才醒一次（每次约 100ms），
@@ -170,27 +169,26 @@ read_log_en
 trap 'release_svc_lock; exit 0' EXIT
 trap 'exit 0' INT TERM HUP
 
-log "service.sh khởi động (pid=$$) [v4.1-vivo-iqoo]"
+log "service.sh khởi động (pid=$$) [v3578-vi]"
 
 # ------------------------------------------------------------
-# Chờ node sysfs sẵn sàng (vivo vfcs_class HOẶC battery power_supply, tối đa 30s)
+# Chờ node sysfs sẵn sàng (tối đa 30 giây)
 # ------------------------------------------------------------
 i=0
 while [ $i -lt 30 ]; do
-	{ [ -e "$CTL" ] || [ -d "$BAT_DIR" ]; } && break
+	[ -e "$CTL" ] && break
 	sleep 1
 	i=$((i + 1))
-	[ $((i % 5)) -eq 0 ] && log "Đang chờ hệ thống sạc sẵn sàng... ${i}s"
+	[ $((i % 5)) -eq 0 ] && log "Đang chờ node $CTL sẵn sàng... ${i}s"
 done
 
-if [ ! -e "$CTL" ] && [ ! -d "$BAT_DIR" ]; then
-	log "Không tìm thấy $CTL lẫn $BAT_DIR, không khởi động module"
+if [ ! -e "$CTL" ]; then
+	log "Node $CTL không tồn tại, không khởi động module"
 	exit 0
 fi
-log "Hệ thống sạc đã sẵn sàng (mất ${i}s)"
+log "Node đã sẵn sàng (mất ${i}s)"
 
 chmod 755 "$BOOST" 2>/dev/null
-[ -f "$MODDIR/core/bin/vivo_hal.sh" ] && chmod 755 "$MODDIR/core/bin/vivo_hal.sh" 2>/dev/null
 [ -f "$MODDIR/action.sh" ] && chmod 755 "$MODDIR/action.sh" 2>/dev/null
 
 # ------------------------------------------------------------

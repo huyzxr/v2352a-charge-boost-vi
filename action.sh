@@ -324,19 +324,13 @@ daemon_running() {
 #  Vẽ menu chọn chế độ
 # ============================================================
 draw_menu() {
-	local cur=$1 active name mark dev_name dev_model
+	local cur=$1 active name mark
 
 	active=$(cur_active)
-	dev_name=$(getprop ro.product.marketname 2>/dev/null)
-	[ -n "$dev_name" ] || dev_name=$(getprop ro.product.vendor.marketname 2>/dev/null)
-	dev_model=$(getprop ro.product.vendor.model 2>/dev/null)
-	[ -n "$dev_model" ] || dev_model=$(getprop ro.product.model 2>/dev/null)
-	[ -n "$dev_name" ] || dev_name="${dev_model:-Android}"
 
 	echo ""
 	echo "========================================"
-	echo "  vivo / iQOO Charge Boost · ${dev_name}"
-	[ -n "$dev_model" ] && echo "  Model: ${dev_model}"
+	echo "  Tăng tốc sạc iQOO Z9 Turbo (V2352A)"
 	echo "  Tác giả: huyzxr (Huy)"
 	echo "  GitHub: https://github.com/huyzxr/v2352a-charge-boost-vi"
 	echo "========================================"
@@ -451,7 +445,7 @@ main() {
 		logs|logdump|dump)
 			echo ""
 			echo "========================================"
-			echo "  vivo / iQOO Charge Boost · Xuất nhật ký gỡ lỗi"
+			echo "  Tăng tốc sạc iQOO Z9 Turbo · Xuất nhật ký gỡ lỗi"
 			echo "========================================"
 			echo ""
 			DUMP_SH="$MODDIR/logdump.sh"
@@ -483,8 +477,8 @@ main() {
 	# Cố gắng đánh thức màn hình
 	command -v input >/dev/null 2>&1 && input keyevent 224 2>/dev/null
 
-	# Không có node sạc lẫn power_supply/battery nghĩa là môi trường chưa sẵn sàng
-	if [ ! -e "$NODE" ] && [ ! -d /sys/class/power_supply/battery ]; then
+	# Không có node nghĩa là module chưa được nạp đúng cách
+	if [ ! -e "$NODE" ]; then
 		echo ""
 		echo "!! Dịch vụ tăng tốc chưa sẵn sàng, hãy chắc chắn module đã cài đúng và máy đã khởi động lại."
 		echo ""

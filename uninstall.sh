@@ -696,16 +696,7 @@ fi
 if [ "$WROTE_NODE" = "0" ]; then
 	DONE="Node đã là 0 (trạng thái nguyên bản = không tham gia đề xuất), không cần thay đổi"
 elif [ -z "$UNINST_RESTORE_BY" ]; then
-	# Dimensity / legacy vivo/iQOO: ưu tiên khôi phục bản sao lưu .vivo_orig (giá trị gốc khác 0)
-	if [ -s /data/adb/v2352a_charge_boost.vivo_orig ]; then
-		while IFS='|' read -r _vtag _vpath _vval; do
-			[ -n "$_vpath" ] && [ -e "$_vpath" ] && [ -n "$_vval" ] || continue
-			printf '%s\n' "$_vval" > "$_vpath" 2>/dev/null
-			[ "$_vpath" = "$NODE" ] && DONE="Khôi phục nguyên bản vivo_hal (${_vval}mA)"
-		done < /data/adb/v2352a_charge_boost.vivo_orig 2>/dev/null
-	fi
-	# V2352A / vivo Snapdragon voter: trạng thái xuất xưởng fchg_fcc_ma = 0
-	if [ -z "$DONE" ] && [ -e "$NODE" ]; then
+	if [ -e "$NODE" ]; then
 		echo 0 > "$NODE" 2>/dev/null
 		if [ "$(cat "$NODE" 2>/dev/null)" = "0" ]; then
 			DONE="Đã trả về 0 (nguyên bản: không tham gia đề xuất, giá trị cũ ${_cur_node:-không rõ} đã hủy)"
@@ -862,23 +853,11 @@ if [ -f "$_pf" ]; then
 		esac
 	done < "$_pf" 2>/dev/null
 fi
-# 全表扫干净（含 Universal HAL 跨厂高通 votable 目标）
-for _ut in DCHG_FCC FCC MAIN_FCC CP_FCC USER_FCC USER_IBAT USER_INPUT USER_IBUS USB_ICL; do
-	_vote_release "$_ut"
-done
-
-# ---- 1.2 Khôi phục dự phòng cho các node vivo/iQOO HAL (Dimensity vfcs / cms / psy) ----
-for _V_ORIG in /data/adb/v2352a_charge_boost.vivo_orig /data/adb/v2352a_charge_boost.univ_orig; do
-	if [ -s "$_V_ORIG" ]; then
-		while IFS='|' read -r _vtag _vpath _vval; do
-			[ -n "$_vpath" ] && [ -e "$_vpath" ] && [ -n "$_vval" ] || continue
-			printf '%s\n' "$_vval" > "$_vpath" 2>/dev/null
-		done < "$_V_ORIG" 2>/dev/null
-		echo "v2352a_charge_boost: Đã khôi phục bản ghi vivo/iQOO HAL ($_V_ORIG)" \
-			>> /data/adb/v2352a_charge_boost.log 2>/dev/null
-	fi
-	rm -f "$_V_ORIG" 2>/dev/null
-done
+# 全表扫干净（与 vfcs_boost 的 VOTE_TARGETS_KNOWN 保持一致）
+_vote_release "DCHG_FCC"
+_vote_release "USER_IBAT"
+_vote_release "USER_INPUT"
+_vote_release "USER_IBUS"
 
 # ---- 1.5 防掉档还原：场景节点回 1、vivo 属性群回原值 ----
 #   防掉档期间把 7 个 scene_ctrl 节点压成 0、并改了 5 个 persist.vivo.*
@@ -1009,7 +988,7 @@ _TAIL_LOG="/data/adb/v2352a_charge_boost.uninstall.log"
 	echo "Giá trị cuối của fchg_fcc_ma = $(cat "$NODE" 2>/dev/null)"
 	echo "Phương thức trả về = ${DONE}"
 	echo "Kiểm tra tồn dư tầng phán quyết (voter):"
-	for _t in DCHG_FCC FCC MAIN_FCC CP_FCC USER_FCC USER_IBAT USER_INPUT USER_IBUS USB_ICL; do
+	for _t in DCHG_FCC USER_IBAT USER_INPUT USER_IBUS USB_ICL; do
 		_dd="/sys/kernel/debug/pmic-votable/$_t"
 		[ -d "$_dd" ] || continue
 		echo "  $_t fa=$(cat "$_dd/force_active" 2>/dev/null) fv=$(cat "$_dd/force_val" 2>/dev/null)"

@@ -64,9 +64,7 @@ say() { echo "$*"; }
 # 0. 说明
 # ------------------------------------------------------------------
 {
-	echo "vivo / iQOO OriginOS Charge Boost · Gói nhật ký gỡ lỗi"
-	echo "Thiết bị: $(getprop ro.vivo.market.name 2>/dev/null || getprop ro.product.marketname 2>/dev/null) ($(getprop ro.product.model 2>/dev/null))"
-	echo "Hệ điều hành: $(getprop ro.vivo.os.build.display.id 2>/dev/null)"
+	echo "Tăng tốc sạc vivo V2352A · Gói nhật ký gỡ lỗi"
 	echo "Thời gian tạo: $(date '+%Y-%m-%d %H:%M:%S')"
 	echo "Thư mục module: $MODDIR"
 	echo ""
@@ -211,21 +209,10 @@ fi
 	done
 	echo ""
 	echo "===== Các mục quan trọng của battery ====="
-	for n in status present capacity voltage_now voltage_max voltage_max_design current_now current_avg temp health charge_counter charge_full charge_full_design cycle_count constant_charge_current constant_charge_current_max charge_control_limit siop_level batt_tune_fast_charge_current chg_voltage charger_voltage chg_type charging_speed soc_decimal power_now; do
+	for n in status present capacity voltage_now current_now current_avg temp health charge_counter charge_full charge_full_design cycle_count chg_voltage charger_voltage chg_type charging_speed voltage_max soc_decimal power_now; do
 		f="/sys/class/power_supply/battery/$n"
 		[ -e "$f" ] || continue
-		printf '%-30s = %s\n' "$n" "$(cat "$f" 2>/dev/null)"
-	done
-	echo ""
-	echo "===== Các node sạc bổ sung của vivo / iQOO ====="
-	for p in \
-		/sys/class/cms_class/fchg_fcc_ma \
-		/sys/class/cms_class/chg_cur_limit \
-		/sys/class/power_supply/main/constant_charge_current \
-		/sys/class/power_supply/main/constant_charge_current_max
-	do
-		[ -e "$p" ] || continue
-		printf '%-54s = %s\n' "$p" "$(cat "$p" 2>/dev/null | head -c 160 | tr '\n' '|')"
+		printf '%-24s = %s\n' "$n" "$(cat "$f" 2>/dev/null)"
 	done
 	echo ""
 	echo "===== usb ====="
@@ -301,14 +288,9 @@ fi
 	echo "versionCode : $(sed -n 's/^versionCode=//p' "$MODDIR/module.prop" 2>/dev/null)"
 	echo ""
 	echo "===== Thiết bị ====="
-	echo "ro.product.brand        = $(getprop ro.product.brand)"
-	echo "ro.vivo.market.name     = $(getprop ro.vivo.market.name)"
-	echo "ro.vivo.os.build.display.id = $(getprop ro.vivo.os.build.display.id)"
-	echo "ro.product.marketname   = $(getprop ro.product.marketname)"
 	echo "ro.product.model        = $(getprop ro.product.model)"
 	echo "ro.product.model.bbk    = $(getprop ro.product.model.bbk)"
 	echo "ro.product.vendor.model = $(getprop ro.product.vendor.model)"
-	echo "ro.soc.model            = $(getprop ro.soc.model)"
 	echo "ro.build.version.release= $(getprop ro.build.version.release)"
 	echo "ro.build.version.sdk    = $(getprop ro.build.version.sdk)"
 	echo "ro.build.display.id     = $(getprop ro.build.display.id)"
