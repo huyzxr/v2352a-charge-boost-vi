@@ -1,12 +1,6 @@
-## v3578-vi-ios-ml22 (35785)
+## v3578-vi-ios-ml3 (35786)
 
-- **Hỗ trợ đa ngôn ngữ (4 ngôn ngữ ngay trong WebUI)**:
-  - **Tiếng Việt (VI)** · **English (EN)** · **Русский (RU)** · **简体中文 (ZH)**
-  - Nút chuyển nhanh kiểu **iOS Action Sheet** ngay trên thanh tiêu đề + thẻ chọn nhanh trong mục **Nâng cao / Advanced**, chuyển đổi tức thì toàn bộ giao diện, cảnh báo, hộp thoại và báo cáo kiểm tra sức khỏe.
-- **Giao diện iOS 18 / Liquid Glass**:
-  - Hỗ trợ Tự động / Sáng (iOS Grouped) / Tối (True OLED Black).
-  - Thẻ Công suất + Nhiệt độ kiểu Apple Battery Health, lưới widget 2×2, thanh điều hướng kính mờ nổi, iOS Slider, iOS Alert và thông báo kiểu Dynamic Island.
-- **Sạch Play Integrity**:
-  - Bỏ hoàn toàn thư mục `system/` (`core/bin/vfcs_boost` + `skip_mount` + `customize.sh`) → không mount `/system/bin`.
-  - Cô lập `debugfs` trong mount namespace riêng (`unshare -m` + `rprivate`) → không rò rỉ `/sys/kernel/debug` vào `/proc/1/mountinfo`.
-- **Trang giới thiệu GitHub Pages mới** với mô phỏng điện thoại tương tác trực tiếp WebUI (4 ngôn ngữ + Sáng/Tối).
+- **Bổ sung thông tin Tác giả (`huyzxr`) & liên kết GitHub** ngay trong WebUI (thẻ Giới thiệu + nút mở Repo / Trang chủ + nút sao chép link nhanh), menu phím âm lượng (`action.sh`) và `module.prop`.
+- **Sửa lỗi đơ WebUI** do trùng tên biến cục bộ `var tr` với hàm dịch (đổi sang `_tr()` và kiểm thử toàn bộ 4 ngôn ngữ).
+- **4 ngôn ngữ tích hợp sẵn** (`VI` / `EN` / `RU` / `ZH`) chuyển đổi tức thì ngay trong giao diện **iOS 18 / Liquid Glass**.
+- **Sạch Play Integrity**: không mount `/system` (`core/bin/vfcs_boost` + `skip_mount` + `customize.sh`) + cô lập `debugfs` trong mount namespace riêng (`unshare -m` + `rprivate`).
