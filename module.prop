@@ -1,12 +1,12 @@
 id=v2352a_charge_boost
 name=Tăng tốc sạc iQOO Z9 Turbo (V2352A) [iOS UI · VI/EN/RU/ZH]
-version=3578-vi-ios-ml
-versionCode=35784
+version=3578-vi-ios-ml2
+versionCode=35785
 author=huyzxr · V2352A (iOS UI · Multi-Lang)
 updateJson=https://raw.githubusercontent.com/huyzxr/v2352a-charge-boost-vi/main/update.json
 description=Module tăng tốc sạc tối ưu riêng cho iQOO Z9 Turbo (V2352A / SM8635) · Giao diện iOS 18 / Liquid Glass · Hỗ trợ 4 ngôn ngữ (Tiếng Việt / English / Русский / 简体中文) · Sạch Play Integrity (không mount /system + cô lập debugfs trong mount namespace riêng).
 
-【v3578-vi-ios-ml: iOS 18 UI + 4 Ngôn ngữ + Sạch Play Integrity】
+【v3578-vi-ios-ml22: iOS 18 UI + 4 Ngôn ngữ + Sạch Play Integrity】
 · Giao diện WebUI thiết kế mới theo phong cách iOS 18 / Liquid Glass, hỗ trợ Tự động / Sáng / Tối (True OLED Black).
 · Hỗ trợ chuyển đổi tức thì 4 ngôn ngữ ngay trên WebUI: Tiếng Việt (VI), English (EN), Русский (RU), 简体中文 (ZH).
 · Sạch Play Integrity: loại bỏ hoàn toàn thư mục system/ (dùng core/bin/vfcs_boost + skip_mount + customize.sh) và cô lập debugfs bằng unshare -m + rprivate để không rò rỉ vào /proc/1/mountinfo.

@@ -24,7 +24,7 @@
 </p>
 
 <p>
-  <a href="https://github.com/huyzxr/v2352a-charge-boost-vi/releases/latest/download/v2352a_charge_boost_v3578_vi_ios_ml.zip"><b>⬇️ Tải bản cài đặt mới nhất (.zip)</b></a>
+  <a href="https://github.com/huyzxr/v2352a-charge-boost-vi/releases/latest/download/v2352a_charge_boost_v3578_vi_ios_ml2.zip"><b>⬇️ Tải bản cài đặt mới nhất (.zip)</b></a>
   &nbsp;·&nbsp;
   <a href="https://huyzxr.github.io/v2352a-charge-boost-vi/"><b>🌐 Xem trang giới thiệu &amp; dùng thử WebUI</b></a>
   &nbsp;·&nbsp;
@@ -65,7 +65,7 @@ mount -t debugfs /sys/kernel/debug        unshare -m + mount --make-rprivate /
 
 ## 📦 Cài đặt
 
-1. Tải tệp **[`v2352a_charge_boost_v3578_vi_ios_ml.zip`](https://github.com/huyzxr/v2352a-charge-boost-vi/releases/latest/download/v2352a_charge_boost_v3578_vi_ios_ml.zip)**.
+1. Tải tệp **[`v2352a_charge_boost_v3578_vi_ios_ml2.zip`](https://github.com/huyzxr/v2352a-charge-boost-vi/releases/latest/download/v2352a_charge_boost_v3578_vi_ios_ml2.zip)**.
 2. Mở **KernelSU / SukiSU / APatch / Magisk** → mục **Module** → chọn **Cài đặt từ bộ nhớ** và flash tệp `.zip`.
 3. **Khởi động lại máy** (bắt buộc để xóa sạch lớp mount cũ nếu nâng cấp từ bản cũ).
 4. Mở **WebUI** của module trong trình quản lý:
