@@ -853,11 +853,26 @@ if [ -f "$_pf" ]; then
 		esac
 	done < "$_pf" 2>/dev/null
 fi
-# 全表扫干净（与 vfcs_boost 的 VOTE_TARGETS_KNOWN 保持一致）
-_vote_release "DCHG_FCC"
-_vote_release "USER_IBAT"
-_vote_release "USER_INPUT"
-_vote_release "USER_IBUS"
+# 全表扫干净（含 Universal HAL 跨厂高通 votable 目标）
+for _ut in DCHG_FCC FCC MAIN_FCC CP_FCC USER_FCC USER_IBAT USER_INPUT USER_IBUS USB_ICL; do
+	_vote_release "$_ut"
+done
+
+# ---- 1.2 Khôi phục dự phòng cho các node Universal HAL (Xiaomi/OPPO/Samsung/MTK/AOSP) ----
+_UNIV_ORIG="/data/adb/v2352a_charge_boost.univ_orig"
+if [ -s "$_UNIV_ORIG" ]; then
+	while IFS='|' read -r _utag _upath _uval; do
+		[ -n "$_upath" ] && [ -e "$_upath" ] || continue
+		if [ "$_utag" = "mtk_cmd" ]; then
+			printf '%s\n' "-1 -1" > "$_upath" 2>/dev/null
+		elif [ -n "$_uval" ]; then
+			printf '%s\n' "$_uval" > "$_upath" 2>/dev/null
+		fi
+	done < "$_UNIV_ORIG" 2>/dev/null
+	echo "v2352a_charge_boost: Đã khôi phục bản ghi Universal HAL ($_UNIV_ORIG)" \
+		>> /data/adb/v2352a_charge_boost.log 2>/dev/null
+fi
+rm -f "$_UNIV_ORIG" 2>/dev/null
 
 # ---- 1.5 防掉档还原：场景节点回 1、vivo 属性群回原值 ----
 #   防掉档期间把 7 个 scene_ctrl 节点压成 0、并改了 5 个 persist.vivo.*
@@ -944,6 +959,9 @@ rm -f /data/adb/v2352a_charge_boost.status.json.tmp
 # ★ v3534：DT 表探测缓存。不清的话卸载后会在 /data/adb 留一个孤儿文件。
 rm -f /data/adb/v2352a_charge_boost.dtcache
 rm -f /data/adb/v2352a_charge_boost.dtcache.tmp
+rm -f /data/adb/v2352a_charge_boost.univ_orig
+rm -f /data/adb/v2352a_charge_boost.beat
+rm -f /data/adb/v2352a_charge_boost.mark
 # 进程残留
 rm -f /data/adb/v2352a_charge_boost.pid
 rm -rf /data/adb/v2352a_charge_boost.lock
@@ -984,7 +1002,7 @@ _TAIL_LOG="/data/adb/v2352a_charge_boost.uninstall.log"
 	echo "Giá trị cuối của fchg_fcc_ma = $(cat "$NODE" 2>/dev/null)"
 	echo "Phương thức trả về = ${DONE}"
 	echo "Kiểm tra tồn dư tầng phán quyết (voter):"
-	for _t in DCHG_FCC USER_IBAT USER_INPUT USER_IBUS USB_ICL; do
+	for _t in DCHG_FCC FCC MAIN_FCC CP_FCC USER_FCC USER_IBAT USER_INPUT USER_IBUS USB_ICL; do
 		_dd="/sys/kernel/debug/pmic-votable/$_t"
 		[ -d "$_dd" ] || continue
 		echo "  $_t fa=$(cat "$_dd/force_active" 2>/dev/null) fv=$(cat "$_dd/force_val" 2>/dev/null)"

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<title>iQOO Z9 Turbo Charge Boost · iOS 18 UI Edition</title>
-<meta name="description" content="Module tăng tốc sạc iQOO Z9 Turbo (V2352A) giao diện iOS 18 Liquid Glass, 4 ngôn ngữ VI/EN/RU/ZH và sạch Play Integrity.">
+<title>Universal Android Charge Boost · v4.0 iOS 18 UI Edition</title>
+<meta name="description" content="Universal Android Fast-Charge HAL module (vivo/iQOO, Xiaomi, OPPO/OnePlus/Realme, Samsung, Qualcomm, MediaTek, Generic AOSP) with iOS 18 Liquid Glass WebUI, 4 languages and Play Integrity Clean architecture.">
 <style>
 :root{
   --bg:#050507;
@@ -65,7 +65,6 @@ body{
   overflow-x:hidden;
 }
 
-/* Ambient Apple Event mesh background */
 .mesh{
   position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:
@@ -81,7 +80,6 @@ html[data-theme="light"] .mesh{
     var(--bg);
 }
 
-/* Glass Navbar */
 .nav{
   position:sticky;top:0;z-index:50;
   background:var(--glass);
@@ -104,9 +102,7 @@ html[data-theme="light"] .mesh{
   box-shadow:0 6px 18px -6px rgba(10,132,255,.65);
 }
 .brand-ic svg{width:18px;height:18px}
-.nav-links{
-  display:flex;align-items:center;gap:22px;
-}
+.nav-links{display:flex;align-items:center;gap:22px}
 .nav-links a{
   color:var(--t2);text-decoration:none;font-size:13.5px;font-weight:500;
   transition:color .18s ease;
@@ -132,10 +128,8 @@ html[data-theme="light"] .mesh{
 .icon-btn svg{width:16px;height:16px}
 @media (max-width:780px){.nav-links{display:none}}
 
-/* Container */
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 
-/* Hero */
 .hero{
   padding:56px 0 42px;
   display:grid;
@@ -190,7 +184,7 @@ h1{
 .btn-secondary:hover{background:var(--card-2)}
 .hero-stats{
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;
-  max-width:500px;
+  max-width:520px;
 }
 .hstat{
   background:var(--card);border:.5px solid var(--border);
@@ -199,13 +193,10 @@ h1{
 .hstat b{display:block;font-size:19px;font-weight:750;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
 .hstat span{font-size:12px;color:var(--t2)}
 
-/* Titanium Phone Mockup with Interactive Live WebUI */
-.phone-stage{
-  display:flex;flex-direction:column;align-items:center;gap:12px;
-}
+.phone-stage{display:flex;flex-direction:column;align-items:center;gap:12px}
 .phone-frame{
   width:100%;max-width:368px;
-  height:720px;
+  height:730px;
   border-radius:46px;
   padding:11px;
   background:linear-gradient(145deg,#3A3A40,#18181B 45%,#2D2D33);
@@ -222,18 +213,15 @@ h1{
   border-radius:36px;overflow:hidden;
   background:#000;position:relative;
 }
-.phone-screen iframe{
-  width:100%;height:100%;border:none;display:block;
-}
+.phone-screen iframe{width:100%;height:100%;border:none;display:block}
 .phone-caption{
   font-size:12.5px;color:var(--t2);text-align:center;
   display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;
 }
 .phone-caption a{color:var(--blue);text-decoration:none;font-weight:600}
 
-/* Sections */
 .section{padding:44px 0}
-.sec-head{text-align:center;max-width:680px;margin:0 auto 30px}
+.sec-head{text-align:center;max-width:720px;margin:0 auto 30px}
 .sec-eyebrow{
   font-size:12px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;
   color:var(--blue);margin-bottom:8px;
@@ -243,7 +231,6 @@ h1{
 }
 .sec-head p{margin:0;color:var(--t2);font-size:15.5px}
 
-/* Bento Grid */
 .bento{
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
@@ -277,7 +264,6 @@ h1{
   background:var(--card-2);border:.5px solid var(--border);color:var(--t1);
 }
 
-/* Specs & Install Grid */
 .two-col{
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;
 }
@@ -290,7 +276,7 @@ h1{
 }
 .spec-row:last-child{border-bottom:none}
 .spec-row span:first-child{color:var(--t2)}
-.spec-row b{font-family:var(--mono);font-size:13px;text-align:right}
+.spec-row b{font-family:var(--mono);font-size:12.5px;text-align:right}
 
 .steps{display:flex;flex-direction:column;gap:14px}
 .step{display:flex;gap:12px;align-items:flex-start}
@@ -335,11 +321,11 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
       <span class="brand-ic">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4.5 13.5h6l-1 8.5L19.5 10.5h-6L13 2z"/></svg>
       </span>
-      <span>V2352A Charge Boost</span>
+      <span>Universal Charge Boost</span>
     </a>
     <div class="nav-links">
       <a href="#features" data-k="navFeat">Tính năng</a>
-      <a href="#specs" data-k="navSpec">Thông số</a>
+      <a href="#specs" data-k="navSpec">Hỗ trợ hãng</a>
       <a href="#install" data-k="navInstall">Cài đặt</a>
       <a href="https://github.com/huyzxr/v2352a-charge-boost-vi" target="_blank" rel="noopener">GitHub</a>
     </div>
@@ -366,19 +352,19 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
     <div>
       <div class="pill-badge">
         <span class="dot"></span>
-        <span data-k="badge">v3578-vi-ios-ml3 · Sạch Play Integrity</span>
+        <span data-k="badge">v4.0-universal-ios · Đa hãng Android · Sạch Play Integrity</span>
       </div>
       <h1>
-        <span data-k="h1a">Tăng tốc sạc cho</span><br>
-        <span class="grad-txt">iQOO Z9 Turbo</span>
+        <span data-k="h1a">Tăng tốc sạc thông minh cho</span><br>
+        <span class="grad-txt" data-k="h1b">Mọi máy Android</span>
       </h1>
       <p class="hero-desc" data-k="heroDesc">
-        Module KernelSU / Magisk tối ưu riêng cho phần cứng V2352A (Snapdragon 8s Gen 3). Giao diện WebUI chuẩn iOS 18 Liquid Glass, chuyển đổi tức thì 4 ngôn ngữ và không làm mất tích xanh Play Integrity.
+        Universal Hardware Adapter Layer tự động dò phần cứng từng máy để móc đúng kênh sạc an toàn (vivo/iQOO, Xiaomi, OPPO/OnePlus/Realme, Samsung, Qualcomm, MediaTek, AOSP). Giao diện iOS 18 Liquid Glass, 4 ngôn ngữ tức thì và giữ nguyên Play Integrity sạch 100%.
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/huyzxr/v2352a-charge-boost-vi/releases/latest/download/v2352a_charge_boost_v3578-vi-ios-ml3.zip">
+        <a class="btn btn-primary" href="https://github.com/huyzxr/v2352a-charge-boost-vi/releases/latest/download/universal_charge_boost_v4.0_ios.zip">
           <span>⬇</span>
-          <span data-k="btnDl">Tải xuống Module (.zip)</span>
+          <span data-k="btnDl">Tải Universal v4.0 (.zip)</span>
         </a>
         <a class="btn btn-secondary" href="https://github.com/huyzxr/v2352a-charge-boost-vi" target="_blank" rel="noopener">
           <span data-k="btnGh">Xem mã nguồn GitHub</span>
@@ -386,8 +372,8 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
       </div>
       <div class="hero-stats">
         <div class="hstat">
-          <b>14100 mA</b>
-          <span data-k="st1">Chuẩn DT · DCHG_FCC</span>
+          <b>7 Backends</b>
+          <span data-k="st1">Tự dò đúng hãng</span>
         </div>
         <div class="hstat">
           <b>4 <span data-k="st2u">Ngôn ngữ</span></b>
@@ -395,7 +381,7 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
         </div>
         <div class="hstat">
           <b>0 Mount</b>
-          <span data-k="st3">Không đè /system</span>
+          <span data-k="st3">Sạch Play Integrity</span>
         </div>
       </div>
     </div>
@@ -405,11 +391,11 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
       <div class="phone-frame">
         <div class="phone-island"></div>
         <div class="phone-screen">
-          <iframe id="demoFrame" src="./webui.html?lang=vi" title="iOS WebUI Live Preview"></iframe>
+          <iframe id="demoFrame" src="./webui.html?lang=vi" title="Universal iOS WebUI Live Preview"></iframe>
         </div>
       </div>
       <div class="phone-caption">
-        <span data-k="demoCap">Tương tác trực tiếp WebUI ngay trong khung điện thoại</span>
+        <span data-k="demoCap">Chuyển thử 5 dòng máy ngay trong khung xem trước!</span>
         <a href="./webui.html" target="_blank" data-k="demoFull">Mở toàn màn hình ↗</a>
       </div>
     </div>
@@ -418,23 +404,25 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
   <!-- BENTO FEATURES -->
   <section class="section" id="features">
     <div class="sec-head">
-      <div class="sec-eyebrow" data-k="featEyebrow">TÍNH NĂNG NỔI BẬT</div>
-      <h2 data-k="featTitle">Thiết kế tinh gọn. An toàn phần cứng.</h2>
-      <p data-k="featSub">Mọi chi tiết từ tầng PMIC Voter đến giao diện WebUI đều được tinh chỉnh riêng cho iQOO Z9 Turbo (V2352A).</p>
+      <div class="sec-eyebrow" data-k="featEyebrow">KIẾN TRÚC UNIVERSAL HAL v4.0</div>
+      <h2 data-k="featTitle">Một module. Mọi phần cứng Android.</h2>
+      <p data-k="featSub">Tự động nhận diện OEM, đơn vị µA/mA, pin 1S/2S và trần dòng an toàn riêng của từng thiết bị — không ép cứng cấu hình giữa các máy.</p>
     </div>
 
     <div class="bento">
       <div class="bcard span2">
-        <div class="bic b">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 3v18M3 9h18"/></svg>
+        <div class="bic i">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9zM9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
         </div>
-        <h3 data-k="f1t">Giao diện iOS 18 / Liquid Glass · 4 Ngôn ngữ</h3>
-        <p data-k="f1d">Thiết kế lại toàn bộ theo chuẩn Apple HIG với chế độ Tối True OLED Black, Sáng iOS Grouped, thanh điều hướng kính mờ nổi, iOS Slider, Dynamic Island Toast và nút đổi 4 ngôn ngữ tức thì ngay trong WebUI.</p>
+        <h3 data-k="f4t">Lớp tương thích Multi-OEM thông minh (univ_hal.sh)</h3>
+        <p data-k="f4d">Tự động dò và móc đúng kênh sạc của máy: PMIC Voter (vivo DCHG_FCC & Qualcomm FCC/MAIN_FCC/CP_FCC), Xiaomi HyperOS sysfs + charge_control_limit, OPPO/OnePlus/Realme SuperVOOC cool_down (1S & 2S), Samsung SIOP, MediaTek mtk-master-charger / mtk_battery_cmd và Linux power_supply.</p>
         <div class="chip-row">
-          <span class="chip">🇻🇳 Tiếng Việt</span>
-          <span class="chip">🇺🇸 English</span>
-          <span class="chip">🇷🇺 Русский</span>
-          <span class="chip">🇨🇳 简体中文</span>
+          <span class="chip">vivo / iQOO</span>
+          <span class="chip">Xiaomi / Redmi / POCO</span>
+          <span class="chip">OPPO / OnePlus / Realme</span>
+          <span class="chip">Samsung Galaxy</span>
+          <span class="chip">Qualcomm / Pixel / Nothing</span>
+          <span class="chip">MediaTek Dimensity</span>
         </div>
       </div>
 
@@ -443,23 +431,23 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
         </div>
         <h3 data-k="f2t">Sạch 100% Play Integrity</h3>
-        <p data-k="f2d">Xóa hoàn toàn thư mục <code>system/</code> (dùng <code>core/bin/vfcs_boost</code> + <code>skip_mount</code>) và cô lập <code>debugfs</code> trong mount namespace riêng (<code>unshare -m</code> + <code>rprivate</code>) để không rò rỉ <code>mountinfo</code>.</p>
+        <p data-k="f2d">Loại bỏ hoàn toàn thư mục <code>system/</code> (<code>core/bin/</code> + <code>skip_mount</code>) để không đè OverlayFS, đồng thời cô lập <code>debugfs</code> trong mount namespace riêng (<code>unshare -m</code> + <code>rprivate</code>).</p>
+      </div>
+
+      <div class="bcard">
+        <div class="bic b">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 3v18M3 9h18"/></svg>
+        </div>
+        <h3 data-k="f1t">iOS 18 Liquid Glass · 4 Ngôn ngữ</h3>
+        <p data-k="f1d">Giao diện tự cập nhật tên máy, SoC, 1S/2S và kênh tiêm thực tế. Hỗ trợ OLED Dark / iOS Light và chuyển đổi tức thì <b>VI / EN / RU / ZH</b>.</p>
       </div>
 
       <div class="bcard">
         <div class="bic o">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
         </div>
-        <h3 data-k="f3t">Bảo vệ nhiệt 2 cảm biến</h3>
-        <p data-k="f3d">Theo dõi song song nhiệt độ Bo mạch (65–79°C) và Pin (40.5–43°C), lọc trung vị chống nhiễu, tự động hạ dòng hoặc trả quyền về hệ thống khi quá nóng.</p>
-      </div>
-
-      <div class="bcard">
-        <div class="bic i">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L4.5 13.5h6l-1 8.5L19.5 10.5h-6L13 2z"/></svg>
-        </div>
-        <h3 data-k="f4t">Đúng kênh phần cứng V2352A</h3>
-        <p data-k="f4d">Đọc chuẩn trần dòng từ Device Tree (14100 mA), tiêm trực tiếp qua kênh <code>DCHG_FCC</code>, tùy chỉnh 3 chế độ sạc, 5 phân đoạn SOC và ngưỡng pin ngừng can thiệp.</p>
+        <h3 data-k="f3t">Cân bằng &amp; Bảo vệ nhiệt 2 nguồn</h3>
+        <p data-k="f3d">Tự suy trần dòng an toàn từ kernel/pin từng máy, sao lưu nguyên bản trước khi ghi, theo dõi song song Bo mạch &amp; Pin và hoàn trả đối xứng khi quá nóng hoặc rút sạc.</p>
       </div>
 
       <div class="bcard">
@@ -467,53 +455,53 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
         </div>
         <h3 data-k="f5t">Ngủ sâu &amp; Chống đóng băng</h3>
-        <p data-k="f5d">Không cắm sạc là ngủ sâu hầu như không tốn pin, tự chuyển tiến trình sang <code>/unfrozen</code>, có công cụ đo CPU trực tiếp và xuất gói chẩn đoán 1 chạm.</p>
+        <p data-k="f5d">Ngủ sâu gần như 0% pin khi rút sạc, tự chuyển tiến trình sang <code>/unfrozen</code>, đo CPU thời gian thực và xuất gói chẩn đoán <code>hwinfo</code> 1 chạm.</p>
       </div>
     </div>
   </section>
 
-  <!-- SPECS + INSTALL -->
+  <!-- OEM MATRIX + INSTALL -->
   <section class="section" id="specs">
     <div class="two-col">
       <div class="bcard">
-        <div class="sec-eyebrow" style="text-align:left" data-k="spEye">THÔNG SỐ PHẦN CỨNG</div>
-        <h3 style="margin-bottom:6px" data-k="spTitle">Chuẩn đo đạc trên V2352A</h3>
+        <div class="sec-eyebrow" style="text-align:left" data-k="spEye">MA TRẬN PHẦN CỨNG ĐA HÃNG</div>
+        <h3 style="margin-bottom:6px" data-k="spTitle">Các kênh sạc được tự động móc</h3>
         <div class="spec-list">
-          <div class="spec-row"><span data-k="sp1">Thiết bị mục tiêu</span><b>iQOO Z9 Turbo (V2352A)</b></div>
-          <div class="spec-row"><span data-k="sp2">Vi xử lý</span><b>Snapdragon 8s Gen 3 (SM8635)</b></div>
-          <div class="spec-row"><span data-k="sp3">Trần dòng DT mặc định</span><b>14100 mA</b></div>
-          <div class="spec-row"><span data-k="sp4">Kênh tiêm dòng PMIC</span><b>DCHG_FCC</b></div>
-          <div class="spec-row"><span data-k="sp5">Bậc giảm nhiệt độ</span><b>97 / 91 / 81 / 72 / 63%</b></div>
-          <div class="spec-row"><span data-k="sp6">Ngưỡng bảo vệ pin</span><b>40.5 / 41.0 / 42.0 / 43.0°C</b></div>
-          <div class="spec-row"><span data-k="sp7">Ngưỡng bảo vệ bo mạch</span><b>65.0°C → 79.0°C</b></div>
-          <div class="spec-row"><span data-k="sp8">Cập nhật tự động</span><b>KernelSU / Magisk updateJson</b></div>
+          <div class="spec-row"><span>vivo / iQOO (V2352A+)</span><b>vivo_voter · DCHG_FCC / vfcs</b></div>
+          <div class="spec-row"><span>Xiaomi / Redmi / POCO</span><b>xiaomi_sysfs · µA/mA + therm_limit</b></div>
+          <div class="spec-row"><span>OPPO / OnePlus / Realme</span><b>oplus_chg · cool_down (1S/2S)</b></div>
+          <div class="spec-row"><span>Samsung Galaxy</span><b>samsung_siop · siop_level (%)</b></div>
+          <div class="spec-row"><span>Qualcomm (Pixel/Nothing/AOSP)</span><b>qcom_voter · FCC/MAIN_FCC/CP_FCC</b></div>
+          <div class="spec-row"><span>MediaTek Dimensity / Helio</span><b>mtk_sysfs · master-chg / mtk_cmd</b></div>
+          <div class="spec-row"><span>Generic Linux / Custom Kernel</span><b>generic_psy · power_supply ABI</b></div>
+          <div class="spec-row"><span data-k="sp8">Kernel khóa ghi (0444)</span><b>readonly · Safe Monitor Mode</b></div>
         </div>
       </div>
 
       <div class="bcard" id="install">
         <div class="sec-eyebrow" style="text-align:left" data-k="inEye">HƯỚNG DẪN CÀI ĐẶT</div>
-        <h3 style="margin-bottom:8px" data-k="inTitle">4 bước nhanh gọn</h3>
+        <h3 style="margin-bottom:8px" data-k="inTitle">4 bước cho mọi máy Android</h3>
         <div class="steps">
           <div class="step">
             <div class="step-num">1</div>
-            <div class="step-body"><b data-k="s1t">Tải gói cài đặt .zip</b><span data-k="s1d">Bấm nút Tải xuống ở đầu trang hoặc tải từ mục Releases trên GitHub.</span></div>
+            <div class="step-body"><b data-k="s1t">Tải gói Universal v4.0 (.zip)</b><span data-k="s1d">Bấm nút Tải xuống ở đầu trang hoặc cập nhật trực tiếp qua updateJson.</span></div>
           </div>
           <div class="step">
             <div class="step-num">2</div>
-            <div class="step-body"><b data-k="s2t">Flash trong KernelSU / Magisk</b><span data-k="s2d">Hỗ trợ KernelSU, SukiSU Ultra, APatch và Magisk.</span></div>
+            <div class="step-body"><b data-k="s2t">Flash trong KernelSU / Magisk / APatch</b><span data-k="s2d">Quá trình cài đặt sẽ tự in ngay Tên máy, SoC, Backend HAL &amp; Trần dòng an toàn.</span></div>
           </div>
           <div class="step">
             <div class="step-num">3</div>
-            <div class="step-body"><b data-k="s3t">Khởi động lại thiết bị</b><span data-k="s3d">Để khởi chạy daemon trong mount namespace sạch và xóa mount cũ.</span></div>
+            <div class="step-body"><b data-k="s3t">Khởi động lại thiết bị</b><span data-k="s3d">Để khởi chạy daemon trong mount namespace cô lập sạch Play Integrity.</span></div>
           </div>
           <div class="step">
             <div class="step-num">4</div>
-            <div class="step-body"><b data-k="s4t">Mở WebUI &amp; Chọn chế độ</b><span data-k="s4d">Chọn Mạnh / Êm dịu và đổi ngôn ngữ (VI / EN / RU / ZH) theo ý thích.</span></div>
+            <div class="step-body"><b data-k="s4t">Mở WebUI &amp; Tùy chỉnh</b><span data-k="s4d">Xem thông số thời gian thực, chọn chế độ sạc và đổi ngôn ngữ VI/EN/RU/ZH.</span></div>
           </div>
         </div>
         <div class="codebox">
           <button class="copy-btn" id="btnCopy" data-k="copy">Sao chép</button>
-          <code id="cliCmd">sh /data/adb/modules/v2352a_charge_boost/core/bin/vfcs_boost status</code>
+          <code id="cliCmd">sh /data/adb/modules/v2352a_charge_boost/core/bin/vfcs_boost hwinfo</code>
         </div>
       </div>
     </div>
@@ -521,7 +509,7 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
 
   <footer>
     <div>
-      <strong>iQOO Z9 Turbo (V2352A) Charge Boost</strong> · by <strong>huyzxr (Huy)</strong> · v3578-vi-ios-ml3<br>
+      <strong>Universal Android Charge Boost</strong> · by <strong>huyzxr (Huy)</strong> · v4.0-universal-ios<br>
       <a href="https://github.com/huyzxr/v2352a-charge-boost-vi" target="_blank" rel="noopener">GitHub Repository</a> ·
       <a href="https://github.com/huyzxr/v2352a-charge-boost-vi/releases" target="_blank" rel="noopener">Releases</a> ·
       <a href="./webui.html" target="_blank">Standalone iOS WebUI</a>
@@ -533,123 +521,115 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
 (function(){
   var L = {
     vi: {
-      navFeat:'Tính năng', navSpec:'Thông số', navInstall:'Cài đặt',
-      badge:'v3578-vi-ios-ml3 · Sạch Play Integrity',
-      h1a:'Tăng tốc sạc cho',
-      heroDesc:'Module KernelSU / Magisk tối ưu riêng cho phần cứng V2352A (Snapdragon 8s Gen 3). Giao diện WebUI chuẩn iOS 18 Liquid Glass, chuyển đổi tức thì 4 ngôn ngữ và không làm mất tích xanh Play Integrity.',
-      btnDl:'Tải xuống Module (.zip)', btnGh:'Xem mã nguồn GitHub',
-      st1:'Chuẩn DT · DCHG_FCC', st2u:'Ngôn ngữ', st3:'Không đè /system',
-      demoCap:'Tương tác trực tiếp WebUI ngay trong khung điện thoại', demoFull:'Mở toàn màn hình ↗',
-      featEyebrow:'TÍNH NĂNG NỔI BẬT', featTitle:'Thiết kế tinh gọn. An toàn phần cứng.',
-      featSub:'Mọi chi tiết từ tầng PMIC Voter đến giao diện WebUI đều được tinh chỉnh riêng cho iQOO Z9 Turbo (V2352A).',
-      f1t:'Giao diện iOS 18 / Liquid Glass · 4 Ngôn ngữ',
-      f1d:'Thiết kế lại toàn bộ theo chuẩn Apple HIG với chế độ Tối True OLED Black, Sáng iOS Grouped, thanh điều hướng kính mờ nổi, iOS Slider, Dynamic Island Toast và nút đổi 4 ngôn ngữ tức thì ngay trong WebUI.',
+      navFeat:'Tính năng', navSpec:'Hỗ trợ hãng', navInstall:'Cài đặt',
+      badge:'v4.0-universal-ios · Đa hãng Android · Sạch Play Integrity',
+      h1a:'Tăng tốc sạc thông minh cho', h1b:'Mọi máy Android',
+      heroDesc:'Universal Hardware Adapter Layer tự động dò phần cứng từng máy để móc đúng kênh sạc an toàn (vivo/iQOO, Xiaomi, OPPO/OnePlus/Realme, Samsung, Qualcomm, MediaTek, AOSP). Giao diện iOS 18 Liquid Glass, 4 ngôn ngữ tức thì và giữ nguyên Play Integrity sạch 100%.',
+      btnDl:'Tải Universal v4.0 (.zip)', btnGh:'Xem mã nguồn GitHub',
+      st1:'Tự dò đúng hãng', st2u:'Ngôn ngữ', st3:'Sạch Play Integrity',
+      demoCap:'Chuyển thử 5 dòng máy ngay trong khung xem trước!', demoFull:'Mở toàn màn hình ↗',
+      featEyebrow:'KIẾN TRÚC UNIVERSAL HAL v4.0', featTitle:'Một module. Mọi phần cứng Android.',
+      featSub:'Tự động nhận diện OEM, đơn vị µA/mA, pin 1S/2S và trần dòng an toàn riêng của từng thiết bị — không ép cứng cấu hình giữa các máy.',
+      f4t:'Lớp tương thích Multi-OEM thông minh (univ_hal.sh)',
+      f4d:'Tự động dò và móc đúng kênh sạc của máy: PMIC Voter (vivo DCHG_FCC & Qualcomm FCC/MAIN_FCC/CP_FCC), Xiaomi HyperOS sysfs + charge_control_limit, OPPO/OnePlus/Realme SuperVOOC cool_down (1S & 2S), Samsung SIOP, MediaTek mtk-master-charger / mtk_battery_cmd và Linux power_supply.',
       f2t:'Sạch 100% Play Integrity',
-      f2d:'Xóa hoàn toàn thư mục system/ (dùng core/bin/vfcs_boost + skip_mount) và cô lập debugfs trong mount namespace riêng (unshare -m + rprivate) để không rò rỉ mountinfo.',
-      f3t:'Bảo vệ nhiệt 2 cảm biến',
-      f3d:'Theo dõi song song nhiệt độ Bo mạch (65–79°C) và Pin (40.5–43°C), lọc trung vị chống nhiễu, tự động hạ dòng hoặc trả quyền về hệ thống khi quá nóng.',
-      f4t:'Đúng kênh phần cứng V2352A',
-      f4d:'Đọc chuẩn trần dòng từ Device Tree (14100 mA), tiêm trực tiếp qua kênh DCHG_FCC, tùy chỉnh 3 chế độ sạc, 5 phân đoạn SOC và ngưỡng pin ngừng can thiệp.',
+      f2d:'Loại bỏ hoàn toàn thư mục system/ (core/bin/ + skip_mount) để không đè OverlayFS, đồng thời cô lập debugfs trong mount namespace riêng (unshare -m + rprivate).',
+      f1t:'iOS 18 Liquid Glass · 4 Ngôn ngữ',
+      f1d:'Giao diện tự cập nhật tên máy, SoC, 1S/2S và kênh tiêm thực tế. Hỗ trợ OLED Dark / iOS Light và chuyển đổi tức thì VI / EN / RU / ZH.',
+      f3t:'Cân bằng & Bảo vệ nhiệt 2 nguồn',
+      f3d:'Tự suy trần dòng an toàn từ kernel/pin từng máy, sao lưu nguyên bản trước khi ghi, theo dõi song song Bo mạch & Pin và hoàn trả đối xứng khi quá nóng hoặc rút sạc.',
       f5t:'Ngủ sâu & Chống đóng băng',
-      f5d:'Không cắm sạc là ngủ sâu hầu như không tốn pin, tự chuyển tiến trình sang /unfrozen, có công cụ đo CPU trực tiếp và xuất gói chẩn đoán 1 chạm.',
-      spEye:'THÔNG SỐ PHẦN CỨNG', spTitle:'Chuẩn đo đạc trên V2352A',
-      sp1:'Thiết bị mục tiêu', sp2:'Vi xử lý', sp3:'Trần dòng DT mặc định', sp4:'Kênh tiêm dòng PMIC',
-      sp5:'Bậc giảm nhiệt độ', sp6:'Ngưỡng bảo vệ pin', sp7:'Ngưỡng bảo vệ bo mạch', sp8:'Cập nhật tự động',
-      inEye:'HƯỚNG DẪN CÀI ĐẶT', inTitle:'4 bước nhanh gọn',
-      s1t:'Tải gói cài đặt .zip', s1d:'Bấm nút Tải xuống ở đầu trang hoặc tải từ mục Releases trên GitHub.',
-      s2t:'Flash trong KernelSU / Magisk', s2d:'Hỗ trợ KernelSU, SukiSU Ultra, APatch và Magisk.',
-      s3t:'Khởi động lại thiết bị', s3d:'Để khởi chạy daemon trong mount namespace sạch và xóa mount cũ.',
-      s4t:'Mở WebUI & Chọn chế độ', s4d:'Chọn Mạnh / Êm dịu và đổi ngôn ngữ (VI / EN / RU / ZH) theo ý thích.',
+      f5d:'Ngủ sâu gần như 0% pin khi rút sạc, tự chuyển tiến trình sang /unfrozen, đo CPU thời gian thực và xuất gói chẩn đoán hwinfo 1 chạm.',
+      spEye:'MA TRẬN PHẦN CỨNG ĐA HÃNG', spTitle:'Các kênh sạc được tự động móc', sp8:'Kernel khóa ghi (0444)',
+      inEye:'HƯỚNG DẪN CÀI ĐẶT', inTitle:'4 bước cho mọi máy Android',
+      s1t:'Tải gói Universal v4.0 (.zip)', s1d:'Bấm nút Tải xuống ở đầu trang hoặc cập nhật trực tiếp qua updateJson.',
+      s2t:'Flash trong KernelSU / Magisk / APatch', s2d:'Quá trình cài đặt sẽ tự in ngay Tên máy, SoC, Backend HAL & Trần dòng an toàn.',
+      s3t:'Khởi động lại thiết bị', s3d:'Để khởi chạy daemon trong mount namespace cô lập sạch Play Integrity.',
+      s4t:'Mở WebUI & Tùy chỉnh', s4d:'Xem thông số thời gian thực, chọn chế độ sạc và đổi ngôn ngữ VI/EN/RU/ZH.',
       copy:'Sao chép', copied:'Đã chép!'
     },
     en: {
-      navFeat:'Features', navSpec:'Specs', navInstall:'Install',
-      badge:'v3578-vi-ios-ml3 · Play Integrity Clean',
-      h1a:'Charge Boost for',
-      heroDesc:'Hardware-tuned KernelSU / Magisk fast-charging module for iQOO Z9 Turbo (V2352A · Snapdragon 8s Gen 3). Redesigned iOS 18 Liquid Glass WebUI, instant 4-language switcher, and Play Integrity clean mount isolation.',
-      btnDl:'Download Module (.zip)', btnGh:'View on GitHub',
-      st1:'DT Spec · DCHG_FCC', st2u:'Languages', st3:'No /system mount',
-      demoCap:'Try the live interactive iOS WebUI inside the phone frame', demoFull:'Open Fullscreen ↗',
-      featEyebrow:'HIGHLIGHTS', featTitle:'Refined Design. Hardware Safe.',
-      featSub:'Every layer from PMIC Voter injection to the WebUI is crafted specifically for iQOO Z9 Turbo (V2352A).',
-      f1t:'iOS 18 / Liquid Glass UI · 4 Languages',
-      f1d:'Rebuilt following Apple HIG with True OLED Dark & iOS Light themes, floating glass capsule tab bar, custom iOS slider, Dynamic Island toasts, and instant 4-language switching.',
+      navFeat:'Features', navSpec:'OEM Matrix', navInstall:'Install',
+      badge:'v4.0-universal-ios · Multi-OEM Android · Play Integrity Clean',
+      h1a:'Smart Charge Boost for', h1b:'Any Android Device',
+      heroDesc:'Universal Hardware Adapter Layer probes your kernel at runtime to hook the exact OEM charging interface safely (vivo/iQOO, Xiaomi, OPPO/OnePlus/Realme, Samsung, Qualcomm, MediaTek, Generic AOSP). Features iOS 18 Liquid Glass UI, 4 languages, and zero Play Integrity leaks.',
+      btnDl:'Download Universal v4.0 (.zip)', btnGh:'View on GitHub',
+      st1:'Auto OEM Probing', st2u:'Languages', st3:'Play Integrity Clean',
+      demoCap:'Switch between 5 demo phones right inside the preview frame!', demoFull:'Open Fullscreen ↗',
+      featEyebrow:'UNIVERSAL HAL v4.0', featTitle:'One Module. Every Android Hardware.',
+      featSub:'Automatically detects OEM backend, µA/mA units, 1S/2S dual-cell packs, and safe device-specific current limits without blind hardcoding.',
+      f4t:'Intelligent Multi-OEM Adapter (univ_hal.sh)',
+      f4d:'Auto-hooks PMIC Voter (vivo DCHG_FCC & generic Qualcomm FCC/MAIN_FCC/CP_FCC), Xiaomi HyperOS sysfs + charge_control_limit, OPPO/OnePlus/Realme SuperVOOC cool_down (1S & 2S), Samsung SIOP, MediaTek mtk-master-charger / mtk_battery_cmd, and Linux power_supply.',
       f2t:'100% Play Integrity Clean',
-      f2d:'No system/ directory (core/bin/vfcs_boost + skip_mount) prevents /system overlayfs mounts, while debugfs is isolated inside a private rprivate mount namespace (unshare -m).',
-      f3t:'Dual-Sensor Thermal Guard',
-      f3d:'Monitors both Board (65–79°C) and Battery (40.5–43°C) sensors independently with median filtering, smoothly throttling or releasing back to the system when hot.',
-      f4t:'Native V2352A Hardware Spec',
-      f4d:'Reads the exact 14100 mA Device Tree limit, injects through DCHG_FCC, and offers 3 profiles, 5 SOC current segments, and a customizable stop-charge percentage.',
+      f2d:'Zero system/ directory (core/bin/ + skip_mount) avoids /system OverlayFS mounts, while debugfs is isolated inside a private rprivate mount namespace (unshare -m).',
+      f1t:'iOS 18 Liquid Glass · 4 Languages',
+      f1d:'Dynamically displays your device name, SoC, 1S/2S battery topology, active HAL hook & wattage. OLED Dark / iOS Light + instant VI / EN / RU / ZH switching.',
+      f3t:'Balanced & Dual-Sensor Thermal Guard',
+      f3d:'Auto-derives safe current ceilings from your kernel, backs up original values before writing, monitors Board & Battery temps, and restores symmetrically on heat or unplug.',
       f5t:'Deep Idle & Anti-Freeze',
-      f5d:'Sleeps cleanly when unplugged with near-zero battery drain, stays in cgroup /unfrozen, and includes one-tap CPU health inspection & diagnostic bundle export.',
-      spEye:'HARDWARE SPECS', spTitle:'Calibrated for V2352A',
-      sp1:'Target Device', sp2:'SoC Platform', sp3:'Default DT Current Cap', sp4:'PMIC Voter Channel',
-      sp5:'Thermal Derating Steps', sp6:'Battery Safeguards', sp7:'Board Safeguards', sp8:'Auto Updates',
-      inEye:'INSTALLATION', inTitle:'Ready in 4 Steps',
-      s1t:'Download the .zip module', s1d:'Click Download above or grab the latest package from GitHub Releases.',
-      s2t:'Flash in KernelSU / Magisk', s2d:'Compatible with KernelSU, SukiSU Ultra, APatch, and Magisk.',
-      s3t:'Reboot your phone', s3d:'Starts the background daemon cleanly in an isolated mount namespace.',
-      s4t:'Open WebUI & Configure', s4d:'Pick Aggressive or Balanced mode and switch language (VI / EN / RU / ZH).',
+      f5d:'Near-zero battery drain when unplugged, automatic cgroup /unfrozen migration, live CPU health sampling, and one-tap hwinfo diagnostic bundle export.',
+      spEye:'MULTI-OEM COMPATIBILITY MATRIX', spTitle:'Auto-Probed Charging Backends', sp8:'Locked Kernel (0444)',
+      inEye:'INSTALLATION', inTitle:'4 Steps on Any Rooted Android',
+      s1t:'Download Universal v4.0 (.zip)', s1d:'Click Download above or update seamlessly in-app via updateJson.',
+      s2t:'Flash in KernelSU / Magisk / APatch', s2d:'Installer prints your detected Device, SoC, HAL Backend & Safe Current Ceiling.',
+      s3t:'Reboot your phone', s3d:'Launches the daemon inside a clean isolated mount namespace.',
+      s4t:'Open WebUI & Customize', s4d:'Monitor live telemetry, choose your boost profile, and pick VI/EN/RU/ZH.',
       copy:'Copy', copied:'Copied!'
     },
     ru: {
-      navFeat:'Функции', navSpec:'Параметры', navInstall:'Установка',
-      badge:'v3578-vi-ios-ml3 · Чистый Play Integrity',
-      h1a:'Ускорение зарядки для',
-      heroDesc:'Модуль KernelSU / Magisk, настроенный специально для iQOO Z9 Turbo (V2352A · Snapdragon 8s Gen 3). Интерфейс в стиле iOS 18 Liquid Glass, 4 языка на лету и полная изоляция для сохранения Play Integrity.',
-      btnDl:'Скачать модуль (.zip)', btnGh:'Открыть GitHub',
-      st1:'Калибровка DT · DCHG_FCC', st2u:'Языка', st3:'Без mount /system',
-      demoCap:'Попробуйте интерактивный iOS WebUI прямо в макете смартфона', demoFull:'На весь экран ↗',
-      featEyebrow:'ОСОБЕННОСТИ', featTitle:'Эстетика iOS. Безопасность железа.',
-      featSub:'От уровня PMIC Voter до интерфейса WebUI — всё точно адаптировано под iQOO Z9 Turbo (V2352A).',
-      f1t:'Интерфейс iOS 18 / Liquid Glass · 4 языка',
-      f1d:'Переработан в стиле Apple HIG: OLED тёмная и светлая темы, парящая стеклянная панель вкладок, слайдер iOS, уведомления Dynamic Island и мгновенный выбор 4 языков.',
+      navFeat:'Функции', navSpec:'Совместимость', navInstall:'Установка',
+      badge:'v4.0-universal-ios · Все Android · Чистый Play Integrity',
+      h1a:'Умное ускорение зарядки для', h1b:'Любого Android',
+      heroDesc:'Universal Hardware Adapter Layer автоматически определяет железо вашего смартфона и подключается к нужному OEM-интерфейсу зарядки (vivo/iQOO, Xiaomi, OPPO/OnePlus/Realme, Samsung, Qualcomm, MediaTek, AOSP). Интерфейс iOS 18 Liquid Glass, 4 языка и чистый Play Integrity.',
+      btnDl:'Скачать Universal v4.0 (.zip)', btnGh:'Открыть GitHub',
+      st1:'Автоподбор OEM', st2u:'Языка', st3:'Чистый Integrity',
+      demoCap:'Переключайте 5 тестовых устройств прямо в окне предпросмотра!', demoFull:'На весь экран ↗',
+      featEyebrow:'АРХИТЕКТУРА UNIVERSAL HAL v4.0', featTitle:'Один модуль. Любое железо Android.',
+      featSub:'Автоматически определяет производителя, единицы мкА/мА, батареи 1S/2S и безопасный лимит тока именно для вашего устройства.',
+      f4t:'Умный адаптер Multi-OEM (univ_hal.sh)',
+      f4d:'Поддерживает PMIC Voter (vivo DCHG_FCC и Qualcomm FCC/MAIN_FCC/CP_FCC), Xiaomi HyperOS sysfs + charge_control_limit, OPPO/OnePlus/Realme SuperVOOC cool_down (1S/2S), Samsung SIOP, MediaTek mtk-master-charger / mtk_battery_cmd и Linux power_supply.',
       f2t:'Чистый Play Integrity',
-      f2d:'Папка system/ удалена (core/bin/vfcs_boost + skip_mount) — без монтирования /system, а debugfs изолирован в приватном пространстве имён (unshare -m + rprivate).',
-      f3t:'Двойная термозащита',
-      f3d:'Одновременный контроль платы (65–79°C) и батареи (40.5–43°C) с медианным фильтром: плавное снижение тока или возврат управления системе при нагреве.',
-      f4t:'Родная калибровка V2352A',
-      f4d:'Читает заводской предел Device Tree (14100 мА), управляет каналом DCHG_FCC, поддерживает 3 профиля, 5 сегментов SOC и порог остановки по проценту заряда.',
+      f2d:'Без папки system/ (core/bin/ + skip_mount) — ноль монтирований в /system, а debugfs изолирован в приватном mount namespace (unshare -m + rprivate).',
+      f1t:'iOS 18 Liquid Glass · 4 языка',
+      f1d:'Динамически показывает модель, SoC, тип батареи 1S/2S и активный канал HAL. Темы OLED Dark / Light и переключение VI / EN / RU / ZH.',
+      f3t:'Безопасный баланс и двойная термозащита',
+      f3d:'Автовычисление безопасного лимита тока, резервная копия исходных узлов до записи, контроль платы и АКБ, симметричный возврат при нагреве или отключении кабеля.',
       f5t:'Глубокий сон и анти-фриз',
-      f5d:'Почти нулевой расход в простое без зарядки, автоматический перенос в /unfrozen, проверка нагрузки ЦП и экспорт диагностики в один клик.',
-      spEye:'ХАРАКТЕРИСТИКИ', spTitle:'Параметры для V2352A',
-      sp1:'Устройство', sp2:'Платформа', sp3:'Лимит DT по умолчанию', sp4:'Канал PMIC Voter',
-      sp5:'Ступени термоснижения', sp6:'Защита батареи', sp7:'Защита платы', sp8:'Автообновления',
-      inEye:'УСТАНОВКА', inTitle:'4 простых шага',
-      s1t:'Скачайте архив .zip', s1d:'Нажмите кнопку скачивания выше или откройте раздел GitHub Releases.',
-      s2t:'Прошейте в KernelSU / Magisk', s2d:'Поддерживаются KernelSU, SukiSU Ultra, APatch и Magisk.',
-      s3t:'Перезагрузите смартфон', s3d:'Для чистого запуска демона в изолированном mount namespace.',
-      s4t:'Откройте WebUI и настройте', s4d:'Выберите режим и переключите язык (VI / EN / RU / ZH) в один тап.',
+      f5d:'Минимальный расход в простое, перенос в /unfrozen, замер ЦП в реальном времени и экспорт отчёта hwinfo в один клик.',
+      spEye:'МАТРИЦА ПОДДЕРЖКИ OEM', spTitle:'Автоопределяемые каналы зарядки', sp8:'Закрытое ядро (0444)',
+      inEye:'УСТАНОВКА', inTitle:'4 шага на любом Android с root',
+      s1t:'Скачайте Universal v4.0 (.zip)', s1d:'Нажмите кнопку скачивания выше или обновитесь через updateJson.',
+      s2t:'Прошейте в KernelSU / Magisk / APatch', s2d:'Установщик сразу выведет найденную модель, SoC, HAL-бэкенд и лимит тока.',
+      s3t:'Перезагрузите устройство', s3d:'Для запуска демона в чистом изолированном пространстве имён.',
+      s4t:'Откройте WebUI и настройте', s4d:'Выберите режим зарядки и язык интерфейса VI/EN/RU/ZH.',
       copy:'Копировать', copied:'Скопировано!'
     },
     zh: {
-      navFeat:'核心特性', navSpec:'硬件参数', navInstall:'安装步骤',
-      badge:'v3578-vi-ios-ml3 · Play Integrity 洁净版',
-      h1a:'专属充电加速 ·',
-      heroDesc:'为 iQOO Z9 Turbo (V2352A · 骁龙 8s Gen 3) 深度适配的 KernelSU / Magisk 充电加速模块。全新 iOS 18 Liquid Glass 风格 WebUI，内置 4 国语言实时切换，彻底解决 Play Integrity 掉绿标问题。',
-      btnDl:'下载模块安装包 (.zip)', btnGh:'查看 GitHub 仓库',
-      st1:'本机 DT 标定 · DCHG_FCC', st2u:'种语言', st3:'零 /system 挂载',
-      demoCap:'可直接在手机框内体验全新 iOS 风格交互界面', demoFull:'全屏预览 ↗',
-      featEyebrow:'核心亮点', featTitle:'精致如 iOS，稳健护硬件。',
-      featSub:'从 PMIC Voter 判决层注入到 WebUI 视觉交互，每一处都针对 iQOO Z9 Turbo (V2352A) 精调。',
-      f1t:'iOS 18 / Liquid Glass 界面 · 4 国语言',
-      f1d:'遵循 Apple HIG 重构：纯黑 OLED 深色与 iOS 浅色模式、悬浮毛玻璃导航胶囊、原生质感滑块、灵动岛风格提示，以及 4 国语言一键实时切换。',
-      f2t:'Play Integrity 洁净架构',
-      f2d:'完全移除 system/ 目录（改用 core/bin/vfcs_boost + skip_mount），避免覆盖挂载 /system/bin；并将 debugfs 隔离在独立私有挂载命名空间内（unshare -m + rprivate）。',
-      f3t:'板级 + 电池双源温控',
-      f3d:'独立监控板级（65–79°C）与电池温度（40.5–43°C），中位滤波抗毛刺，高温自动平滑降流或交回系统。',
-      f4t:'V2352A 原生硬件适配',
-      f4d:'读取本机 Device Tree 上限（14100 mA），精准注入 DCHG_FCC 通道，提供三档模式、五段 SOC 电流及自定义停止介入电量。',
+      navFeat:'核心特性', navSpec:'机型支持', navInstall:'安装步骤',
+      badge:'v4.0-universal-ios · 全品牌通用 · Play Integrity 洁净版',
+      h1a:'全机型智能充电加速 ·', h1b:'通用 Android 版',
+      heroDesc:'内置 Universal HAL 硬件适配层，运行时自动探测本机硬件并安全挂载对应厂商充电接口（vivo/iQOO、小米澎湃、OPPO/一加/真我、三星 SIOP、通用高通 Voter、联发科、标准 AOSP）。iOS 18 Liquid Glass 界面 + 4 国语言 + 100% 洁净 Play Integrity。',
+      btnDl:'下载通用版 v4.0 (.zip)', btnGh:'查看 GitHub 仓库',
+      st1:'多厂商自动适配', st2u:'种语言', st3:'零 /system 挂载',
+      demoCap:'可在手机预览框内点击切换 5 款不同品牌机型体验！', demoFull:'全屏预览 ↗',
+      featEyebrow:'UNIVERSAL HAL v4.0 架构', featTitle:'一个模块，适配全品牌 Android。',
+      featSub:'自动识别厂商协议、µA/mA 单位、单/双电芯(1S/2S)并按本机硬件自动推导安全电流上限，杜绝盲目硬编码。',
+      f4t:'智能多厂商硬件适配层 (univ_hal.sh)',
+      f4d:'自动识别并接管：vivo/iQOO DCHG_FCC、通用高通 pmic-votable (FCC/MAIN_FCC/CP_FCC)、小米 HyperOS sysfs + charge_control_limit、OPPO/一加/真我 cool_down (1S/2S)、三星 SIOP、联发科 mtk-master-charger / mtk_battery_cmd 及标准 Linux power_supply。',
+      f2t:'100% 洁净 Play Integrity',
+      f2d:'彻底移除 system/ 目录（core/bin/ + skip_mount）避免挂载 /system，同时在独立私有挂载命名空间（unshare -m + rprivate）内隔离 debugfs。',
+      f1t:'iOS 18 液态玻璃 · 4 国语言',
+      f1d:'动态展示本机型号、芯片、电芯架构、生效通道与估算功率。支持纯黑 OLED / 浅色与 VI / EN / RU / ZH 实时切换。',
+      f3t:'稳健限流与双源温控',
+      f3d:'按本机内核规格推导安全上限，首次写入前自动备份原值，板温+电池双路温控，高温/拔线/卸载严格对称还原。',
       f5t:'待机深度休眠与防冻结',
-      f5d:'未插电深度休眠几乎零耗电，自动迁移至 /unfrozen 避免被系统冻结，支持一键 CPU 占用体检与诊断包导出。',
-      spEye:'硬件规格', spTitle:'V2352A 实测标定参数',
-      sp1:'适配机型', sp2:'处理器平台', sp3:'默认 DT 电流上限', sp4:'PMIC 注入通道',
-      sp5:'温度降额阶梯', sp6:'电池保护阈值', sp7:'板级保护阈值', sp8:'在线更新',
-      inEye:'安装指南', inTitle:'四步快速启用',
-      s1t:'下载 .zip 安装包', s1d:'点击上方下载按钮或前往 GitHub Releases 获取最新版。',
-      s2t:'在 KernelSU / Magisk 刷入', s2d:'兼容 KernelSU、SukiSU Ultra、APatch 与 Magisk。',
-      s3t:'重启手机', s3d:'使模块以无挂载残留与独立命名空间状态全新启动。',
-      s4t:'打开 WebUI 自由配置', s4d:'选择激进 / 温和档，并随时切换 VI / EN / RU / ZH 界面语言。',
+      f5d:'未插电深度休眠几乎零耗电，自动迁移至 /unfrozen 防止冻结，支持一键 CPU 体检与 hwinfo 诊断导出。',
+      spEye:'多厂商兼容矩阵', spTitle:'自动探测的硬件充电通道', sp8:'只读锁定内核 (0444)',
+      inEye:'安装指南', inTitle:'四步启用（全品牌通用）',
+      s1t:'下载通用版 v4.0 (.zip)', s1d:'点击上方按钮下载，老版本用户可通过 updateJson 直接在线升级。',
+      s2t:'在 KernelSU / Magisk / APatch 刷入', s2d:'刷入界面将实时打印探测到的机型、SoC、HAL 通道及安全上限。',
+      s3t:'重启手机', s3d:'让守护进程在洁净隔离的命名空间中全新启动。',
+      s4t:'打开 WebUI 自由定制', s4d:'查看实时功率与温度，切换加速档位及 VI/EN/RU/ZH 界面语言。',
       copy:'复制', copied:'已复制!'
     }
   };
@@ -670,9 +650,7 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
     }
     var fr = document.getElementById('demoFrame');
     if (fr){
-      try{
-        localStorage.setItem('vfcs_ios_lang_v1', l);
-      }catch(e){}
+      try{ localStorage.setItem('vfcs_ios_lang_v1', l); }catch(e){}
       fr.src = './webui.html?lang=' + l;
     }
   }

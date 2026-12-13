@@ -64,7 +64,8 @@ say() { echo "$*"; }
 # 0. 说明
 # ------------------------------------------------------------------
 {
-	echo "Tăng tốc sạc vivo V2352A · Gói nhật ký gỡ lỗi"
+	echo "Universal Charge Boost · Gói nhật ký gỡ lỗi"
+	echo "Thiết bị: $(getprop ro.product.marketname 2>/dev/null) ($(getprop ro.product.model 2>/dev/null))"
 	echo "Thời gian tạo: $(date '+%Y-%m-%d %H:%M:%S')"
 	echo "Thư mục module: $MODDIR"
 	echo ""
@@ -209,10 +210,28 @@ fi
 	done
 	echo ""
 	echo "===== Các mục quan trọng của battery ====="
-	for n in status present capacity voltage_now current_now current_avg temp health charge_counter charge_full charge_full_design cycle_count chg_voltage charger_voltage chg_type charging_speed voltage_max soc_decimal power_now; do
+	for n in status present capacity voltage_now voltage_max voltage_max_design current_now current_avg temp health charge_counter charge_full charge_full_design cycle_count constant_charge_current constant_charge_current_max charge_control_limit siop_level batt_tune_fast_charge_current chg_voltage charger_voltage chg_type charging_speed soc_decimal power_now; do
 		f="/sys/class/power_supply/battery/$n"
 		[ -e "$f" ] || continue
-		printf '%-24s = %s\n' "$n" "$(cat "$f" 2>/dev/null)"
+		printf '%-30s = %s\n' "$n" "$(cat "$f" 2>/dev/null)"
+	done
+	echo ""
+	echo "===== Universal OEM Charging Nodes ====="
+	for p in \
+		/sys/class/qcom-battery/restricted_current \
+		/sys/class/oplus_chg/battery/cool_down \
+		/sys/class/oplus_chg/common/cool_down \
+		/sys/class/oplus_chg/battery/bcc_current \
+		/proc/charger/cool_down \
+		/sys/class/power_supply/main/constant_charge_current \
+		/sys/class/power_supply/main/constant_charge_current_max \
+		/sys/class/power_supply/mtk-master-charger/constant_charge_current \
+		/sys/class/power_supply/mtk-master-charger/constant_charge_current_max \
+		/sys/class/power_supply/mtk-master-charger/input_current_limit \
+		/proc/mtk_battery_cmd/current_cmd
+	do
+		[ -e "$p" ] || continue
+		printf '%-54s = %s\n' "$p" "$(cat "$p" 2>/dev/null | head -c 160 | tr '\n' '|')"
 	done
 	echo ""
 	echo "===== usb ====="
@@ -288,9 +307,12 @@ fi
 	echo "versionCode : $(sed -n 's/^versionCode=//p' "$MODDIR/module.prop" 2>/dev/null)"
 	echo ""
 	echo "===== Thiết bị ====="
+	echo "ro.product.brand        = $(getprop ro.product.brand)"
+	echo "ro.product.marketname   = $(getprop ro.product.marketname)"
 	echo "ro.product.model        = $(getprop ro.product.model)"
 	echo "ro.product.model.bbk    = $(getprop ro.product.model.bbk)"
 	echo "ro.product.vendor.model = $(getprop ro.product.vendor.model)"
+	echo "ro.soc.model            = $(getprop ro.soc.model)"
 	echo "ro.build.version.release= $(getprop ro.build.version.release)"
 	echo "ro.build.version.sdk    = $(getprop ro.build.version.sdk)"
 	echo "ro.build.display.id     = $(getprop ro.build.display.id)"

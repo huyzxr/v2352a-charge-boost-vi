@@ -1,26 +1,27 @@
 id=v2352a_charge_boost
-name=Tăng tốc sạc iQOO Z9 Turbo (V2352A) [iOS UI · VI/EN/RU/ZH]
-version=3578-vi-ios-ml3
-versionCode=35786
+name=Universal Android Charge Boost [iOS 18 UI · VI/EN/RU/ZH]
+version=4.0-universal-ios
+versionCode=40000
 author=huyzxr (Huy)
 updateJson=https://raw.githubusercontent.com/huyzxr/v2352a-charge-boost-vi/main/update.json
-description=Module tăng tốc sạc tối ưu riêng cho iQOO Z9 Turbo (V2352A / SM8635) bởi huyzxr · Giao diện iOS 18 / Liquid Glass · 4 ngôn ngữ (VI/EN/RU/ZH) · Sạch Play Integrity. GitHub: https://github.com/huyzxr/v2352a-charge-boost-vi
+description=Module tăng tốc sạc đa thiết bị Android (Universal HAL) bởi huyzxr · Tự động dò phần cứng & móc đúng kênh sạc (vivo/iQOO, Xiaomi/HyperOS, OPPO/OnePlus/Realme, Samsung SIOP, Qualcomm PMIC Voter, MediaTek, Generic power_supply) · Giao diện iOS 18 Liquid Glass · 4 ngôn ngữ (VI/EN/RU/ZH) · Sạch Play Integrity. GitHub: https://github.com/huyzxr/v2352a-charge-boost-vi
 
 【Tác giả & Liên kết】
 · Tác giả: huyzxr (Huy)
 · GitHub: https://github.com/huyzxr/v2352a-charge-boost-vi
 · Trang Web & Xem trước UI: https://huyzxr.github.io/v2352a-charge-boost-vi/
 
-【v3578-vi-ios-ml3: Tác giả & GitHub + 4 Ngôn ngữ + iOS 18 UI + Sạch Play Integrity】
-· Thêm thẻ Thông tin Tác giả (huyzxr) & liên kết GitHub trực tiếp trong WebUI, menu phím âm lượng (action.sh) và module.prop.
-· Giao diện WebUI thiết kế mới theo phong cách iOS 18 / Liquid Glass, hỗ trợ Tự động / Sáng / Tối (True OLED Black).
-· Hỗ trợ chuyển đổi tức thì 4 ngôn ngữ ngay trên WebUI: Tiếng Việt (VI), English (EN), Русский (RU), 简体中文 (ZH).
-· Sạch Play Integrity: loại bỏ hoàn toàn thư mục system/ (dùng core/bin/vfcs_boost + skip_mount + customize.sh) và cô lập debugfs bằng unshare -m + rprivate để không rò rỉ vào /proc/1/mountinfo.
-
-【Thông số phần cứng máy V2352A】
-· Giới hạn dòng DT: 14100mA (vivo,fchg-curr-max-ma)
-· Kênh tiêm dòng: DCHG_FCC (pmic-votable)
-· Dòng tiêm thực tế = min(Phân đoạn SOC, Dòng tổng × Giảm nhiệt 97/91/81/72/63%)
+【v4.0-universal-ios: Universal Multi-OEM Android Edition】
+· Bổ sung lớp Universal Hardware Adapter Layer (core/bin/univ_hal.sh) tự động dò cấu hình từng máy khi chạy:
+  - vivo / iQOO (Qualcomm & Dimensity): giữ nguyên 100% logic gốc V2352A (DT 14100mA + DCHG_FCC), không hồi quy.
+  - Xiaomi / Redmi / POCO (HyperOS/MIUI): tự động móc qcom-battery/restricted_current hoặc battery/constant_charge_current* (tự nhận diện µA/mA) + đồng bộ charge_control_limit.
+  - OPPO / OnePlus / Realme (SuperVOOC/VOOC): hỗ trợ pin 1S & 2S Dual-Cell, tự động điều phối oplus_chg/cool_down + bcc_current.
+  - Samsung Galaxy (Snapdragon & Exynos): tự động điều phối battery/siop_level (0–100%) theo bảo vệ nhiệt 2 nguồn.
+  - Qualcomm tổng quát (Nothing, Pixel, Motorola, ASUS, Nubia, AOSP): tự quét pmic-votable (FCC/MAIN_FCC/CP_FCC/USB_ICL) trong namespace riêng, tự nhận diện µA/mA và bỏ qua voter miền %.
+  - MediaTek (Dimensity / Helio): hỗ trợ mtk-master-charger và proc/mtk_battery_cmd/current_cmd (tự trả -1 -1 khi ngừng).
+  - Generic Linux power_supply + chế độ Chỉ giám sát an toàn nếu kernel khóa ghi.
+· Cân bằng & An toàn: tự suy trần dòng từ phần cứng từng máy (không ép 14100mA sang máy khác), sao lưu giá trị gốc trước khi ghi và khôi phục đối xứng khi tạm dừng / quá nhiệt / rút sạc / gỡ module.
+· Giao diện WebUI iOS 18 Liquid Glass hiển thị động tên máy, SoC, 1S/2S, backend & công suất ước tính · 4 ngôn ngữ (VI/EN/RU/ZH) · Sạch Play Integrity.
 
 【Chẩn đoán】
-sh /data/adb/modules/v2352a_charge_boost/core/bin/vfcs_boost {getjson|table|debugdump|logs|votdiag|health}
+sh /data/adb/modules/v2352a_charge_boost/core/bin/vfcs_boost {hwinfo|status|getjson|debugdump|health}
