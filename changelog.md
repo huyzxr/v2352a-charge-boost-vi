@@ -1,3 +1,14 @@
+## v4.3.3-z9turbo-80w (43300) — Nhận dạng sạc tức thì (<1–2s) & WebUI lên thông số ngay (~20ms)
+
+- **Chấm dứt hoàn toàn cảnh cắm sạc rồi phải chờ 5–25 giây mới hiện thông số**:
+  - **Rút ngắn nhịp chờ thông minh theo màn hình** trong `vfcs_boost`: khi màn hình BẬT chỉ ngủ **`2s`** (thay vì `20s`), màn hình TẮT ngủ **`5s`** (tiết kiệm pin), và bắt sớm `usb/present=1` kèm `VBUS >= 3.5V` (an toàn OTG).
+  - **Vá lỗi ngủ 20s ngay lúc vừa cắm cáp**: trước đây khi vừa cắm sạc (`ONLINE_FAST=1`), dòng pin còn đang khởi động `< 300 mA` khiến `do_once()` trả `rc=4` và `interval_now 4` đẩy daemon đi ngủ tiếp **20 giây**! Giờ `rc=4` khi đã cắm cáp hoặc `rc=8` (đang thương lượng giao thức) thử lại mỗi **`1s`** để tiêm `DCHG_FCC` ngay lập tức.
+  - **Cập nhật `status.json` tức thì khi có biến động**: bỏ độ trễ phải chờ đủ `CACHE_EVERY=5` (`10s`) sau khi cắm sạc — giờ ghi `status.json` ngay ở vòng đầu tiên lúc cắm/rút sạc hoặc đổi mức dòng/nhiệt, và hạ nhịp steady từ `10s` xuống `4s`.
+  - **Đánh thức daemon trong `<20ms` qua `SIGUSR1` + Tối ưu 0-fork**: thêm bẫy `SIGUSR1` đánh thức `sleep_wait` ngay lập tức, lưu cache đường dẫn cảm biến bo mạch vào `.tzcache` (không quét lại 83 `thermal_zone*`), và chuyển `read_input_power` / `read_ibat` / `read_temp_batt` / `protocol_ready` sang `read -r` nội tại (0 fork).
+- **WebUI cập nhật trực tiếp từ kernel mỗi `1 giây` (~20ms/lần)**:
+  - Hạ `CACHE_MAX_AGE` từ `90s` xuống `12s` và bổ sung `readLiveSysfs()` đọc thẳng sysfs kernel song song với `status.json`.
+  - Ngay khi cắm cáp (cùng lúc với Dynamic Island), WebUI lập tức đổi từ "Chưa cắm sạc" sang **Công suất W / Điện áp V / Dòng A / Nhiệt độ thời gian thực** trong `<1s` đồng thời gửi `SIGUSR1` gọi daemon dậy tiêm dòng ngay (vẫn tự dừng 0% CPU khi ẩn WebUI).
+
 ## v4.3.2-z9turbo-80w (43200) — Dứt điểm dao động lên xuống 6W ↔ 60W
 
 - **Vá triệt để lỗi `read_online_fast()` gây báo giả "Đã rút bộ sạc"**: trước đây `read_online_fast()` chỉ đọc `battery/status`, bỏ qua `usb/online`. Khi pin chạm `46.8°C` hoặc Charge Pump chuyển pha nháy `battery/status="Not charging"` đúng 1 giây (dù `usb/online=1`), daemon tưởng rút cáp → tự hủy `DCHG_FCC` và đi ngủ `20` giây → tạo vòng lặp răng cưa `6W → 60W → 6W → 60W`. Nay kiểm tra `usb/online` & `wireless/online` trước (vẫn `0` fork) nên không bao giờ nhả sạc giả!

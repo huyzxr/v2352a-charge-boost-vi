@@ -1828,7 +1828,7 @@ html[data-theme="dark"] .lang-seg button.on{background:#3A3A3C}
       <div class="about-av">H</div>
       <div style="min-width:0;flex:1">
         <div class="about-name"><span data-i18n="authorLabel">Tác giả</span>: huyzxr (Huy)</div>
-        <div class="about-role" data-i18n="footerL2">iOS Multi-Lang Edition · v4.3.2-z9turbo-80w</div>
+        <div class="about-role" data-i18n="footerL2">iOS Multi-Lang Edition · v4.3.3-z9turbo-80w</div>
       </div>
     </div>
     <div class="about-links">
@@ -2150,9 +2150,195 @@ var BIN = BIN_CANDIDATES[0];
 // 缓存超过 CACHE_MAX_AGE 秒视为过期（守护未运行/刚装模块/stop 后），
 // 此时才回退完整 getjson 现场读取，正确性不受影响。
 var CACHE_FILE = '/data/adb/v2352a_charge_boost.status.json';
-var CACHE_MAX_AGE = 90;   // 秒。守护空闲态实测 41s 刷一次（3 轮 × (sleep10+1.3s)），
-                          //   调小是为了"守护已停/刚装模块"时更快回退到现场直读，
-                          //   避免拿着很久以前的快照显示成当前状态。
+var CACHE_MAX_AGE = 12;   // ★ v4.3.3: 90s -> 12s (không bám cache cũ khi cắm/rút sạc)
+var _LAST_WAKE_MS = 0;
+
+var LIVE_SYSFS_CMD =
+  'r(){ v=""; read -r v < "$1" 2>/dev/null; echo "$v"; };' +
+  'r /sys/class/power_supply/usb/online;' +
+  'r /sys/class/power_supply/usb/present;' +
+  'r /sys/class/power_supply/wireless/online;' +
+  'r /sys/class/power_supply/battery/status;' +
+  'r /sys/class/power_supply/battery/capacity;' +
+  'r /sys/class/power_supply/battery/voltage_now;' +
+  'r /sys/class/power_supply/battery/current_now;' +
+  'r /sys/class/power_supply/battery/temp;' +
+  'r /sys/class/power_supply/usb/voltage_now;' +
+  'r /sys/class/cms_class/ibus;' +
+  'r /sys/class/power_supply/usb/current_now;' +
+  'r /sys/class/vfcs_class/fchg_fcc_ma;' +
+  'r /sys/class/cms_class/calling_state;' +
+  'r /sys/class/cms_class/weixin_calling_state;' +
+  'tz=""; read -r tz < /data/adb/v2352a_charge_boost.tzcache 2>/dev/null;' +
+  '[ -n "$tz" ] && r "$tz" || r /sys/class/thermal/thermal_zone50/temp;' +
+  'r /data/adb/v2352a_charge_boost.pid';
+
+function _normTemp10(raw){
+  if (raw === null || raw === undefined || raw === '') return null;
+  var v = parseInt(String(raw).trim(), 10);
+  if (isNaN(v)) return null;
+  if (v >= 1000 || v <= -1000) v = Math.round(v / 100);
+  else if (v < 100 && v > -100) v = v * 10;
+  if (v < -400 || v > 1500) return null;
+  return v;
+}
+
+function wakeDaemonFast(pidStr){
+  if (BRIDGE !== 'ksu') return;
+  var now = Date.now();
+  if (now - _LAST_WAKE_MS < 1500) return;
+  _LAST_WAKE_MS = now;
+  var p = String(pidStr || '').trim();
+  if (/^[0-9]+$/.test(p)){
+    exec('kill -USR1 ' + p + ' 2>/dev/null', 3000).catch(function(){});
+  } else {
+    exec('p=""; read -r p < /data/adb/v2352a_charge_boost.pid 2>/dev/null; [ -n "$p" ] && kill -USR1 "$p" 2>/dev/null', 3000).catch(function(){});
+  }
+}
+
+function readLiveSysfs(){
+  if (BRIDGE !== 'ksu') return Promise.resolve(null);
+  return exec(LIVE_SYSFS_CMD, 3000).then(function(r){
+    var out = (r && r.stdout) ? String(r.stdout) : '';
+    var L = out.split(/\r?\n/);
+    if (L.length < 15) return null;
+    var usbOn   = (L[0] || '').trim();
+    var usbPres = (L[1] || '').trim();
+    var wlOn    = (L[2] || '').trim();
+    var batSt   = (L[3] || '').trim();
+    var socRaw  = (L[4] || '').trim();
+    var vbatRaw = (L[5] || '').trim();
+    var ibatRaw = (L[6] || '').trim();
+    var tbatRaw = (L[7] || '').trim();
+    var usvRaw  = (L[8] || '').trim();
+    var ibusCms = (L[9] || '').trim();
+    var ibusUsb = (L[10] || '').trim();
+    var nodeRaw = (L[11] || '').trim();
+    var call1   = (L[12] || '').trim();
+    var call2   = (L[13] || '').trim();
+    var tbrdRaw = (L[14] || '').trim();
+    var pidRaw  = (L[15] || '').trim();
+
+    var chgV = null;
+    if (/^[0-9]+$/.test(usvRaw)){
+      var uv = parseInt(usvRaw, 10);
+      if (uv > 100000) uv = Math.round(uv / 1000);
+      if (uv >= 3000 && uv <= 20000) chgV = uv;
+    }
+
+    var online = (usbOn === '1' || wlOn === '1' || batSt === 'Charging' || batSt === 'Full' ||
+                  (usbPres === '1' && chgV !== null && chgV >= 3500)) ? 1 : 0;
+
+    var soc = /^[0-9]+$/.test(socRaw) ? parseInt(socRaw, 10) : null;
+    var vbat = null;
+    if (/^-?[0-9]+$/.test(vbatRaw)){
+      var vb = Math.abs(parseInt(vbatRaw, 10));
+      if (vb > 0) vbat = (vb >= 100000) ? Math.round(vb / 1000) : vb;
+    }
+
+    var ibat = null;
+    if (/^-?[0-9]+$/.test(ibatRaw)){
+      var ib = parseInt(ibatRaw, 10);
+      var ab = Math.abs(ib);
+      if (ab > 0 && ab < 100000 && ab <= 6000 && vbat !== null){
+        var mw = Math.round(vbat * ab / 1000);
+        if (mw >= 100 && mw <= 300000) ib = ib * 1000;
+      }
+      ibat = ib;
+    }
+
+    var ibus = null;
+    var ibCand = [
+      { raw: ibusCms, isUa: false },
+      { raw: ibusUsb, isUa: true }
+    ];
+    for (var i = 0; i < ibCand.length; i++){
+      var s = ibCand[i].raw;
+      if (!/^-?[0-9]+$/.test(s)) continue;
+      var a = Math.abs(parseInt(s, 10));
+      if (ibCand[i].isUa || a >= 100000) a = Math.round(a / 1000);
+      if (a >= 100 && a <= 15000){ ibus = a; break; }
+    }
+
+    var power = null, powerSrc = null;
+    if (online === 1){
+      if (chgV !== null && ibus !== null){
+        var mwIn = Math.round(chgV * ibus / 1000);
+        if (mwIn > 0 && mwIn <= 300000){ power = mwIn; powerSrc = 'in'; }
+      }
+      if (power === null && vbat !== null && ibat !== null){
+        var mwBat = Math.round(vbat * Math.abs(ibat) / 1000000);
+        if (mwBat >= 0 && mwBat <= 300000){ power = mwBat; powerSrc = 'bat'; }
+      }
+    } else {
+      chgV = null; ibus = null; power = 0;
+    }
+
+    var tempBatt = _normTemp10(tbatRaw);
+    var tempBoard = _normTemp10(tbrdRaw);
+    var temp = (tempBoard !== null && tempBatt !== null) ? Math.min(tempBoard, tempBatt)
+             : (tempBoard !== null ? tempBoard : tempBatt);
+    var node = /^-?[0-9]+$/.test(nodeRaw) ? parseInt(nodeRaw, 10) : null;
+    var calling = (call1 === '1' || call2 === '1') ? 1 : 0;
+
+    return {
+      online: online, soc: soc, vbat: vbat, ibat: ibat,
+      chgV: chgV, ibus: ibus, power: power, powerSrc: powerSrc,
+      tempBatt: tempBatt, tempBoard: tempBoard, temp: temp,
+      node: node, calling: calling, pid: pidRaw
+    };
+  }).catch(function(){ return null; });
+}
+
+function overlayLiveSysfs(base, live){
+  if (!base || !live) return base;
+  var d = Object.assign({}, base);
+  var prevOnline = Number(base.online || 0);
+  var cells = (base.cells === 2) ? 2 : 1;
+
+  d.online = live.online;
+  if (live.soc !== null) d.soc = live.soc;
+  if (live.vbat !== null){
+    d.vbat = live.vbat;
+    d.vbatUv = live.vbat * 1000;
+    d.vbatCell = Math.round(live.vbat / cells);
+  }
+  if (live.ibat !== null) d.ibat = live.ibat;
+  d.chgV = live.chgV;
+  d.ibus = live.ibus;
+  if (live.power !== null) d.power = live.power;
+  if (live.powerSrc !== null) d.powerSrc = live.powerSrc;
+  if (live.tempBatt !== null) d.tempBatt = live.tempBatt;
+  if (live.tempBoard !== null) d.tempBoard = live.tempBoard;
+  if (live.temp !== null) d.temp = live.temp;
+  if (live.node !== null) d.node = live.node;
+  d.calling = live.calling;
+
+  if (live.online === 1 && prevOnline !== 1){
+    // Vừa cắm sạc trong khi status.json vẫn là bản cũ -> cập nhật giao diện & đánh thức daemon ngay!
+    if (d.active !== 3 && !d.paused){
+      if (d.whyInactive && /Chưa cắm sạc|未插|unplug|не подключ/i.test(String(d.whyInactive))){
+        d.whyInactive = '';
+        d.intervening = true;
+      }
+      wakeDaemonFast(live.pid);
+      if (!STATE._wakeSyncTimer){
+        STATE._wakeSyncTimer = setTimeout(function(){
+          STATE._wakeSyncTimer = null;
+          STATE.forceLive = true;
+          tick();
+        }, 1200);
+      }
+    }
+  } else if (live.online === 0 && prevOnline === 1){
+    if (d.active !== 3){
+      d.whyInactive = 'Chưa cắm sạc, module không can thiệp';
+      d.intervening = false;
+      wakeDaemonFast(live.pid);
+    }
+  }
+  return d;
+}
 
 // ============================================================
 //  「不用等待」的读取方案（三件套）
@@ -4365,84 +4551,96 @@ function fetchData(onStale){
       return fetchData(onStale);        // exec 异常 -> 同样退回
     });
   }
+  if (BRIDGE === 'ksu'){
+    return Promise.all([readCache(), readLiveSysfs()]).then(function(pair){
+      var txt = pair[0], lv = pair[1];
+      var j = parseJsonOut(txt);
+      var FROZEN_MAX_AGE = 60;
+      var age = (j && j.ts) ? (Date.now() / 1000 - j.ts) : 999999;
+      var frozen = j && (j.running === false) && (j.active === 3) &&
+                   STATE.pinActive === null && age < FROZEN_MAX_AGE;
+
+      if (j && j.ts){
+        var merged = lv ? overlayLiveSysfs(j, lv) : j;
+        var liveOn = lv ? lv.online : Number(j.online || 0);
+        // 1) Cache còn tươi (<12s), hoặc frozen, hoặc đang rút sạc + đã có số liệu thật từ kernel:
+        //    trả về ngay sau ~20ms, KHÔNG gọi getjson nặng liên tục mỗi giây!
+        if (frozen || age < CACHE_MAX_AGE || (lv && liveOn === 0 && age < 600)){
+          merged._src = frozen ? 'frozen' : (lv ? 'live' : 'cache');
+          return merged;
+        }
+        // 2) Đang cắm sạc nhưng status.json cũ (>12s): vẽ NGAY số liệu thật từ kernel (~20ms)
+        //    rồi mới gọi getjson (có tiết lưu 4s để không spam khi daemon đang tỉnh dậy)
+        if (typeof onStale === 'function'){
+          merged._src = lv ? 'live' : 'stale';
+          try{ onStale(merged); }catch(e){}
+        }
+        if (lv && Date.now() - (STATE._lastGetJsonMs || 0) < 4000){
+          return merged;
+        }
+      }
+      STATE._lastGetJsonMs = Date.now();
+      return exec("sh " + BIN + " getjson", 20000).then(function(r2){
+        var j2 = parseJsonOut(r2.stdout);
+        if (!j2){
+          if (j && lv){
+            var fb = overlayLiveSysfs(j, lv);
+            fb._src = 'live';
+            return fb;
+          }
+          var _err = (r2.stderr || '').trim();
+          var _out = (r2.stdout || '').trim();
+          if (/timeout/i.test(_err) || /timeout/i.test(_out)){
+            throw new Error(
+              'Đọc dữ liệu quá thời gian (chờ quá 20 giây)\n\n' +
+              'Nguyên nhân thường gặp và cách xử lý:\n' +
+              '· Máy đang quá lạnh/pin yếu khiến script đọc cảm biến chậm → Cắm sạc rồi thử lại\n' +
+              '· Máy vừa khởi động, nền đang bận → Đợi 1 phút rồi tải lại\n' +
+              '· Bộ nhớ đệm DT chưa tạo xong (lần chạy đầu) → Chờ tự tạo khoảng 5~10 giây\n\n' +
+              'Nếu lặp lại nhiều lần, chạy lệnh sau trên terminal để xem thời gian:\n' +
+              'time sh ' + BIN + ' getjson');
+          }
+          if (_err){
+            throw new Error('Lỗi script module: ' + _err +
+              '\n\nThường do tệp module bị hỏng hoặc sai quyền truy cập.\n' +
+              'Gợi ý: Cài lại gói module rồi khởi động lại điện thoại.');
+          }
+          if (!_out){
+            throw new Error(
+              'Module không trả về dữ liệu\n\n' +
+              'Thường do:\n' +
+              '· Module chưa cài đặt đúng, đã bị gỡ hoặc tắt\n' +
+              '· Vừa cài đặt xong nhưng chưa khởi động lại máy (KernelSU cần khởi động lại)\n\n' +
+              'Gợi ý: Đảm bảo module đã bật → Khởi động lại máy → Mở lại trang này.');
+          }
+          throw new Error('Không thể phân tích dữ liệu trả về (độ dài ' + _out.length + ' bytes)\n\n' +
+            '80 ký tự đầu: ' + _out.slice(0, 80) +
+            '\n\nCó thể phiên bản module và trang WebUI không khớp nhau.');
+        }
+        j2._src = 'live';
+        return j2;
+      });
+    });
+  }
   return readCache().then(function(txt){
     var j = parseJsonOut(txt);
-
-    // ★ v3534：切到原厂档（或守护已停）时，缓存【永远不会再更新】——
-    //   status.json 的唯一写入者就是守护的 refresh_cache。此时若还按
-    //   CACHE_MAX_AGE(12s) 判超龄，"超龄 → 直读" 会变成每一轮都触发。
-    //   而直读一次 getjson 实测 8~12 秒（DT 探测 + 83 个 thermal_zone 扫描），
-    //   每 2 秒轮询一次 → 每轮都卡 8~12 秒 → 界面就是死的。
-    //   【判据】数据里 running===false 且 active===3 就认为"停止更新"，
-    //   此时缓存视为【永久有效】，只在用户主动操作（forceLive）时直读。
-    //   ★ 但 pinActive 生效期间不认这个判据：那时用户已经点了别的档，
-    //     status.json 还是冻结的旧值，若继续认 frozen 就永远刷不回来了。
-    //
-    //   ★★ v3534 二次修正（真 bug）★★
-    //   上面那条还不够。pinActive 只有 8 秒有效期，过期后变回 null，
-    //   此时 frozen 又重新成立 —— 于是：
-    //     · 用户在 WebUI 点了原厂(3)，8 秒后 pinActive 过期
-    //     · 缓存里 active=3 / running=false → frozen=true → 永不直读
-    //     · 用户随后从别处（终端、另一台设备、开机自启）切回 1 档
-    //     · 界面永远停在「原厂档」，因为前端根本不看后端了
-    //   修法：frozen 必须【有边界】。加一个硬超时 —— 冻结超过 FROZEN_MAX_AGE
-    //   （60 秒）就强制直读一次，拿真值回来。这样即使状态被外部改变，
-    //   界面最多 60 秒后自愈，而不是永久错着。
-    //   60 秒远超一次充电会话的波动尺度，正常使用下不会造成可见的卡顿
-    //   （原厂档下每 60 秒才直读一次，而 getjson 现在只要 1.7 秒）。
     var FROZEN_MAX_AGE = 60;
     var frozen = j && (j.running === false) && (j.active === 3) &&
                  STATE.pinActive === null &&
                  j.ts && (Date.now() / 1000 - j.ts) < FROZEN_MAX_AGE;
 
     if (j && j.ts && (frozen || (Date.now() / 1000 - j.ts) < CACHE_MAX_AGE)){
-      j._src = frozen ? 'frozen' : 'cache';   // 缓存命中：几十毫秒返回
+      j._src = frozen ? 'frozen' : 'cache';
       return j;
     }
-    // 缓存超龄/缺失：先把手里这份旧值点亮（若有），再走现场直读
     if (j && j.ts && typeof onStale === 'function'){
       j._src = 'stale';
       onStale(j);
     }
-    // ★ v3542：把 errors 分类，给出能直接照做的提示。
-    //   【为什么改】原来所有失败都抛同一个 "无输出: timeout"，
-    //   用户看到完全不知道发生了什么 —— 是模块没装好？是脚本崩了？
-    //   还是单纯机器慢？这三种的处理方式完全不同，必须区分开说。
     return exec("sh " + BIN + " getjson", 20000).then(function(r2){
       var j2 = parseJsonOut(r2.stdout);
       if (!j2){
-        var _err = (r2.stderr || '').trim();
-        var _out = (r2.stdout || '').trim();
-
-        if (/timeout/i.test(_err) || /timeout/i.test(_out)){
-          throw new Error(
-            'Đọc dữ liệu quá thời gian (chờ quá 20 giây)\n\n' +
-            'Nguyên nhân thường gặp và cách xử lý:\n' +
-            '· Máy đang quá lạnh/pin yếu khiến script đọc cảm biến chậm → Cắm sạc rồi thử lại\n' +
-            '· Máy vừa khởi động, nền đang bận → Đợi 1 phút rồi tải lại\n' +
-            '· Bộ nhớ đệm DT chưa tạo xong (lần chạy đầu) → Chờ tự tạo khoảng 5~10 giây\n\n' +
-            'Nếu lặp lại nhiều lần, chạy lệnh sau trên terminal để xem thời gian:\n' +
-            'time sh ' + BIN + ' getjson');
-        }
-
-        if (_err){
-          throw new Error('Lỗi script module: ' + _err +
-            '\n\nThường do tệp module bị hỏng hoặc sai quyền truy cập.\n' +
-            'Gợi ý: Cài lại gói module rồi khởi động lại điện thoại.');
-        }
-
-        if (!_out){
-          throw new Error(
-            'Module không trả về dữ liệu\n\n' +
-            'Thường do:\n' +
-            '· Module chưa cài đặt đúng, đã bị gỡ hoặc tắt\n' +
-            '· Vừa cài đặt xong nhưng chưa khởi động lại máy (KernelSU cần khởi động lại)\n\n' +
-            'Gợi ý: Đảm bảo module đã bật → Khởi động lại máy → Mở lại trang này.');
-        }
-
-        throw new Error('Không thể phân tích dữ liệu trả về (độ dài ' + _out.length + ' bytes)\n\n' +
-          '80 ký tự đầu: ' + _out.slice(0, 80) +
-          '\n\nCó thể phiên bản module và trang WebUI không khớp nhau.');
+        throw new Error('Không thể phân tích dữ liệu trả về');
       }
       j2._src = 'live';
       return j2;
@@ -4655,9 +4853,7 @@ function tick(){
   var t0 = Date.now();
 
   fetchData(function(stale){
-    if (!STATE.data){
-      try{ applyData(stale); }catch(e){}
-    }
+    try{ applyData(stale); }catch(e){}
   }).then(function(d){
     STATE.fails = 0;
     showErr('');
@@ -4677,9 +4873,9 @@ function tick(){
   }).then(function(){
     STATE.polling = false;
 
-    // 只有间隔真的变了才重建定时器，避免每轮都 clearInterval 造成抖动
+    // ★ v4.3.3: Làm mới mượt mỗi 1 giây khi mở WebUI (tự dừng 0% CPU khi ẩn WebUI)
     var cost = Date.now() - t0;
-    var want = cost > 1500 ? 5000 : (cost > 800 ? 3000 : 2000);
+    var want = cost > 1500 ? 2500 : (cost > 700 ? 1500 : 1000);
     if (STATE.cost !== want){
       STATE.cost = want;
       restartPoll(want);
@@ -4706,7 +4902,7 @@ document.addEventListener('visibilitychange', function(){
   } else {
     // 回到前台先立刻拉一次（用户就是要看最新值），再恢复定时器
     tick();
-    restartPoll(STATE.cost || 2000);
+    restartPoll(STATE.cost || 1000);
   }
 }, false);
 
@@ -5187,7 +5383,7 @@ function boot(){
   }
   paintBootSnap();
   tick();
-  STATE.cost = 2000;
+  STATE.cost = 1000;
   restartPoll(STATE.cost);
 
   // ★ 界面切到后台就停掉轮询：既省电，也避免后台无谓的 root shell

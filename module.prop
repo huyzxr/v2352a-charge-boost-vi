@@ -1,7 +1,7 @@
 id=v2352a_charge_boost
 name=Tăng tốc sạc iQOO Z9 Turbo (V2352A) [Turbo 80W · iOS 18 UI]
-version=4.3.2-z9turbo-80w
-versionCode=43200
+version=4.3.3-z9turbo-80w
+versionCode=43300
 author=huyzxr (Huy)
 updateJson=https://raw.githubusercontent.com/huyzxr/v2352a-charge-boost-vi/main/update.json
 description=Module tăng tốc sạc Turbo 80W tối ưu riêng cho iQOO Z9 Turbo (V2352A · Snapdragon 8s Gen 3) bởi huyzxr · Mở khóa ép xung 17500 mA · 3 mức nhiệt độ pin (43°C / 49.5°C / 51°C) · Preset 1 chạm Turbo 80W · Giao diện iOS 18 Liquid Glass 4 ngôn ngữ · Sạch 100% Play Integrity. GitHub: https://github.com/huyzxr/v2352a-charge-boost-vi
@@ -10,6 +10,11 @@ description=Module tăng tốc sạc Turbo 80W tối ưu riêng cho iQOO Z9 Turb
 · Tác giả: huyzxr (Huy)
 · GitHub: https://github.com/huyzxr/v2352a-charge-boost-vi
 · Trang Web & Xem trước UI: https://huyzxr.github.io/v2352a-charge-boost-vi/
+
+【v4.3.3-z9turbo-80w: Nhận sạc siêu nhanh (<1–2s) & Hiện thông số WebUI tức thì (~20ms)】
+· Nhận dạng cắm sạc nhanh gấp 10 lần: rút ngắn nhịp chờ khi màn hình bật từ 20s -> 2s (tắt màn 5s), thêm đánh thức tức thì qua SIGUSR1 (<20ms) từ WebUI, bắt sớm usb/present + VBUS >= 3.5V, và vá lỗi ngủ lại 20s khi vừa cắm cáp (rc=4/rc=8 giờ thử lại mỗi 1s).
+· Ghi status.json ngay lập tức ở thời điểm cắm/rút sạc hoặc đổi mức dòng/nhiệt (bỏ độ trễ chờ đủ 5 vòng = 10s như cũ), đồng thời cache đường dẫn thermal_zone bo mạch (.tzcache) & bỏ toàn bộ cat fork trong read_input_power/read_ibat/protocol_ready.
+· WebUI đọc trực tiếp cảm biến kernel theo thời gian thực (~20ms, làm mới mỗi 1 giây khi mở trang, tự dừng 0% CPU khi ẩn), hiển thị ngay Công suất / Điện áp / Dòng điện / Nhiệt độ cùng lúc với Dynamic Island mà không còn đứng ở "Chưa cắm sạc".
 
 【v4.3.2-z9turbo-80w: Dứt điểm dao động răng cưa 6W ↔ 60W (Vá read_online_fast + Tối ưu nhiệt tránh mốc NTC 46.8°C)】
 · Vá triệt để lỗi kinh điển read_online_fast(): kiểm tra usb/online & wireless/online (0 fork) TRƯỚC battery/status. Tránh việc vivo DCHG_NTC_EVENT nháy "Not charging" 1 giây khiến daemon tưởng rút cáp -> hủy DCHG_FCC và ngủ sâu 20s làm công suất lên xuống răng cưa 6W <-> 60W liên tục!
