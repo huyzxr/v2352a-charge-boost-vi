@@ -1,3 +1,10 @@
+## v4.3.1-z9turbo-80w (43100) — Vá lỗi tụt/giật công suất thật trên V2352A + Giữ sạc nhanh khi gọi thoại
+
+- **Vá lỗi `protocol_ready()` đọc sai thứ tự node giao thức (`rc=8`)**: trên iQOO Z9 Turbo (`V2352A`), `/sys/class/vfcs_class/debug_chg_protocol_support` luôn là `0x0`, còn node thật `/sys/class/vfcs_class/chg_protocol_support` là `0x3f`. Đã đảo ưu tiên đọc `chg_protocol_support` trước, không dừng ở `0x0` và kiểm tra thêm `cms_class/fastchg_is_ok=1` — chấm dứt hoàn toàn lỗi tự nhả `DCHG_FCC` (`rc=8`) khi áp USB dao động thoáng dưới `5V`.
+- **Vá lỗi nhận nhầm `rc=4` ("Không sạc") lúc Charge Pump chuyển pha**: trước đây dù `online=1` và đang sạc `32W+`, nếu `battery/current_now` thoáng tụt `< 300 mA` trong 1 nhịp chuyển mạch là daemon tự hủy `DCHG_FCC` làm rớt về `6W`. Nay kiểm tra chéo công suất đầu vào `>= 3W` và `fastchg_current_now >= 300 mA` trước khi ngắt.
+- **Bổ sung công tắc `Giữ sạc nhanh khi gọi thoại` (`CALL_BYPASS`) & cảnh báo `calling_state=1` trực tiếp trên Trang chủ**: khi có cuộc gọi / app thoại (Zalo, Messenger, Discord...) OriginOS đặt `DCHG_DISABLE: CALLING_EVENT=1` cắt 80W xuống `12–16W`. WebUI giờ cảnh báo rõ nguyên nhân ngay trên Trang chủ và cho phép bật `CALL_BYPASS` (chỉ xóa cờ `calling_state`, giữ nguyên 100% bảo vệ quá áp/nhiệt/PMIC phần cứng; mặc định tắt cho an toàn).
+- **Vá khóa dịch `confirm`** cho hộp thoại tắt Turbo 80W ở cả 4 ngôn ngữ (`VI` / `EN` / `RU` / `ZH`).
+
 ## v4.3-z9turbo-80w (43000) — Mở khóa Turbo 80W & 3 Cấu hình Nhiệt độ Pin
 
 - **Giải quyết triệt để tình trạng bóp dòng sớm ở 41–42°C**: thay vì khóa cứng ngưỡng nhiệt pin ở `40.5 / 41.0 / 42.0 / 43.0°C`, thêm 3 cấu hình nhiệt độ pin tùy chọn ngay trong WebUI (`BATT_THERM_PROF`):

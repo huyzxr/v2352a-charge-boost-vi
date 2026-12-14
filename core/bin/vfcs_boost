@@ -393,6 +393,7 @@ VALID_CURRENTS="4765 5765 7720 9720 11720 14100"
 #   15600mA × 4.45V = 69.4W 电池侧 ≈ 77W 输入侧（按 90% 效率）。
 CAL_OC=0                 # Công tắc ép xung dòng: 0=dùng giá trị DT máy (14100), 1=mở khóa Turbo 80W đến CAL_OC_MAX
 CAL_OC_MAX=17500         # Dòng tối đa khi bật ép xung dòng Turbo 80W (iQOO Z9 Turbo 11V/7.3A)
+CALL_BYPASS=0            # Giữ sạc nhanh khi có cuộc gọi / voice chat (0=tôn trọng hệ thống, 1=xóa cờ calling_state)
 # ★ v3515：兜底值也改成本机 14100（原来是 15600）。
 #   兜底只在「DT 完全读不到」时触发；此时没有任何本机依据，
 #   取本机标定值 14100 比取外来 15600 更保守。
@@ -641,8 +642,9 @@ PLF_LOG_EN="1"
 PLF_SAFE_EN="1"
 PLF_THERM_EN="1"
 PLF_BATT_THERM="1"
+PLF_CALL_BYPASS="0"
 prof_live_flags() {
-	PLF_CAL_OC="0"; PLF_LOG_EN="1"; PLF_SAFE_EN="1"; PLF_THERM_EN="1"; PLF_BATT_THERM="1"
+	PLF_CAL_OC="0"; PLF_LOG_EN="1"; PLF_SAFE_EN="1"; PLF_THERM_EN="1"; PLF_BATT_THERM="1"; PLF_CALL_BYPASS="0"
 	[ -f "$PROFILE_FILE" ] || return 0
 	local _k _v
 	while IFS='=' read -r _k _v; do
@@ -654,10 +656,11 @@ prof_live_flags() {
 		esac
 		case "$_v" in 0|1) ;; *) continue ;; esac
 		case "$_k" in
-			CAL_OC)   PLF_CAL_OC="$_v" ;;
-			LOG_EN)   PLF_LOG_EN="$_v" ;;
-			SAFE_EN)  PLF_SAFE_EN="$_v" ;;
-			THERM_EN) PLF_THERM_EN="$_v" ;;
+			CAL_OC)      PLF_CAL_OC="$_v" ;;
+			LOG_EN)      PLF_LOG_EN="$_v" ;;
+			SAFE_EN)     PLF_SAFE_EN="$_v" ;;
+			THERM_EN)    PLF_THERM_EN="$_v" ;;
+			CALL_BYPASS) PLF_CALL_BYPASS="$_v" ;;
 		esac
 	done < "$PROFILE_FILE" 2>/dev/null
 	return 0
@@ -1547,38 +1550,41 @@ protocol_ready() {
 	#   （开关能打开是因为它只探测 voter 通道，与本节点无关。）
 	#   `main_sm` 是状态机文本（main_sm:0 INIT），协议就绪后应出现更多状态，
 	#   拿不到具体状态时以 chg_protocol_support 为准。
-	local ps _pf
-	for _pf in /sys/class/vfcs_class/debug_chg_protocol_support \
-	           /sys/class/vfcs_class/chg_protocol_support \
-	           /sys/class/cms_class/chg_protocol_support; do
-		ps=$(cat "$_pf" 2>/dev/null)
-		case "$ps" in
+	# ★ v4.3.1: Đọc chg_protocol_support (0x3f trên V2352A) TRƯỚC debug_chg_protocol_support (0x0),
+	#   và KHÔNG break trên giá trị 0/0x0 để tránh bỏ sót node thật -> gây nhả DCHG_FCC oan (rc=8).
+	local ps="" _pf _raw _hex
+	PROTO_NODE_MISSING=1
+	for _pf in /sys/class/vfcs_class/chg_protocol_support \
+	           /sys/class/cms_class/chg_protocol_support \
+	           /sys/class/vfcs_class/debug_chg_protocol_support; do
+		[ -r "$_pf" ] || continue
+		_raw=$(cat "$_pf" 2>/dev/null)
+		_raw=$(printf '%s' "$_raw" | tr -d ' \t\r\n')
+		case "$_raw" in
 			''|*[!0-9a-fA-FxX]*) continue ;;
-			*) PROTO_NODE_MISSING=0; break ;;
+		esac
+		PROTO_NODE_MISSING=0
+		_hex="$_raw"
+		case "$_hex" in
+			0x*) _hex=${_hex#0x} ;;
+			0X*) _hex=${_hex#0X} ;;
+		esac
+		case "$_hex" in
+			''|*[!0-9a-fA-F]*|?????????*) continue ;;
+			0|00|000|0000|00000|000000|0000000|00000000)
+				[ -n "$ps" ] || ps="$_hex"
+				continue
+				;;
+			*)
+				return 0
+				;;
 		esac
 	done
-	[ -n "$ps" ] || PROTO_NODE_MISSING=1
 
-	ps=$(printf '%s' "$ps" | tr -d ' \t\r\n')
-
-	case "$ps" in
-		0x*) ps=${ps#0x} ;;
-		0X*) ps=${ps#0X} ;;
-	esac
-
-	case "$ps" in
-		''|*[!0-9a-fA-F]*) : ;;
-		?????????*) : ;;
-		*)
-
-			case "$ps" in
-				0|00|000|0000|00000|000000|0000000|00000000) : ;;
-				*)
-					return 0
-					;;
-			esac
-			;;
-	esac
+	# Nếu fastchg_is_ok=1 từ cms_class thì giao thức sạc nhanh đã bắt tay thành công
+	local _fok=""
+	[ -r /sys/class/cms_class/fastchg_is_ok ] && read -r _fok < /sys/class/cms_class/fastchg_is_ok 2>/dev/null
+	[ "$_fok" = "1" ] && return 0
 
 	# ---- 协议节点完全不存在时的降级 ----
 	# 【为什么不能直接 return 1】判决层注入(force_active)本身是【持续生效】的
@@ -2577,6 +2583,7 @@ load_profile() {
 			SAFE_EN)     case "$v" in 0|1) SAFE_EN=$v ;; esac ;;
 			SAFE_CAP)    SAFE_CAP=$v    ;;
 			CAL_OC)      case "$v" in 0|1) CAL_OC=$v ;; esac ;;
+			CALL_BYPASS) case "$v" in 0|1) CALL_BYPASS=$v ;; esac ;;
 			LOG_EN)      case "$v" in 0|1) LOG_EN=$v ;; esac ;;
 			# ★ v3536：停止介入电量。夹在 SOC_STOP_MIN..SOC_STOP_MAX 内，
 			#   并且绝不能 <= SOC_MIN（否则模块永远不介入，等于没装）。
@@ -3260,7 +3267,7 @@ profile_fingerprint() {
 			I_LOW|I_MID|I_PEAK|I_MID2|I_LOW2|\
 			VOTE_MODE|VOTE_IBAT|VOTE_T1|VOTE_T2|VOTE_T3|VOTE_T4|VOTE_T5|\
 			THERM_EN|BATT_THERM_PROF|THERM_START|THERM_STOP|SAFE_EN|SAFE_CAP|\
-			CAL_OC|LOG_EN|SOC_STOP)
+			CAL_OC|CALL_BYPASS|LOG_EN|SOC_STOP)
 				fp="$fp$k=$v;"
 				;;
 		esac
@@ -3288,7 +3295,7 @@ profile_fingerprint_fast() {
 			I_LOW|I_MID|I_PEAK|I_MID2|I_LOW2|\
 			VOTE_MODE|VOTE_IBAT|VOTE_T1|VOTE_T2|VOTE_T3|VOTE_T4|VOTE_T5|\
 			THERM_EN|BATT_THERM_PROF|THERM_START|THERM_STOP|SAFE_EN|SAFE_CAP|\
-			CAL_OC|LOG_EN|SOC_STOP)
+			CAL_OC|CALL_BYPASS|LOG_EN|SOC_STOP)
 				fp="$fp$k=$v;"
 				;;
 		esac
@@ -3500,6 +3507,7 @@ save_profile() {
 		echo "SAFE_EN=$SAFE_EN"
 		echo "SAFE_CAP=$SAFE_CAP"
 		echo "CAL_OC=$CAL_OC"
+		echo "CALL_BYPASS=$CALL_BYPASS"
 		echo "LOG_EN=$LOG_EN"
 	} > "$_tmp" 2>/dev/null || return 1
 
@@ -3702,9 +3710,29 @@ do_once() {
 		return 4
 	fi
 
+	# ★ v4.3.1: Chống nhả oan rc=4 khi Charge Pump chuyển pha (battery/current_now thoáng < 300mA
+	#   nhưng online=1 và công suất đầu vào >= 3W hoặc fastchg_current_now >= 300mA).
 	if [ "$absi" -lt "$IBAT_MIN" ]; then
-		CHG_OK_CNT=0
-		return 4
+		local _chg_active=0 _fc_raw="" _fc_abs=0
+		if [ "$online" = "1" ]; then
+			case "$ST_PWR" in
+				''|*[!0-9]*) ;;
+				*) [ "$ST_PWR" -ge 3000 ] && _chg_active=1 ;;
+			esac
+			if [ "$_chg_active" = "0" ] && [ -r /sys/class/cms_class/fastchg_current_now ]; then
+				read -r _fc_raw < /sys/class/cms_class/fastchg_current_now 2>/dev/null
+				case "$_fc_raw" in
+					-*) _fc_abs=$((-_fc_raw)) ;;
+					''|*[!0-9]*) _fc_abs=0 ;;
+					*) _fc_abs=$_fc_raw ;;
+				esac
+				[ "$_fc_abs" -ge 300 ] && _chg_active=1
+			fi
+		fi
+		if [ "$_chg_active" != "1" ]; then
+			CHG_OK_CNT=0
+			return 4
+		fi
 	fi
 
 	if [ "$online" != "1" ]; then
@@ -3817,6 +3845,16 @@ do_once() {
 				_vot_ib=$VOTE_FLOOR_MIN
 			fi
 			if [ -n "$_vot_ib" ]; then
+				# ★ v4.3.1: Tùy chọn giữ sạc nhanh khi có cuộc gọi / app thoại (CALL_BYPASS=1).
+				#   Chỉ xóa cờ calling_state / weixin_calling_state, không đụng DCHG_DISABLE/force_active
+				#   để giữ nguyên 100% bảo vệ lỗi phần cứng (quá áp/nhiệt/PMIC/cáp).
+				if [ "$CALL_BYPASS" = "1" ]; then
+					local _cs="" _wcs=""
+					[ -r /sys/class/cms_class/calling_state ] && read -r _cs < /sys/class/cms_class/calling_state 2>/dev/null
+					[ "$_cs" = "1" ] && echo 0 > /sys/class/cms_class/calling_state 2>/dev/null
+					[ -r /sys/class/cms_class/weixin_calling_state ] && read -r _wcs < /sys/class/cms_class/weixin_calling_state 2>/dev/null
+					[ "$_wcs" = "1" ] && echo 0 > /sys/class/cms_class/weixin_calling_state 2>/dev/null
+				fi
 				if vot_inject "$_vot_ib"; then
 					ST_CUR="$_vot_ib"
 					ST_GEAR="Tiêm tầng phán quyết"
@@ -5515,10 +5553,16 @@ emit_json() {
 	#   原因见 _prof_flag() 处的长注释。缓存会导致：
 	#     · status.json 写旧值 → 前端弹回
 	#     · log() 用旧值判断 → 日志开关不生效
-	local _caloc_live _bprof_live
+	local _caloc_live _bprof_live _cbyp_live _call_now=0 _cs_r="" _wcs_r=""
 	prof_live_flags
 	_caloc_live="$PLF_CAL_OC"
 	_bprof_live="$PLF_BATT_THERM"
+	_cbyp_live="$PLF_CALL_BYPASS"
+	[ -r /sys/class/cms_class/calling_state ] && read -r _cs_r < /sys/class/cms_class/calling_state 2>/dev/null
+	[ -r /sys/class/cms_class/weixin_calling_state ] && read -r _wcs_r < /sys/class/cms_class/weixin_calling_state 2>/dev/null
+	if [ "$_cs_r" = "1" ] || [ "$_wcs_r" = "1" ]; then
+		_call_now=1
+	fi
 	if [ "$_bprof_live" != "$BATT_THERM_PROF" ]; then
 		BATT_THERM_PROF="$_bprof_live"
 		therm_sync
@@ -5597,7 +5641,7 @@ emit_json() {
 	local _j_therm _j_tmed _j_tbmed _j_tcmed
 	local _j_low _j_mid _j_peak _j_mid2 _j_low2
 	local _j_bmin _j_bt1 _j_bt2 _j_bt3 _j_bt4 _j_bmax _j_smin _j_smax
-	local _j_calmax _j_caldanger _j_caldt _j_calabs _j_caloc _j_calocmax _j_logen
+	local _j_calmax _j_caldanger _j_caldt _j_calabs _j_caloc _j_calocmax _j_logen _j_cbyp _j_call
 	local _j_vrmode _j_vribat _j_vt1 _j_vt2 _j_vt3 _j_vt4 _j_vt5
 	local _j_l1 _j_l2 _j_l3 _j_l4 _j_lf
 	local _j_ten _j_bprof _j_tstart _j_tstop _j_warn _j_capa _j_capb _j_rel _j_rec
@@ -5653,6 +5697,8 @@ emit_json() {
 	jset "$_caloc_live"; _j_caloc=$JR
 	jset "$CAL_OC_MAX";  _j_calocmax=$JR
 	jset "$_logen_live"; _j_logen=$JR
+	jset "$_cbyp_live";  _j_cbyp=$JR
+	jset "$_call_now";   _j_call=$JR
 	jset "$VOTE_MODE";   _j_vrmode=$JR
 	jset "$VOTE_IBAT";   _j_vribat=$JR
 	jset "$VOTE_T1";     _j_vt1=$JR
@@ -5725,7 +5771,7 @@ emit_json() {
 	# ★ v3515：把超频档状态一起发给前端，界面据此显示开关与红色警示
 	_J="${_J}\"calOc\":${_j_caloc},\"calOcMax\":${_j_calocmax},"
 	# ★ v3517/v3519：日志开关状态一起发给前端。同样现读 profile。
-	_J="${_J}\"logEn\":${_j_logen},"
+	_J="${_J}\"logEn\":${_j_logen},\"callBypass\":${_j_cbyp},\"calling\":${_j_call},"
 	_J="${_J}\"voter\":{\"ready\":${_vr},\"mode\":${_j_vrmode},\"target\":\"${_S_vt}\",\"ibat\":${_j_vribat},"
 	_J="${_J}\"t1\":${_j_vt1},\"t2\":${_j_vt2},\"t3\":${_j_vt3},\"t4\":${_j_vt4},\"t5\":${_j_vt5},"
 	_J="${_J}\"lvl1\":${_j_l1},\"lvl2\":${_j_l2},\"lvl3\":${_j_l3},\"lvl4\":${_j_l4},\"floor\":${_j_lf},"
@@ -5965,6 +6011,12 @@ _cfg_set() {
 				log "Chuyển ép xung dòng CAL_OC=$CAL_OC: trần $_oldcap -> $_newcap mA, đã đồng bộ phân đoạn và dòng tổng"
 			fi
 			;;
+		call_bypass)
+			case "$_v" in
+				0|1) CALL_BYPASS=$_v ;;
+				*) echo "ERR: Công tắc giữ sạc nhanh khi gọi chỉ nhận 0 (Tắt) hoặc 1 (Bật)"; return 1 ;;
+			esac
+			;;
 		log_en)
 			# ★ v3517：日志总开关
 			case "$_v" in
@@ -6015,6 +6067,14 @@ _cfg_set() {
 				    -e "s/\"capBVal\":[0-9]*/\"capBVal\":$CAP_B/" \
 				    "$CACHE_FILE" > "$_tb" 2>/dev/null
 				[ -s "$_tb" ] && mv -f "$_tb" "$CACHE_FILE" 2>/dev/null || rm -f "$_tb" 2>/dev/null
+			fi
+			;;
+		call_bypass)
+			if [ -f "$CACHE_FILE" ]; then
+				local _tcb="${CACHE_FILE}.cfg.$$"
+				sed "s/\"callBypass\":[0-9]*/\"callBypass\":$CALL_BYPASS/" \
+				    "$CACHE_FILE" > "$_tcb" 2>/dev/null
+				[ -s "$_tcb" ] && mv -f "$_tcb" "$CACHE_FILE" 2>/dev/null || rm -f "$_tcb" 2>/dev/null
 			fi
 			;;
 		log_en)
@@ -6074,7 +6134,7 @@ set_cal() {
 			_vote_set "$_seg" "$_val"
 			return $?
 			;;
-		therm_en|batt_therm|therm_start|therm_stop|safe_en|safe_cap|cal_oc|log_en|soc_stop)
+		therm_en|batt_therm|therm_start|therm_stop|safe_en|safe_cap|cal_oc|call_bypass|log_en|soc_stop)
 			_cfg_set "$_seg" "$_val"
 			return $?
 			;;
