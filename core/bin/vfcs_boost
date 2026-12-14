@@ -5295,6 +5295,12 @@ loop() {
 		fi
 
 		read_online_fast
+		if [ "$ONLINE_FAST" != "1" ] && [ "$last_online" = "1" ]; then
+			# ★ v4.3.4: Xác nhận lại sau 1s trước khi kết luận rút cáp (chống nhấp nháy
+			#   khi FlashCharge 80W bắt tay chuyển áp 5V <-> 9V/11V).
+			sleep_wait 1
+			read_online_fast
+		fi
 		if [ "$ONLINE_FAST" != "1" ]; then
 			if [ "$last_online" = "1" ] || [ "$CACHE_FORCE" = "1" ]; then
 				if [ "$last_online" = "1" ]; then

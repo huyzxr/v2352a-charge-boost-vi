@@ -1,3 +1,13 @@
+## v4.3.4-z9turbo-80w (43400) — Chống nhấp nháy "Chưa cắm sạc" & Trạng thái "Đang nhận diện" mượt mà
+
+- **Chấm dứt hoàn toàn hiện tượng nhấp nháy `"Chưa cắm sạc"` ↔ công suất khi vừa cắm dây**:
+  - Thêm bộ lọc **Zero-Flicker Debounce (`stabilizeUiData`)** ở WebUI: trong `10` giây đầu vừa cắm sạc (giai đoạn FlashCharge 80W bắt tay chuyển áp `5V → 9V/11V` hay ngắt thoáng 0.3–0.6s) yêu cầu **3 nhịp liên tiếp** báo rút cáp mới chuyển sang `"Chưa cắm sạc"` (và **2 nhịp** khi đã sạc ổn định), đồng thời không bao giờ để bản đệm `stale` cũ đè ngược thành `"Chưa cắm sạc"`.
+  - Bổ sung xác nhận lại sau **`1s`** trong vòng lặp daemon (`vfcs_boost`) trước khi kết luận rút cáp để không ghi `online: 0` giả vào `status.json` trong lúc bắt tay giao thức.
+- **Trạng thái `"Đang nhận diện"` (`Đang bắt tay dòng sạc…`) mượt chuẩn iOS (4 ngôn ngữ `VI` / `EN` / `RU` / `ZH`)**:
+  - Khi vừa cắm sạc mà dòng điện chưa ổn định (`< 1.5W` hoặc đang bắt tay giao thức), thay vì nhấp nháy `"— W"` / `"0.0W"` / `"Chưa cắm sạc"`, thẻ chính hiển thị mượt mà **`Đang nhận diện`** kèm thanh thông báo xanh dương nhẹ.
+  - Khi đã có công suất sạc thật và cảm biến thoáng nháy 1 nhịp, WebUI giữ mượt công suất gần nhất tối đa `4s` để số W không bị chớp tắt.
+- **Sửa `readLiveSysfs()` chuẩn phần cứng `V2352A`**: đọc `/sys/class/cms_class/fastchg_current_now` thay cho `/sys/class/cms_class/ibus` (không tồn tại trên V2352A), tăng timeout lên `4.5s` tránh rớt về `stale`, và không bao giờ biến dòng xả âm (`-0.48A`) thành công suất sạc giả.
+
 ## v4.3.3-z9turbo-80w (43300) — Nhận dạng sạc tức thì (<1–2s) & WebUI lên thông số ngay (~20ms)
 
 - **Chấm dứt hoàn toàn cảnh cắm sạc rồi phải chờ 5–25 giây mới hiện thông số**:
