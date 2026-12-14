@@ -1,3 +1,8 @@
+## v4.3.2-z9turbo-80w (43200) — Dứt điểm dao động lên xuống 6W ↔ 60W
+
+- **Vá triệt để lỗi `read_online_fast()` gây báo giả "Đã rút bộ sạc"**: trước đây `read_online_fast()` chỉ đọc `battery/status`, bỏ qua `usb/online`. Khi pin chạm `46.8°C` hoặc Charge Pump chuyển pha nháy `battery/status="Not charging"` đúng 1 giây (dù `usb/online=1`), daemon tưởng rút cáp → tự hủy `DCHG_FCC` và đi ngủ `20` giây → tạo vòng lặp răng cưa `6W → 60W → 6W → 60W`. Nay kiểm tra `usb/online` & `wireless/online` trước (vẫn `0` fork) nên không bao giờ nhả sạc giả!
+- **Hiệu chỉnh cấu hình nhiệt pin `Turbo 80W` (`BATT_THERM_PROF=1`) né vách cứng `DCHG_NTC_EVENT` `46.8°C` của vivo**: hạ nhẹ từ `45.0°C` (`10500 mA`, ~48W) và `46.2°C` (`8500 mA`, ~39W), dừng `48.5°C`, hồi nhanh sau `10` giây ở `43.5°C` — giữ công suất **đều và ổn định ở mức cao `45–60W` liên tục** thay vì nóng vọt qua `46.8°C` rồi bị vivo cắt thẳng về `6W`.
+
 ## v4.3.1-z9turbo-80w (43100) — Vá lỗi tụt/giật công suất thật trên V2352A + Giữ sạc nhanh khi gọi thoại
 
 - **Vá lỗi `protocol_ready()` đọc sai thứ tự node giao thức (`rc=8`)**: trên iQOO Z9 Turbo (`V2352A`), `/sys/class/vfcs_class/debug_chg_protocol_support` luôn là `0x0`, còn node thật `/sys/class/vfcs_class/chg_protocol_support` là `0x3f`. Đã đảo ưu tiên đọc `chg_protocol_support` trước, không dừng ở `0x0` và kiểm tra thêm `cms_class/fastchg_is_ok=1` — chấm dứt hoàn toàn lỗi tự nhả `DCHG_FCC` (`rc=8`) khi áp USB dao động thoáng dưới `5V`.

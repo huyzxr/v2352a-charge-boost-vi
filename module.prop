@@ -1,7 +1,7 @@
 id=v2352a_charge_boost
 name=Tăng tốc sạc iQOO Z9 Turbo (V2352A) [Turbo 80W · iOS 18 UI]
-version=4.3.1-z9turbo-80w
-versionCode=43100
+version=4.3.2-z9turbo-80w
+versionCode=43200
 author=huyzxr (Huy)
 updateJson=https://raw.githubusercontent.com/huyzxr/v2352a-charge-boost-vi/main/update.json
 description=Module tăng tốc sạc Turbo 80W tối ưu riêng cho iQOO Z9 Turbo (V2352A · Snapdragon 8s Gen 3) bởi huyzxr · Mở khóa ép xung 17500 mA · 3 mức nhiệt độ pin (43°C / 49.5°C / 51°C) · Preset 1 chạm Turbo 80W · Giao diện iOS 18 Liquid Glass 4 ngôn ngữ · Sạch 100% Play Integrity. GitHub: https://github.com/huyzxr/v2352a-charge-boost-vi
@@ -10,6 +10,10 @@ description=Module tăng tốc sạc Turbo 80W tối ưu riêng cho iQOO Z9 Turb
 · Tác giả: huyzxr (Huy)
 · GitHub: https://github.com/huyzxr/v2352a-charge-boost-vi
 · Trang Web & Xem trước UI: https://huyzxr.github.io/v2352a-charge-boost-vi/
+
+【v4.3.2-z9turbo-80w: Dứt điểm dao động răng cưa 6W ↔ 60W (Vá read_online_fast + Tối ưu nhiệt tránh mốc NTC 46.8°C)】
+· Vá triệt để lỗi kinh điển read_online_fast(): kiểm tra usb/online & wireless/online (0 fork) TRƯỚC battery/status. Tránh việc vivo DCHG_NTC_EVENT nháy "Not charging" 1 giây khiến daemon tưởng rút cáp -> hủy DCHG_FCC và ngủ sâu 20s làm công suất lên xuống răng cưa 6W <-> 60W liên tục!
+· Hiệu chỉnh đường cong nhiệt pin Turbo 80W (44.5 / 45.0 / 46.2 / 48.5°C · CAP_A=10500 mA · CAP_B=8500 mA · hồi 10s) để giữ nhiệt độ êm ngay dưới vách cứng NTC 46.8°C của vivo, cho công suất ổn định đều đặn 45–60W liên tục thay vì lao vào 46.8°C rồi rớt về 6W.
 
 【v4.3.1-z9turbo-80w: Vá 2 lỗi tụt/giật công suất thật trên V2352A + Tùy chọn giữ sạc nhanh khi gọi thoại】
 · Vá lỗi protocol_ready() đọc nhầm debug_chg_protocol_support=0x0 trước chg_protocol_support=0x3f -> chấm dứt lỗi nhả DCHG_FCC oan (rc=8) khi điện áp USB dao động thoáng dưới 5V.

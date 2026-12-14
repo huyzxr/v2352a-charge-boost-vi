@@ -155,13 +155,13 @@ TB_CAP_B=750
 TB_RELEASE=790
 TB_RECOVER=600
 
-TC_WARN=450
-TC_CAP_A=465
-TC_CAP_B=480
-TC_RELEASE=495
+TC_WARN=445
+TC_CAP_A=450
+TC_CAP_B=462
+TC_RELEASE=485
 TC_RECOVER=435
 
-# Cấu hình nhiệt độ pin (0=An toàn gốc 40.5-43C, 1=Turbo 80W 45-49.5C, 2=Tối đa/Sò lạnh 47.5-51C)
+# Cấu hình nhiệt độ pin (0=An toàn gốc 40.5-43C, 1=Turbo 80W ổn định 44.5-48.5C tránh mốc NTC 46.8C, 2=Sò lạnh 47.5-51C)
 BATT_THERM_PROF=1
 
 # Bản gốc ngưỡng nhiệt độ pin (mức An toàn 0)
@@ -171,10 +171,10 @@ TC_CAP_B_F=420
 TC_RELEASE_F=430
 TC_RECOVER_F=390
 
-TEMP_RECOVER_SEC=15
+TEMP_RECOVER_SEC=10
 
-CAP_A=13500
-CAP_B=10500
+CAP_A=10500
+CAP_B=8500
 
 TEMP_WARN=$TB_WARN
 TEMP_CAP_A=$TB_CAP_A
@@ -1287,7 +1287,22 @@ read_charger_online() {
 #     与 read_charger_online 最后的兜底判定用的是同一个节点，不会误判。
 ONLINE_FAST=0
 read_online_fast() {
-	local _s=""
+	# ★ v4.3.2: Đọc usb/online & wireless/online TRƯỚC battery/status (vẫn 0 fork).
+	#   Tránh lỗi kinh điển: khi vivo DCHG_NTC_EVENT hoặc Charge Pump chuyển pha nháy
+	#   battery/status="Not charging" trong 1 giây dù dây USB vẫn cắm (usb/online=1),
+	#   daemon tưởng rút sạc -> gọi vot_release hủy DCHG_FCC và ngủ 20s làm công suất
+	#   dao động răng cưa 6W <-> 60W liên tục!
+	local _u="" _w="" _s=""
+	read -r _u < /sys/class/power_supply/usb/online 2>/dev/null
+	if [ "$_u" = "1" ]; then
+		ONLINE_FAST=1
+		return 0
+	fi
+	read -r _w < /sys/class/power_supply/wireless/online 2>/dev/null
+	if [ "$_w" = "1" ]; then
+		ONLINE_FAST=1
+		return 0
+	fi
 	read -r _s < /sys/class/power_supply/battery/status 2>/dev/null
 	case "$_s" in
 		Charging|Full) ONLINE_FAST=1 ;;
@@ -1972,9 +1987,9 @@ therm_sync() {
 				;;
 			*)
 				BATT_THERM_PROF=1
-				TC_WARN=450; TC_CAP_A=465; TC_CAP_B=480
-				TC_RELEASE=495; TC_RECOVER=435
-				CAP_A=13500; CAP_B=10500
+				TC_WARN=445; TC_CAP_A=450; TC_CAP_B=462
+				TC_RELEASE=485; TC_RECOVER=435
+				CAP_A=10500; CAP_B=8500
 				;;
 		esac
 		# 板级状态机：START ~ STOP 三等分（降档A/降档B）
