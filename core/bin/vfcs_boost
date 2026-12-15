@@ -6766,9 +6766,13 @@ case "$1" in
 		esac
 		;;
 	getjson)
-
 		load_profile >/dev/null 2>&1
-		emit_json
+		_gj_out=$(emit_json)
+		if [ -n "$_gj_out" ]; then
+			_gj_tmp="${CACHE_FILE}.gj.$$"
+			printf '%s\n' "$_gj_out" > "$_gj_tmp" 2>/dev/null && mv -f "$_gj_tmp" "$CACHE_FILE" 2>/dev/null || rm -f "$_gj_tmp" 2>/dev/null
+			echo "$_gj_out"
+		fi
 		;;
 	setcal)
 		# 批量模式：setcal k1 v1 k2 v2 ... （一次进程写完所有键）

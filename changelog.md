@@ -1,3 +1,11 @@
+## v4.3.5-z9turbo-80w (43500) — Dứt điểm lỗi nhảy lặp % pin & nhiệt độ cũ/mới
+
+- **Chặn tuyệt đối vòng lặp `status.json` cũ ghi đè số liệu live (`100% / 34.0°C ↔ 55% / 39.9°C`)**:
+  - Trước đây khi rút sạc nhiều giờ, `status.json` đóng băng ở mốc cũ (vd `100% / 34°C`). Mỗi nhịp làm mới, `onStale()` lại vẽ đè bản đệm cũ đó lên màn hình trước khi `getjson` trả về `55% / 39.9°C`, tạo vòng lặp nhảy qua nhảy lại liên tục mỗi 2 giây.
+  - Nay thêm **bộ khóa thời gian đơn điệu (`ts` guard)** trong cả `fetchData()` lẫn `applyData()`: tuyệt đối không bao giờ cho phép bản đệm `stale` cũ hơn ghi đè lên số liệu live đang hiển thị!
+- **Tự làm mới `status.json` ngay trong `vfcs_boost getjson`**: mỗi lần `getjson` chạy sẽ cập nhật nguyên tử lại `status.json` nên bộ nhớ đệm không bao giờ bị đóng băng hàng giờ nữa.
+- **Tối ưu `LIVE_SYSFS_CMD` 0-fork, 0-stderr & làm mới thông minh**: dùng vòng lặp `for` + `read -r` thuần nội tại (không in lỗi `cannot open` khi thiếu `.tzcache`/`.pid`), giữ làm mới nền tiết lưu 60s khi chưa cắm sạc mà vẫn phủ tức thì số liệu kernel sống trong ~20ms, và bỏ qua giá trị nhiệt `0` giả trong `_normTemp10()`.
+
 ## v4.3.4-z9turbo-80w (43400) — Chống nhấp nháy "Chưa cắm sạc" & Trạng thái "Đang nhận diện" mượt mà
 
 - **Chấm dứt hoàn toàn hiện tượng nhấp nháy `"Chưa cắm sạc"` ↔ công suất khi vừa cắm dây**:

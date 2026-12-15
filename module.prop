@@ -1,7 +1,7 @@
 id=v2352a_charge_boost
 name=Tăng tốc sạc iQOO Z9 Turbo (V2352A) [Turbo 80W · iOS 18 UI]
-version=4.3.4-z9turbo-80w
-versionCode=43400
+version=4.3.5-z9turbo-80w
+versionCode=43500
 author=huyzxr (Huy)
 updateJson=https://raw.githubusercontent.com/huyzxr/v2352a-charge-boost-vi/main/update.json
 description=Module tăng tốc sạc Turbo 80W tối ưu riêng cho iQOO Z9 Turbo (V2352A · Snapdragon 8s Gen 3) bởi huyzxr · Mở khóa ép xung 17500 mA · 3 mức nhiệt độ pin (43°C / 49.5°C / 51°C) · Preset 1 chạm Turbo 80W · Giao diện iOS 18 Liquid Glass 4 ngôn ngữ · Sạch 100% Play Integrity. GitHub: https://github.com/huyzxr/v2352a-charge-boost-vi
@@ -10,6 +10,11 @@ description=Module tăng tốc sạc Turbo 80W tối ưu riêng cho iQOO Z9 Turb
 · Tác giả: huyzxr (Huy)
 · GitHub: https://github.com/huyzxr/v2352a-charge-boost-vi
 · Trang Web & Xem trước UI: https://huyzxr.github.io/v2352a-charge-boost-vi/
+
+【v4.3.5-z9turbo-80w: Dứt điểm lỗi nhảy lặp % pin & nhiệt độ (100%/34°C ↔ 55%/39.9°C)】
+· Chặn tuyệt đối dữ liệu đệm cũ (status.json từ nhiều giờ trước lúc rút sạc) ghi đè ngược lên số liệu thực mới hơn trong cả onStale() lẫn applyData().
+· Tự động ghi tươi lại status.json mỗi khi gọi getjson để bộ nhớ đệm không bao giờ bị kẹt ở số liệu cũ hàng giờ liền.
+· Tối ưu LIVE_SYSFS_CMD thuần shell builtin 0-fork, 0-stderr (không lỗi khi thiếu node phụ), làm mới nền tiết lưu 60s khi rút sạc mà vẫn phủ ngay số liệu kernel sống ~20ms, và loại bỏ giá trị nhiệt độ 0 giả.
 
 【v4.3.4-z9turbo-80w: Chống nhấp nháy "Chưa cắm sạc" & Trạng thái "Đang nhận diện" mượt chuẩn iOS】
 · Chống nhấp nháy hoàn toàn khi vừa cắm sạc / FlashCharge bắt tay chuyển áp (5V -> 9V/11V): lọc độ trễ rút cáp (3 nhịp trong 10s đầu bắt tay, 2 nhịp khi sạc ổn định) + xác nhận lại sau 1s trong daemon để không nhả sạc giả hay nháy về "Chưa cắm sạc".

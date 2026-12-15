@@ -8,7 +8,7 @@
     <img src="https://img.shields.io/badge/Live%20Website-huyzxr.github.io-007AFF?style=for-the-badge&logo=apple&logoColor=white" alt="Live Website"/>
   </a>
   <a href="https://github.com/huyzxr/v2352a-charge-boost-vi/releases/latest">
-    <img src="https://img.shields.io/badge/Release-v4.3.4--z9turbo--80w-FF9500?style=for-the-badge&logo=github&logoColor=white" alt="Latest Release"/>
+    <img src="https://img.shields.io/badge/Release-v4.3.5--z9turbo--80w-FF9500?style=for-the-badge&logo=github&logoColor=white" alt="Latest Release"/>
   </a>
   <img src="https://img.shields.io/badge/Device-iQOO%20Z9%20Turbo%20(V2352A)-FFB800?style=for-the-badge" alt="iQOO Z9 Turbo"/>
   <img src="https://img.shields.io/badge/Play%20Integrity-Clean-30D158?style=for-the-badge&logo=googleplay&logoColor=white" alt="Play Integrity Clean"/>
@@ -24,7 +24,7 @@
 </p>
 
 <p>
-  <a href="https://github.com/huyzxr/v2352a-charge-boost-vi/releases/latest/download/v2352a_charge_boost_v4.3.4_z9turbo_80w.zip"><b>⬇️ Tải bản Turbo 80W v4.3.4 (.zip)</b></a>
+  <a href="https://github.com/huyzxr/v2352a-charge-boost-vi/releases/latest/download/v2352a_charge_boost_v4.3.5_z9turbo_80w.zip"><b>⬇️ Tải bản Turbo 80W v4.3.5 (.zip)</b></a>
   &nbsp;·&nbsp;
   <a href="https://huyzxr.github.io/v2352a-charge-boost-vi/"><b>🌐 Trang chủ &amp; Dùng thử iOS WebUI</b></a>
   &nbsp;·&nbsp;
@@ -35,7 +35,7 @@
 
 ---
 
-## ✨ Điểm nổi bật bản `v4.3.4-z9turbo-80w`
+## ✨ Điểm nổi bật bản `v4.3.5-z9turbo-80w`
 
 | Hạng mục | Chi tiết |
 |---|---|
@@ -65,7 +65,7 @@
 
 ## 📦 Cài đặt & Cách kích hoạt sạc sát 80W
 
-1. Tải tệp **[`v2352a_charge_boost_v4.3.4_z9turbo_80w.zip`](https://github.com/huyzxr/v2352a-charge-boost-vi/releases/latest/download/v2352a_charge_boost_v4.3.4_z9turbo_80w.zip)** (hoặc bấm **Cập nhật** trực tiếp qua `updateJson`).
+1. Tải tệp **[`v2352a_charge_boost_v4.3.5_z9turbo_80w.zip`](https://github.com/huyzxr/v2352a-charge-boost-vi/releases/latest/download/v2352a_charge_boost_v4.3.5_z9turbo_80w.zip)** (hoặc bấm **Cập nhật** trực tiếp qua `updateJson`).
 2. Mở **KernelSU / SukiSU / APatch / Magisk** → **Module** → flash tệp `.zip`.
 3. **Khởi động lại máy** (bắt buộc).
 4. Mở **WebUI** → sang tab **Sạc** → bấm **Kích hoạt Turbo 80W** (1 chạm).
