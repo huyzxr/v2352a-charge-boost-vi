@@ -4,386 +4,1080 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#030408" id="metaThemeColor">
 <title>iQOO Z9 Turbo (V2352A) Charge Boost · Turbo 80W v4.3.5 · iOS 18 UI</title>
 <meta name="description" content="Module tăng tốc sạc thuần túy tối ưu riêng cho iQOO Z9 Turbo (V2352A · Snapdragon 8s Gen 3 · FlashCharge 80W). Giao diện iOS 18 Liquid Glass, 4 ngôn ngữ VI/EN/RU/ZH và sạch 100% Play Integrity.">
 <style>
 :root{
-  --bg:#040509;
+  --bg:#030408;
   --bg2:#0B0D14;
-  --card:rgba(24,26,34,.74);
-  --card-solid:#161822;
+  --card:rgba(20,22,30,.72);
+  --card-hi:rgba(28,31,43,.84);
   --card-2:rgba(255,255,255,.06);
-  --glass:rgba(14,16,23,.76);
+  --glass:rgba(10,12,18,.78);
   --border:rgba(255,255,255,.10);
-  --border-hi:rgba(255,255,255,.20);
-  --t1:#F5F6FA;
-  --t2:rgba(235,238,250,.72);
-  --t3:rgba(235,238,250,.46);
+  --border-hi:rgba(255,255,255,.18);
+  --sheen:inset 0 1px 0 rgba(255,255,255,.11);
+  --t1:#F5F7FB;
+  --t2:rgba(232,236,248,.74);
+  --t3:rgba(232,236,248,.48);
   --blue:#0A84FF;
+  --blue-deep:#005CE6;
   --iqoo:#FFB800;
-  --blue-soft:rgba(10,132,255,.16);
+  --blue-soft:rgba(10,132,255,.15);
   --green:#30D158;
-  --green-soft:rgba(48,209,88,.15);
+  --green-soft:rgba(48,209,88,.14);
   --orange:#FF9F0A;
   --orange-soft:rgba(255,159,10,.15);
+  --cyan:#5AC8FA;
+  --cyan-soft:rgba(90,200,250,.15);
   --indigo:#7A78FF;
-  --indigo-soft:rgba(122,120,255,.17);
-  --red:#FF453A;
-  --shadow:0 28px 72px -20px rgba(0,0,0,.85);
+  --indigo-soft:rgba(122,120,255,.16);
+  --code-bg:rgba(255,255,255,.075);
+  --code-fg:#8CE8FF;
+  --term-bg:#0A0C12;
+  --term-bar:rgba(255,255,255,.045);
+  --shadow:0 28px 72px -22px rgba(0,0,0,.86);
+  --card-shadow:0 16px 40px -24px rgba(0,0,0,.65);
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Roboto,"Noto Sans","Segoe UI",sans-serif;
-  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --radius-xl:26px;
+  --radius-lg:20px;
+  --radius-md:14px;
 }
+
 html[data-theme="light"]{
-  --bg:#F4F6FB;
+  --bg:#F2F4F9;
   --bg2:#FFFFFF;
-  --card:rgba(255,255,255,.88);
-  --card-solid:#FFFFFF;
-  --card-2:rgba(15,23,42,.045);
-  --glass:rgba(255,255,255,.84);
-  --border:rgba(15,23,42,.08);
-  --border-hi:rgba(15,23,42,.15);
-  --t1:#11131A;
-  --t2:#4B5263;
-  --t3:#828A9E;
+  --card:rgba(255,255,255,.86);
+  --card-hi:rgba(255,255,255,.96);
+  --card-2:rgba(15,23,42,.048);
+  --glass:rgba(246,248,252,.84);
+  --border:rgba(15,23,42,.085);
+  --border-hi:rgba(15,23,42,.16);
+  --sheen:inset 0 1px 0 rgba(255,255,255,.95);
+  --t1:#10131C;
+  --t2:#475066;
+  --t3:#7B8499;
   --blue:#0066EE;
-  --iqoo:#D98A00;
+  --blue-deep:#004EC4;
+  --iqoo:#C97D00;
   --blue-soft:rgba(0,102,238,.10);
-  --green:#1F9D45;
-  --green-soft:rgba(31,157,69,.11);
-  --orange:#D97706;
-  --orange-soft:rgba(217,119,6,.11);
-  --indigo:#5856D6;
-  --indigo-soft:rgba(88,86,214,.11);
-  --red:#E53935;
+  --green:#1C9640;
+  --green-soft:rgba(28,150,64,.10);
+  --orange:#C86D00;
+  --orange-soft:rgba(200,109,0,.11);
+  --cyan:#0284C7;
+  --cyan-soft:rgba(2,132,199,.10);
+  --indigo:#5452D6;
+  --indigo-soft:rgba(84,82,214,.10);
+  --code-bg:rgba(15,23,42,.06);
+  --code-fg:#0369A1;
+  --term-bg:#141722;
+  --term-bar:rgba(255,255,255,.06);
   --shadow:0 26px 64px -22px rgba(15,23,42,.18);
+  --card-shadow:0 14px 36px -22px rgba(15,23,42,.13);
 }
 
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;background:var(--bg);color:var(--t1);
-  font-family:var(--font);line-height:1.58;
-  -webkit-font-smoothing:antialiased;
-  overflow-x:hidden;
+
+html{
+  scroll-behavior:smooth;
+  max-width:100%;
+  overflow-x:clip;
+  -webkit-text-size-adjust:100%;
 }
 
+body{
+  margin:0;
+  width:100%;
+  max-width:100%;
+  overflow-x:clip;
+  background:var(--bg);
+  color:var(--t1);
+  font-family:var(--font);
+  line-height:1.58;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+a,button{-webkit-tap-highlight-color:transparent}
+
+/* Ambient Aurora Background */
 .aurora{
-  position:fixed;inset:0;z-index:-1;pointer-events:none;
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
   background:
-    radial-gradient(46% 36% at 14% 8%, rgba(255,184,0,.18) 0%, transparent 66%),
-    radial-gradient(46% 36% at 88% 10%, rgba(10,132,255,.24) 0%, transparent 65%),
-    radial-gradient(42% 34% at 72% 72%, rgba(48,209,88,.14) 0%, transparent 66%),
-    radial-gradient(44% 36% at 22% 88%, rgba(122,120,255,.14) 0%, transparent 68%),
+    radial-gradient(52% 38% at 12% 6%, rgba(255,184,0,.17) 0%, transparent 66%),
+    radial-gradient(48% 36% at 88% 8%, rgba(10,132,255,.22) 0%, transparent 65%),
+    radial-gradient(44% 34% at 76% 68%, rgba(48,209,88,.13) 0%, transparent 66%),
+    radial-gradient(46% 36% at 18% 86%, rgba(122,120,255,.13) 0%, transparent 68%),
     var(--bg);
 }
 html[data-theme="light"] .aurora{
   background:
-    radial-gradient(46% 36% at 14% 8%, rgba(255,184,0,.13) 0%, transparent 66%),
-    radial-gradient(46% 36% at 88% 10%, rgba(0,113,227,.14) 0%, transparent 65%),
-    radial-gradient(42% 34% at 72% 72%, rgba(48,209,88,.10) 0%, transparent 66%),
+    radial-gradient(52% 38% at 12% 6%, rgba(255,184,0,.13) 0%, transparent 66%),
+    radial-gradient(48% 36% at 88% 8%, rgba(0,102,238,.12) 0%, transparent 65%),
+    radial-gradient(44% 34% at 76% 68%, rgba(28,150,64,.09) 0%, transparent 66%),
+    radial-gradient(46% 36% at 18% 86%, rgba(84,82,214,.08) 0%, transparent 68%),
     var(--bg);
 }
 
+/* Sticky Liquid Glass Navbar */
 .nav{
-  position:sticky;top:0;z-index:60;
+  position:sticky;
+  top:0;
+  z-index:80;
+  width:100%;
   background:var(--glass);
   -webkit-backdrop-filter:saturate(185%) blur(24px);
   backdrop-filter:saturate(185%) blur(24px);
   border-bottom:.5px solid var(--border);
+  padding-top:env(safe-area-inset-top, 0px);
 }
 .nav-in{
-  max-width:1140px;margin:0 auto;padding:12px 20px;
-  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  max-width:1160px;
+  width:100%;
+  margin:0 auto;
+  padding:11px max(16px, env(safe-area-inset-left)) 11px max(16px, env(safe-area-inset-right));
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  min-width:0;
 }
 .brand{
-  display:flex;align-items:center;gap:11px;
-  text-decoration:none;color:var(--t1);font-weight:760;font-size:15.5px;letter-spacing:-.35px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  text-decoration:none;
+  color:var(--t1);
+  font-weight:760;
+  font-size:15.5px;
+  letter-spacing:-.35px;
+  white-space:nowrap;
+  min-width:0;
+  flex-shrink:1;
 }
 .brand-ic{
-  width:34px;height:34px;border-radius:10px;
-  background:linear-gradient(135deg,#FFB800 0%,#0A84FF 60%,#30D158 100%);
-  color:#fff;display:flex;align-items:center;justify-content:center;
-  box-shadow:0 8px 22px -6px rgba(10,132,255,.70);
+  width:34px;
+  height:34px;
+  border-radius:10px;
+  flex:none;
+  background:linear-gradient(135deg,#FFB800 0%,#0A84FF 62%,#30D158 100%);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 8px 20px -6px rgba(10,132,255,.68), inset 0 1px 0 rgba(255,255,255,.45);
 }
-.brand-ic svg{width:19px;height:19px}
+.brand-ic svg{width:18px;height:18px;display:block}
+.brand-name{
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
 .brand-tag{
-  font-size:10.5px;font-weight:760;letter-spacing:.35px;
-  padding:2px 8px;border-radius:999px;
-  background:rgba(255,184,0,.16);color:var(--iqoo);border:.5px solid rgba(255,184,0,.36);
+  font-size:10.5px;
+  font-weight:760;
+  letter-spacing:.35px;
+  padding:2.5px 8px;
+  border-radius:999px;
+  flex:none;
+  background:rgba(255,184,0,.15);
+  color:var(--iqoo);
+  border:.5px solid rgba(255,184,0,.34);
 }
-.nav-links{display:flex;align-items:center;gap:22px}
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:22px;
+  flex:none;
+}
 .nav-links a{
-  color:var(--t2);text-decoration:none;font-size:13.5px;font-weight:550;
+  color:var(--t2);
+  text-decoration:none;
+  font-size:13.5px;
+  font-weight:560;
   transition:color .18s ease;
+  white-space:nowrap;
 }
 .nav-links a:hover{color:var(--t1)}
-.nav-right{display:flex;align-items:center;gap:8px}
+.nav-right{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex:none;
+}
 .lang-pills{
-  display:inline-flex;padding:3px;border-radius:999px;
-  background:var(--card-2);border:.5px solid var(--border);gap:2px;
+  display:inline-flex;
+  padding:3px;
+  border-radius:999px;
+  background:var(--card-2);
+  border:.5px solid var(--border);
+  gap:2px;
 }
 .lang-pills button{
-  border:none;background:transparent;color:var(--t2);
-  font-family:var(--font);font-size:11.5px;font-weight:700;
-  padding:5px 9px;border-radius:999px;cursor:pointer;
-  transition:background .18s ease, color .18s ease;
+  border:none;
+  background:transparent;
+  color:var(--t2);
+  font-family:var(--font);
+  font-size:11.5px;
+  font-weight:700;
+  padding:5px 9px;
+  border-radius:999px;
+  cursor:pointer;
+  line-height:1;
+  transition:background .18s ease, color .18s ease, transform .14s ease;
 }
-.lang-pills button.on{background:var(--blue);color:#fff}
+.lang-pills button:active{transform:scale(.93)}
+.lang-pills button.on{
+  background:var(--blue);
+  color:#fff;
+  box-shadow:0 4px 12px -3px rgba(10,132,255,.55);
+}
 .icon-btn{
-  width:34px;height:34px;border-radius:50%;
-  border:.5px solid var(--border);background:var(--card-2);color:var(--t1);
-  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  flex:none;
+  border:.5px solid var(--border);
+  background:var(--card-2);
+  color:var(--t1);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  transition:background .18s ease, transform .14s ease;
 }
-.icon-btn svg{width:16px;height:16px}
-@media (max-width:820px){.nav-links{display:none}}
-@media (max-width:460px){.brand-tag{display:none}}
+.icon-btn:hover{background:var(--border)}
+.icon-btn:active{transform:scale(.92)}
+.icon-btn svg{width:16px;height:16px;display:block}
 
-.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+/* Mobile Quick-Jump Strip (only shown on mobile when desktop nav-links hide) */
+.mob-jump{
+  display:none;
+  width:100%;
+  border-top:.5px solid var(--border);
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+.mob-jump::-webkit-scrollbar{display:none}
+.mob-jump-in{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  padding:7px max(16px, env(safe-area-inset-left));
+  width:max-content;
+  min-width:100%;
+}
+.mob-jump a{
+  display:inline-flex;
+  align-items:center;
+  padding:5px 12px;
+  border-radius:999px;
+  font-size:12.5px;
+  font-weight:600;
+  color:var(--t2);
+  text-decoration:none;
+  background:var(--card-2);
+  border:.5px solid var(--border);
+  white-space:nowrap;
+  transition:color .16s ease, background .16s ease;
+}
+.mob-jump a:active{background:var(--blue-soft);color:var(--blue)}
 
+/* Main Container */
+.wrap{
+  max-width:1160px;
+  width:100%;
+  margin:0 auto;
+  padding:0 max(20px, env(safe-area-inset-left)) 0 max(20px, env(safe-area-inset-right));
+}
+
+/* Hero Section */
 .hero{
-  padding:56px 0 46px;
+  padding:52px 0 42px;
   display:grid;
   grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);
   gap:44px;
   align-items:center;
 }
-@media (max-width:920px){
-  .hero{grid-template-columns:1fr;padding:32px 0 28px;gap:36px}
-}
+.hero > *{min-width:0}
+
 .pill-badge{
-  display:inline-flex;align-items:center;gap:8px;
-  padding:6px 14px;border-radius:999px;
-  background:var(--green-soft);color:var(--green);
-  border:.5px solid rgba(48,209,88,.32);
-  font-size:12.5px;font-weight:650;letter-spacing:-.1px;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  max-width:100%;
+  padding:6px 13px;
+  border-radius:999px;
+  background:var(--green-soft);
+  color:var(--green);
+  border:.5px solid rgba(48,209,88,.34);
+  font-size:12px;
+  font-weight:660;
+  letter-spacing:-.1px;
+  line-height:1.35;
 }
 .pill-badge .dot{
-  width:7px;height:7px;border-radius:50%;background:var(--green);
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  flex:none;
+  background:var(--green);
   box-shadow:0 0 12px var(--green);
   animation:pulse 2.2s ease-in-out infinite;
 }
 @keyframes pulse{
   0%,100%{transform:scale(1);opacity:1}
-  50%{transform:scale(1.35);opacity:.65}
+  50%{transform:scale(1.38);opacity:.62}
 }
+
 h1{
   margin:18px 0 16px;
-  font-size:clamp(34px,5.3vw,56px);
-  font-weight:820;line-height:1.06;letter-spacing:-1.7px;
+  font-size:clamp(31px, 5vw, 56px);
+  font-weight:830;
+  line-height:1.07;
+  letter-spacing:-1.5px;
+  overflow-wrap:break-word;
 }
 .grad-txt{
-  background:linear-gradient(125deg,#FFB800 0%,#30D158 45%,#0A84FF 82%,#7A78FF 100%);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
+  background:linear-gradient(122deg,#FFB800 0%,#30D158 44%,#0A84FF 80%,#7A78FF 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
 }
+
 .hero-desc{
-  font-size:16.8px;color:var(--t2);line-height:1.64;max-width:565px;margin:0 0 26px;
+  font-size:16px;
+  color:var(--t2);
+  line-height:1.66;
+  max-width:560px;
+  margin:0 0 26px;
 }
-.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+
+.cta-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:11px;
+  margin-bottom:28px;
+}
 .btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:9px;
-  padding:14px 23px;border-radius:15px;
-  font-family:var(--font);font-size:15px;font-weight:660;
-  text-decoration:none;cursor:pointer;border:none;
-  transition:transform .16s ease, opacity .18s ease, box-shadow .22s ease;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  min-height:48px;
+  padding:13px 22px;
+  border-radius:15px;
+  font-family:var(--font);
+  font-size:14.8px;
+  font-weight:670;
+  text-decoration:none;
+  cursor:pointer;
+  border:none;
+  transition:transform .16s ease, opacity .18s ease, background .18s ease, box-shadow .22s ease;
 }
+.btn svg{width:17px;height:17px;flex:none;display:block}
 .btn:active{transform:scale(.97)}
 .btn-primary{
-  background:linear-gradient(135deg,#0A84FF,#005CE6);color:#fff;
-  box-shadow:0 14px 34px -10px rgba(10,132,255,.78);
+  background:linear-gradient(135deg,var(--blue),var(--blue-deep));
+  color:#fff;
+  box-shadow:0 14px 32px -10px rgba(10,132,255,.72), inset 0 1px 0 rgba(255,255,255,.28);
 }
-.btn-primary:hover{opacity:.94;transform:translateY(-1px)}
+.btn-primary:hover{opacity:.95;transform:translateY(-1px)}
 .btn-secondary{
-  background:var(--card);color:var(--t1);
+  background:var(--card);
+  color:var(--t1);
   border:.5px solid var(--border-hi);
-  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  box-shadow:var(--sheen);
+  -webkit-backdrop-filter:blur(16px);
+  backdrop-filter:blur(16px);
 }
-.btn-secondary:hover{background:var(--card-2)}
+.btn-secondary:hover{background:var(--card-hi)}
+.btn-sm{
+  min-height:40px;
+  padding:9px 15px;
+  border-radius:12px;
+  font-size:13.5px;
+}
 
 .hero-stats{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0,1fr));
+  gap:11px;
   max-width:540px;
 }
 .hstat{
-  background:var(--card);border:.5px solid var(--border);
-  border-radius:17px;padding:14px 15px;
-  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  min-width:0;
+  background:var(--card);
+  border:.5px solid var(--border);
+  box-shadow:var(--sheen);
+  border-radius:18px;
+  padding:14px 15px;
+  -webkit-backdrop-filter:blur(18px);
+  backdrop-filter:blur(18px);
 }
-.hstat b{display:block;font-size:18.5px;font-weight:780;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
-.hstat span{font-size:12px;color:var(--t2)}
+.hstat b{
+  display:block;
+  font-size:18px;
+  font-weight:790;
+  letter-spacing:-.45px;
+  font-variant-numeric:tabular-nums;
+  line-height:1.2;
+  margin-bottom:3px;
+}
+.hstat span{
+  display:block;
+  font-size:12px;
+  color:var(--t2);
+  line-height:1.35;
+}
 
-.phone-stage{display:flex;flex-direction:column;align-items:center;gap:12px}
-.phone-glow{position:relative;width:100%;max-width:372px}
+/* Interactive Titanium Phone Stage */
+.phone-stage{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:13px;
+  width:100%;
+  min-width:0;
+}
+.phone-glow{
+  position:relative;
+  width:100%;
+  max-width:366px;
+}
 .phone-glow::before{
-  content:"";position:absolute;inset:-18px;border-radius:58px;z-index:-1;
-  background:radial-gradient(60% 55% at 50% 45%, rgba(255,184,0,.26), rgba(10,132,255,.24) 55%, transparent 78%);
+  content:"";
+  position:absolute;
+  inset:-14px;
+  border-radius:56px;
+  z-index:-1;
+  background:radial-gradient(62% 56% at 50% 45%, rgba(255,184,0,.25), rgba(10,132,255,.24) 55%, transparent 78%);
   filter:blur(26px);
+  pointer-events:none;
 }
 .phone-frame{
-  width:100%;height:734px;
-  border-radius:48px;padding:11px;
-  background:linear-gradient(145deg,#4A4D58,#171920 44%,#303440);
-  box-shadow:var(--shadow), inset 0 0 0 1.5px rgba(255,255,255,.20);
+  width:100%;
+  height:720px;
+  border-radius:48px;
+  padding:11px;
+  background:linear-gradient(148deg,#565A68 0%,#161820 42%,#2E3340 100%);
+  box-shadow:var(--shadow), inset 0 0 0 1.5px rgba(255,255,255,.22);
   position:relative;
 }
 .phone-island{
-  position:absolute;top:18px;left:50%;transform:translateX(-50%);
-  width:98px;height:24px;border-radius:999px;background:#000;z-index:5;
-  box-shadow:0 0 0 1px rgba(255,255,255,.08);
+  position:absolute;
+  top:18px;
+  left:50%;
+  transform:translateX(-50%);
+  width:96px;
+  height:24px;
+  border-radius:999px;
+  background:#000;
+  z-index:5;
+  box-shadow:0 0 0 1px rgba(255,255,255,.09);
+  pointer-events:none;
 }
 .phone-screen{
-  width:100%;height:100%;border-radius:38px;overflow:hidden;
-  background:#000;position:relative;
+  width:100%;
+  height:100%;
+  border-radius:38px;
+  overflow:hidden;
+  background:#000;
+  position:relative;
 }
-.phone-screen iframe{width:100%;height:100%;border:none;display:block}
+.phone-screen iframe{
+  width:100%;
+  height:100%;
+  border:none;
+  display:block;
+}
 .phone-caption{
-  font-size:12.5px;color:var(--t2);text-align:center;
-  display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;
+  font-size:12.5px;
+  color:var(--t2);
+  text-align:center;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  justify-content:center;
+  max-width:366px;
 }
-.phone-caption a{color:var(--blue);text-decoration:none;font-weight:650}
+.phone-full-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:6px 12px;
+  border-radius:999px;
+  background:var(--blue-soft);
+  color:var(--blue);
+  border:.5px solid rgba(10,132,255,.28);
+  text-decoration:none;
+  font-size:12.5px;
+  font-weight:680;
+  transition:opacity .16s ease, transform .14s ease;
+}
+.phone-full-pill:active{transform:scale(.96)}
 
-.section{padding:46px 0}
-.sec-head{text-align:center;max-width:720px;margin:0 auto 32px}
+/* Sections */
+.section{
+  padding:42px 0;
+  scroll-margin-top:86px;
+}
+.sec-head{
+  text-align:center;
+  max-width:720px;
+  margin:0 auto 30px;
+}
 .sec-eyebrow{
-  font-size:12px;font-weight:750;letter-spacing:1px;text-transform:uppercase;
-  color:var(--blue);margin-bottom:8px;
+  font-size:11.5px;
+  font-weight:760;
+  letter-spacing:1.05px;
+  text-transform:uppercase;
+  color:var(--blue);
+  margin-bottom:8px;
 }
 .sec-head h2{
-  margin:0 0 10px;font-size:clamp(26px,3.8vw,40px);font-weight:820;letter-spacing:-1px;line-height:1.12;
+  margin:0 0 10px;
+  font-size:clamp(25px, 3.8vw, 40px);
+  font-weight:820;
+  letter-spacing:-.9px;
+  line-height:1.13;
 }
-.sec-head p{margin:0;color:var(--t2);font-size:15.5px}
+.sec-head p{
+  margin:0;
+  color:var(--t2);
+  font-size:15.2px;
+  line-height:1.62;
+}
 
+/* Bento Grid */
 .bento{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0,1fr));
+  gap:16px;
 }
-@media (max-width:860px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.bento{grid-template-columns:1fr}}
 .bcard{
-  background:var(--card);border:.5px solid var(--border);
-  border-radius:22px;padding:22px;
-  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
-  box-shadow:0 12px 32px -20px rgba(0,0,0,.48);
-  display:flex;flex-direction:column;gap:10px;
+  min-width:0;
+  width:100%;
+  background:var(--card);
+  border:.5px solid var(--border);
+  box-shadow:var(--sheen), var(--card-shadow);
+  border-radius:var(--radius-xl);
+  padding:22px;
+  -webkit-backdrop-filter:blur(20px);
+  backdrop-filter:blur(20px);
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  transition:border-color .2s ease, transform .2s ease;
 }
+.bcard:hover{border-color:var(--border-hi)}
 .bcard.span2{grid-column:span 2}
-@media (max-width:560px){.bcard.span2{grid-column:span 1}}
+
 .bic{
-  width:42px;height:42px;border-radius:12px;
-  display:flex;align-items:center;justify-content:center;
+  width:42px;
+  height:42px;
+  border-radius:13px;
+  flex:none;
+  display:flex;
+  align-items:center;
+  justify-content:center;
 }
-.bic svg{width:22px;height:22px}
+.bic svg{width:21px;height:21px;display:block}
 .bic.g{background:var(--green-soft);color:var(--green)}
 .bic.b{background:var(--blue-soft);color:var(--blue)}
 .bic.o{background:var(--orange-soft);color:var(--orange)}
 .bic.i{background:var(--indigo-soft);color:var(--indigo)}
-.bcard h3{margin:2px 0 0;font-size:18px;font-weight:730;letter-spacing:-.35px}
-.bcard p{margin:0;font-size:14px;color:var(--t2);line-height:1.58}
-.chip-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:4px}
-.chip{
-  font-size:12px;font-weight:650;padding:4px 10px;border-radius:999px;
-  background:var(--card-2);border:.5px solid var(--border);color:var(--t1);
+
+.bcard h3{
+  margin:2px 0 0;
+  font-size:18px;
+  font-weight:750;
+  letter-spacing:-.35px;
+  line-height:1.28;
+}
+.bcard p{
+  margin:0;
+  font-size:14px;
+  color:var(--t2);
+  line-height:1.6;
+  overflow-wrap:break-word;
+}
+.bcard code,.pi-item code{
+  font-family:var(--mono);
+  font-size:12px;
+  padding:1.5px 6px;
+  border-radius:6px;
+  background:var(--code-bg);
+  color:var(--code-fg);
+  overflow-wrap:anywhere;
+  word-break:break-word;
 }
 
-.two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-@media (max-width:820px){.two-col{grid-template-columns:1fr}}
-.spec-list{display:flex;flex-direction:column}
+.chip-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-top:4px;
+}
+.chip{
+  font-size:12px;
+  font-weight:650;
+  padding:5px 11px;
+  border-radius:999px;
+  background:var(--card-2);
+  border:.5px solid var(--border);
+  color:var(--t1);
+  white-space:nowrap;
+}
+
+/* Mini Thermal Tiers Strip inside Thermal Card */
+.tier-pills{
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0,1fr));
+  gap:7px;
+  margin-top:6px;
+}
+.tier-pill{
+  min-width:0;
+  padding:8px 9px;
+  border-radius:12px;
+  border:.5px solid var(--border);
+  background:var(--card-2);
+  text-align:center;
+}
+.tier-pill strong{
+  display:block;
+  font-size:12.5px;
+  font-weight:760;
+  font-variant-numeric:tabular-nums;
+}
+.tier-pill small{
+  display:block;
+  font-size:11px;
+  color:var(--t2);
+  margin-top:1px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.tier-pill.safe strong{color:var(--green)}
+.tier-pill.turbo strong{color:var(--orange)}
+.tier-pill.cooler strong{color:var(--cyan)}
+
+/* Two-Column Specs + Install */
+.two-col{
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0,1fr));
+  gap:18px;
+  align-items:start;
+}
+.two-col > *{min-width:0}
+
+.spec-list{
+  display:flex;
+  flex-direction:column;
+  width:100%;
+  min-width:0;
+}
 .spec-row{
-  display:flex;justify-content:space-between;gap:12px;
-  padding:11px 0;border-bottom:.5px solid var(--border);font-size:14px;
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:14px;
+  padding:11px 0;
+  border-bottom:.5px solid var(--border);
+  font-size:14px;
+  min-width:0;
 }
 .spec-row:last-child{border-bottom:none}
-.spec-row span:first-child{color:var(--t2)}
-.spec-row b{font-family:var(--mono);font-size:12.5px;text-align:right}
+.spec-row span:first-child{
+  color:var(--t2);
+  flex:1 1 auto;
+  min-width:0;
+}
+.spec-row b{
+  font-family:var(--mono);
+  font-size:12.5px;
+  font-weight:660;
+  color:var(--t1);
+  text-align:right;
+  flex:0 1 auto;
+  min-width:0;
+  overflow-wrap:anywhere;
+}
 
-.pi-box{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.pi-box{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  margin-top:8px;
+}
 .pi-item{
-  padding:12px 14px;border-radius:15px;
-  background:rgba(48,209,88,.08);border:.5px solid rgba(48,209,88,.30);
+  padding:13px 15px;
+  border-radius:16px;
+  background:rgba(48,209,88,.085);
+  border:.5px solid rgba(48,209,88,.30);
 }
-.pi-item b{display:block;font-size:13.5px;margin-bottom:3px;color:var(--green)}
-.pi-item span{font-size:13px;color:var(--t2);line-height:1.5}
+.pi-item b{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  font-size:13.5px;
+  margin-bottom:4px;
+  color:var(--green);
+}
+.pi-item span{
+  display:block;
+  font-size:13px;
+  color:var(--t2);
+  line-height:1.55;
+}
 
-.steps{display:flex;flex-direction:column;gap:14px}
-.step{display:flex;gap:12px;align-items:flex-start}
+/* 4-Step Install Timeline */
+.steps{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+  margin-top:4px;
+}
+.step{
+  display:flex;
+  gap:13px;
+  align-items:flex-start;
+  position:relative;
+  min-width:0;
+}
+.step:not(:last-child)::after{
+  content:"";
+  position:absolute;
+  left:14px;
+  top:33px;
+  bottom:-14px;
+  width:1.5px;
+  background:linear-gradient(180deg, rgba(10,132,255,.35), rgba(10,132,255,.06));
+}
 .step-num{
-  width:28px;height:28px;border-radius:50%;flex:none;
-  background:var(--blue-soft);color:var(--blue);
-  font-size:13px;font-weight:780;
-  display:flex;align-items:center;justify-content:center;
+  width:29px;
+  height:29px;
+  border-radius:50%;
+  flex:none;
+  background:var(--blue-soft);
+  border:.5px solid rgba(10,132,255,.32);
+  color:var(--blue);
+  font-size:13px;
+  font-weight:790;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  z-index:1;
 }
-.step-body b{display:block;font-size:14.5px;margin-bottom:2px}
-.step-body span{font-size:13.5px;color:var(--t2)}
+.step-body{
+  min-width:0;
+  flex:1;
+}
+.step-body b{
+  display:block;
+  font-size:14.5px;
+  font-weight:700;
+  margin-bottom:3px;
+  line-height:1.35;
+}
+.step-body span{
+  display:block;
+  font-size:13.5px;
+  color:var(--t2);
+  line-height:1.55;
+}
 
+/* Terminal Codebox (Never Overflows Grid!) */
 .codebox{
-  position:relative;margin-top:14px;
-  background:rgba(0,0,0,.44);border:.5px solid var(--border);
-  border-radius:14px;padding:13px 14px;
-  font-family:var(--mono);font-size:12px;color:#A5F3FC;
-  overflow-x:auto;line-height:1.6;
+  margin-top:14px;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  background:var(--term-bg);
+  border:.5px solid var(--border);
+  border-radius:16px;
+  overflow:hidden;
 }
-html[data-theme="light"] .codebox{background:#181B24;color:#7DD3FC}
+.codebox-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:8px 12px;
+  background:var(--term-bar);
+  border-bottom:.5px solid rgba(255,255,255,.08);
+}
+.codebox-dots{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:11.5px;
+  font-weight:600;
+  color:rgba(235,238,250,.56);
+  font-family:var(--mono);
+  min-width:0;
+}
+.codebox-dots i{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  display:inline-block;
+  flex:none;
+}
+.codebox-dots i:nth-child(1){background:#FF5F56}
+.codebox-dots i:nth-child(2){background:#FFBD2E}
+.codebox-dots i:nth-child(3){background:#27C93F}
 .copy-btn{
-  position:absolute;top:9px;right:9px;
-  border:none;border-radius:8px;padding:5px 10px;
-  background:rgba(255,255,255,.14);color:#fff;
-  font-family:var(--font);font-size:11.5px;font-weight:600;cursor:pointer;
+  border:.5px solid rgba(255,255,255,.16);
+  border-radius:8px;
+  padding:5px 11px;
+  background:rgba(255,255,255,.10);
+  color:#F5F7FB;
+  font-family:var(--font);
+  font-size:11.5px;
+  font-weight:650;
+  cursor:pointer;
+  flex:none;
+  transition:background .16s ease, transform .14s ease;
+}
+.copy-btn:hover{background:rgba(255,255,255,.18)}
+.copy-btn:active{transform:scale(.95)}
+.copy-btn.ok{
+  background:rgba(48,209,88,.22);
+  border-color:rgba(48,209,88,.45);
+  color:#6EE7B7;
+}
+.codebox-pre{
+  margin:0;
+  padding:13px 14px;
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+  max-width:100%;
+}
+.codebox-pre code{
+  display:inline-block;
+  background:none;
+  padding:0;
+  border-radius:0;
+  font-family:var(--mono);
+  font-size:12.2px;
+  line-height:1.55;
+  color:#8CE8FF;
+  white-space:pre;
+  word-break:normal;
+  overflow-wrap:normal;
 }
 
+/* Author Banner */
 .author-banner{
-  margin-top:26px;padding:24px;border-radius:24px;
-  background:var(--card);border:.5px solid var(--border);
-  display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
-  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  margin-top:22px;
+  padding:22px;
+  border-radius:var(--radius-xl);
+  background:var(--card);
+  border:.5px solid var(--border);
+  box-shadow:var(--sheen), var(--card-shadow);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  flex-wrap:wrap;
+  -webkit-backdrop-filter:blur(20px);
+  backdrop-filter:blur(20px);
 }
-.author-left{display:flex;align-items:center;gap:14px}
+.author-left{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  min-width:0;
+  flex:1 1 260px;
+}
 .author-av{
-  width:52px;height:52px;border-radius:16px;flex:none;
+  width:52px;
+  height:52px;
+  border-radius:16px;
+  flex:none;
   background:linear-gradient(135deg,#FFB800,#0A84FF);
-  color:#fff;font-weight:820;font-size:22px;
-  display:flex;align-items:center;justify-content:center;
-  box-shadow:0 10px 26px -8px rgba(10,132,255,.65);
+  color:#fff;
+  font-weight:830;
+  font-size:22px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 10px 26px -8px rgba(10,132,255,.65), inset 0 1px 0 rgba(255,255,255,.35);
 }
-.author-left h4{margin:0 0 2px;font-size:17px;font-weight:750}
-.author-left p{margin:0;font-size:13.5px;color:var(--t2)}
+.author-left h4{margin:0 0 3px;font-size:17px;font-weight:760}
+.author-left p{margin:0;font-size:13.5px;color:var(--t2);line-height:1.5}
+.author-actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
 
+/* Footer */
 footer{
-  margin-top:34px;padding:24px 0 42px;
+  margin-top:34px;
+  padding:24px 0 calc(38px + env(safe-area-inset-bottom, 0px));
   border-top:.5px solid var(--border);
-  text-align:center;color:var(--t3);font-size:13px;
+  text-align:center;
+  color:var(--t3);
+  font-size:13px;
+  line-height:1.75;
 }
-footer a{color:var(--blue);text-decoration:none;font-weight:600}
+footer a{
+  color:var(--blue);
+  text-decoration:none;
+  font-weight:620;
+}
+footer a:hover{text-decoration:underline}
+
+/* Responsive Breakpoints — ALWAYS minmax(0, 1fr)! */
+@media (max-width:960px){
+  .hero{
+    grid-template-columns:minmax(0, 1fr);
+    padding:30px 0 26px;
+    gap:34px;
+  }
+  .hero-desc,.hero-stats{max-width:100%}
+  .phone-glow{max-width:358px}
+}
+
+@media (max-width:860px){
+  .nav-links{display:none}
+  .mob-jump{display:block}
+  .bento{grid-template-columns:repeat(2, minmax(0, 1fr))}
+  .two-col{grid-template-columns:minmax(0, 1fr)}
+}
+
+@media (max-width:600px){
+  .wrap{
+    padding:0 max(15px, env(safe-area-inset-left)) 0 max(15px, env(safe-area-inset-right));
+  }
+  .nav-in{
+    padding:10px max(14px, env(safe-area-inset-left)) 10px max(14px, env(safe-area-inset-right));
+    gap:8px;
+  }
+  .brand{font-size:14.5px;gap:8px}
+  .brand-ic{width:31px;height:31px;border-radius:9px}
+  .brand-tag{display:none}
+  .lang-pills{padding:2.5px;gap:1px}
+  .lang-pills button{font-size:11px;padding:5px 7.5px}
+  .icon-btn{width:32px;height:32px}
+
+  .hero{padding:22px 0 20px;gap:28px}
+  .pill-badge{font-size:11.5px;padding:5px 11px;border-radius:14px}
+  h1{margin:14px 0 12px;letter-spacing:-1.1px}
+  .hero-desc{font-size:14.8px;margin-bottom:20px}
+
+  .cta-row{flex-direction:column;gap:10px;margin-bottom:20px}
+  .cta-row .btn{width:100%}
+
+  .hero-stats{gap:8px}
+  .hstat{padding:11px 10px;border-radius:15px}
+  .hstat b{font-size:15.5px}
+  .hstat span{font-size:11px}
+
+  .phone-glow{max-width:342px}
+  .phone-frame{
+    height:clamp(540px, 74dvh, 660px);
+    border-radius:42px;
+    padding:9px;
+  }
+  .phone-island{top:15px;width:86px;height:21px}
+  .phone-screen{border-radius:34px}
+
+  .section{padding:30px 0;scroll-margin-top:114px}
+  .sec-head{margin-bottom:22px}
+  .sec-head p{font-size:14.2px}
+
+  .bento{grid-template-columns:minmax(0, 1fr);gap:13px}
+  .bcard.span2{grid-column:span 1}
+  .bcard{padding:18px;border-radius:22px}
+  .bcard h3{font-size:17px}
+  .bcard p{font-size:13.8px}
+
+  /* Stack spec rows cleanly on phones so label & monospace value never collide */
+  .spec-row{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:3px;
+    padding:10px 0;
+  }
+  .spec-row span:first-child{font-size:12.5px}
+  .spec-row b{text-align:left;font-size:13.5px}
+
+  .author-banner{padding:18px;border-radius:22px}
+  .author-actions{width:100%}
+  .author-actions .btn{flex:1 1 140px}
+}
+
+@media (max-width:370px){
+  .brand-name{font-size:13.5px}
+  .lang-pills button{font-size:10.5px;padding:4.5px 6.5px}
+  .hero-stats{grid-template-columns:minmax(0, 1fr)}
+  .hstat{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:11px 13px}
+  .hstat b{margin:0}
+  .tier-pills{grid-template-columns:minmax(0, 1fr)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .pill-badge .dot{animation:none}
+  .btn,.bcard,.icon-btn,.lang-pills button{transition:none}
+}
 </style>
 </head>
 <body>
-<div class="aurora"></div>
+<div class="aurora" aria-hidden="true"></div>
 
 <nav class="nav">
   <div class="nav-in">
     <a class="brand" href="#">
-      <span class="brand-ic">
+      <span class="brand-ic" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4.5 13.5h6l-1 8.5L19.5 10.5h-6L13 2z"/></svg>
       </span>
-      <span>Z9 Turbo Boost</span>
+      <span class="brand-name">Z9 Turbo Boost</span>
       <span class="brand-tag">V2352A</span>
     </a>
     <div class="nav-links">
+      <a href="#preview" data-k="navDemo">Xem WebUI</a>
       <a href="#features" data-k="navFeat">Tính năng</a>
       <a href="#specs" data-k="navSpec">Thông số V2352A</a>
       <a href="#install" data-k="navInstall">Cài đặt</a>
       <a href="https://github.com/huyzxr/v2352a-charge-boost-vi" target="_blank" rel="noopener">GitHub</a>
     </div>
     <div class="nav-right">
-      <div class="lang-pills" id="topLang">
-        <button data-l="vi" class="on">VI</button>
-        <button data-l="en">EN</button>
-        <button data-l="ru">RU</button>
-        <button data-l="zh">ZH</button>
+      <div class="lang-pills" id="topLang" role="group" aria-label="Language">
+        <button type="button" data-l="vi" class="on">VI</button>
+        <button type="button" data-l="en">EN</button>
+        <button type="button" data-l="ru">RU</button>
+        <button type="button" data-l="zh">ZH</button>
       </div>
-      <button class="icon-btn" id="btnTheme" title="Theme" aria-label="Theme">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <button type="button" class="icon-btn" id="btnTheme" title="Theme" aria-label="Toggle theme">
+        <svg id="themeSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="4"/>
           <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
         </svg>
       </button>
+    </div>
+  </div>
+  <div class="mob-jump" aria-label="Quick navigation">
+    <div class="mob-jump-in">
+      <a href="#preview" data-k="navDemo">Xem WebUI</a>
+      <a href="#features" data-k="navFeat">Tính năng</a>
+      <a href="#specs" data-k="navSpec">Thông số V2352A</a>
+      <a href="#install" data-k="navInstall">Cài đặt</a>
+      <a href="https://github.com/huyzxr/v2352a-charge-boost-vi" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
   </div>
 </nav>
@@ -393,7 +1087,7 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
   <section class="hero">
     <div>
       <div class="pill-badge">
-        <span class="dot"></span>
+        <span class="dot" aria-hidden="true"></span>
         <span data-k="badge">v4.3.5-z9turbo-80w · Turbo 80W · 17500 mA OC · Sạch Play Integrity</span>
       </div>
       <h1>
@@ -405,10 +1099,11 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
       </p>
       <div class="cta-row">
         <a class="btn btn-primary" href="https://github.com/huyzxr/v2352a-charge-boost-vi/releases/latest/download/v2352a_charge_boost_v4.3.5_z9turbo_80w.zip">
-          <span>⬇</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
           <span data-k="btnDl">Tải Turbo 80W v4.3.5 (.zip)</span>
         </a>
         <a class="btn btn-secondary" href="https://github.com/huyzxr/v2352a-charge-boost-vi" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
           <span data-k="btnGh">Xem mã nguồn GitHub</span>
         </a>
       </div>
@@ -432,15 +1127,15 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
     <div class="phone-stage" id="preview">
       <div class="phone-glow">
         <div class="phone-frame">
-          <div class="phone-island"></div>
+          <div class="phone-island" aria-hidden="true"></div>
           <div class="phone-screen">
-            <iframe id="demoFrame" src="./webui.html?lang=vi" title="iQOO Z9 Turbo iOS WebUI Preview"></iframe>
+            <iframe id="demoFrame" src="./webui.html?lang=vi" title="iQOO Z9 Turbo iOS WebUI Preview" loading="lazy"></iframe>
           </div>
         </div>
       </div>
       <div class="phone-caption">
         <span data-k="demoCap">Tương tác trực tiếp giao diện WebUI ngay trong khung máy!</span>
-        <a href="./webui.html" target="_blank" data-k="demoFull">Mở toàn màn hình ↗</a>
+        <a class="phone-full-pill" href="./webui.html" target="_blank" rel="noopener" data-k="demoFull">Mở toàn màn hình ↗</a>
       </div>
     </div>
   </section>
@@ -448,14 +1143,14 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
   <!-- BENTO FEATURES -->
   <section class="section" id="features">
     <div class="sec-head">
-      <div class="sec-eyebrow" data-k="featEye">CHUẨN PHẦN CỨNG V2352A</div>
-      <h2 data-k="featTitle">Lõi thuần tối ưu. Giao diện chuẩn iOS 18.</h2>
-      <p data-k="featSub">Không thừa mã đa máy — mọi dòng lệnh từ PMIC Voter DCHG_FCC đến bảo vệ nhiệt 2 nguồn đều được tinh chỉnh đúng phần cứng iQOO Z9 Turbo.</p>
+      <div class="sec-eyebrow" data-k="featEye">CHUẨN PHẦN CỨNG V2352A · TURBO 80W</div>
+      <h2 data-k="featTitle">Sạc sát 80W. Giao diện chuẩn iOS 18.</h2>
+      <p data-k="featSub">Mọi dòng lệnh từ PMIC Voter DCHG_FCC, ép xung 17500 mA đến 3 cấu hình nhiệt pin đều tinh chỉnh đúng phần cứng iQOO Z9 Turbo.</p>
     </div>
 
     <div class="bento">
       <div class="bcard span2">
-        <div class="bic b">
+        <div class="bic b" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 3v18M3 9h18"/></svg>
         </div>
         <h3 data-k="f1t">iOS 18 Liquid Glass WebUI · 4 Ngôn ngữ tức thì</h3>
@@ -469,7 +1164,7 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
       </div>
 
       <div class="bcard">
-        <div class="bic g">
+        <div class="bic g" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
         </div>
         <h3 data-k="f2t">Sạch 100% Play Integrity</h3>
@@ -477,7 +1172,7 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
       </div>
 
       <div class="bcard">
-        <div class="bic i">
+        <div class="bic i" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L4.5 13.5h6l-1 8.5L19.5 10.5h-6L13 2z"/></svg>
         </div>
         <h3 data-k="f3t">Turbo 80W · Tiêm thẳng DCHG_FCC (17500 mA OC)</h3>
@@ -485,15 +1180,29 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
       </div>
 
       <div class="bcard">
-        <div class="bic o">
+        <div class="bic o" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
         </div>
         <h3 data-k="f4t">3 Cấu hình Nhiệt độ Pin thông minh</h3>
-        <p data-k="f4d">Hết bị bóp sớm ở <code>41–42°C</code>: chọn trực tiếp trên WebUI giữa <b>An toàn</b> (<code>40.5–43°C</code>), <b>Turbo 80W</b> (<code>45–49.5°C</code>) hoặc <b>Sò lạnh</b> (<code>47.5–51°C</code>) song song cảm biến bo mạch.</p>
+        <p data-k="f4d">Hết bị bóp sớm ở <code>41–42°C</code>: chọn trực tiếp trên WebUI giữa <b>An toàn</b>, <b>Turbo 80W</b> hoặc <b>Sò lạnh</b> song song cảm biến bo mạch.</p>
+        <div class="tier-pills">
+          <div class="tier-pill safe">
+            <strong>43°C</strong>
+            <small data-k="tSafe">An toàn</small>
+          </div>
+          <div class="tier-pill turbo">
+            <strong>49.5°C</strong>
+            <small data-k="tTurbo">Turbo 80W</small>
+          </div>
+          <div class="tier-pill cooler">
+            <strong>51°C</strong>
+            <small data-k="tCooler">Sò lạnh</small>
+          </div>
+        </div>
       </div>
 
       <div class="bcard">
-        <div class="bic g">
+        <div class="bic g" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
         </div>
         <h3 data-k="f5t">Ngủ sâu &amp; Chống đóng băng</h3>
@@ -506,8 +1215,8 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
   <section class="section" id="specs">
     <div class="two-col">
       <div class="bcard">
-        <div class="sec-eyebrow" style="text-align:left" data-k="spEye">THÔNG SỐ PHẦN CỨNG V2352A</div>
-        <h3 style="margin-bottom:6px" data-k="spTitle">Chuẩn đo đạc thực tế trên Z9 Turbo</h3>
+        <div class="sec-eyebrow" style="text-align:left;margin-bottom:2px" data-k="spEye">THÔNG SỐ PHẦN CỨNG V2352A</div>
+        <h3 style="margin-bottom:4px" data-k="spTitle">Chuẩn đo đạc thực tế trên Z9 Turbo</h3>
         <div class="spec-list">
           <div class="spec-row"><span data-k="sp1">Thiết bị mục tiêu</span><b>iQOO Z9 Turbo (V2352A)</b></div>
           <div class="spec-row"><span data-k="sp2">Vi xử lý</span><b>Snapdragon 8s Gen 3 (SM8635)</b></div>
@@ -518,7 +1227,7 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
           <div class="spec-row"><span data-k="sp7">Ngưỡng bảo vệ bo mạch</span><b>65.0°C → 79.0°C</b></div>
           <div class="spec-row"><span data-k="sp8">Khôi phục nguyên bản</span><b>force_active=0 · fchg_fcc_ma=0</b></div>
         </div>
-        <div class="pi-box" style="margin-top:12px">
+        <div class="pi-box">
           <div class="pi-item">
             <b data-k="piT">✓ Giữ nguyên tích xanh Play Integrity</b>
             <span data-k="piD">0 OverlayFS vào <code>/system</code> (<code>core/bin/</code> + <code>skip_mount</code>) và cô lập hoàn toàn <code>debugfs</code> trong private mount namespace.</span>
@@ -527,8 +1236,8 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
       </div>
 
       <div class="bcard" id="install">
-        <div class="sec-eyebrow" style="text-align:left" data-k="inEye">HƯỚNG DẪN CÀI ĐẶT</div>
-        <h3 style="margin-bottom:8px" data-k="inTitle">4 bước nhanh gọn</h3>
+        <div class="sec-eyebrow" style="text-align:left;margin-bottom:2px" data-k="inEye">HƯỚNG DẪN CÀI ĐẶT</div>
+        <h3 style="margin-bottom:6px" data-k="inTitle">4 bước nhanh gọn</h3>
         <div class="steps">
           <div class="step">
             <div class="step-num">1</div>
@@ -548,23 +1257,26 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
           </div>
         </div>
         <div class="codebox">
-          <button class="copy-btn" id="btnCopy" data-k="copy">Sao chép</button>
-          <code id="cliCmd">sh /data/adb/modules/v2352a_charge_boost/core/bin/vfcs_boost status</code>
+          <div class="codebox-bar">
+            <span class="codebox-dots" aria-hidden="true"><i></i><i></i><i></i><span style="margin-left:4px">CLI Status</span></span>
+            <button type="button" class="copy-btn" id="btnCopy" data-k="copy">Sao chép</button>
+          </div>
+          <pre class="codebox-pre"><code id="cliCmd">sh /data/adb/modules/v2352a_charge_boost/core/bin/vfcs_boost status</code></pre>
         </div>
       </div>
     </div>
 
     <div class="author-banner">
       <div class="author-left">
-        <div class="author-av">H</div>
+        <div class="author-av" aria-hidden="true">H</div>
         <div>
           <h4>huyzxr (Huy)</h4>
           <p data-k="authDesc">Tác giả &amp; Bảo trì dự án iQOO Z9 Turbo (V2352A) Charge Boost · Mở mã nguồn trên GitHub</p>
         </div>
       </div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn btn-secondary" style="padding:10px 16px;font-size:13.5px" href="https://github.com/huyzxr/v2352a-charge-boost-vi" target="_blank" rel="noopener">GitHub Repo</a>
-        <a class="btn btn-primary" style="padding:10px 16px;font-size:13.5px" href="https://github.com/huyzxr/v2352a-charge-boost-vi/releases/latest" target="_blank" rel="noopener" data-k="authRel">Bản phát hành mới nhất</a>
+      <div class="author-actions">
+        <a class="btn btn-secondary btn-sm" href="https://github.com/huyzxr/v2352a-charge-boost-vi" target="_blank" rel="noopener">GitHub Repo</a>
+        <a class="btn btn-primary btn-sm" href="https://github.com/huyzxr/v2352a-charge-boost-vi/releases/latest" target="_blank" rel="noopener" data-k="authRel">Bản phát hành mới nhất</a>
       </div>
     </div>
   </section>
@@ -574,7 +1286,7 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
       <strong>iQOO Z9 Turbo (V2352A) Charge Boost</strong> · by <strong>huyzxr (Huy)</strong> · v4.3.5-z9turbo-80w<br>
       <a href="https://github.com/huyzxr/v2352a-charge-boost-vi" target="_blank" rel="noopener">GitHub Repository</a> ·
       <a href="https://github.com/huyzxr/v2352a-charge-boost-vi/releases" target="_blank" rel="noopener">Releases</a> ·
-      <a href="./webui.html" target="_blank">Standalone iOS WebUI</a>
+      <a href="./webui.html" target="_blank" rel="noopener">Standalone iOS WebUI</a>
     </div>
   </footer>
 </main>
@@ -583,7 +1295,7 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
 (function(){
   var L = {
     vi: {
-      navFeat:'Tính năng', navSpec:'Thông số V2352A', navInstall:'Cài đặt',
+      navDemo:'Xem WebUI', navFeat:'Tính năng', navSpec:'Thông số V2352A', navInstall:'Cài đặt',
       badge:'v4.3.5-z9turbo-80w · Turbo 80W · 17500 mA OC · Sạch Play Integrity',
       h1a:'Tăng tốc sạc Turbo 80W riêng cho',
       heroDesc:'Lõi thuần dành riêng cho iQOO Z9 Turbo (V2352A · Snapdragon 8s Gen 3 · FlashCharge 80W). Mở khóa ép xung 17500 mA + 3 cấu hình nhiệt độ pin (43 / 49.5 / 51°C) giải quyết triệt để bóp dòng 41°C, 1 chạm Turbo 80W, giao diện iOS 18 Liquid Glass 4 ngôn ngữ và sạch 100% Play Integrity.',
@@ -595,18 +1307,19 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
       f1t:'iOS 18 Liquid Glass WebUI · 4 Ngôn ngữ tức thì',
       f1d:'Thiết kế chuẩn Apple HIG với True OLED Dark / iOS Light, thanh điều hướng kính mờ nổi, iOS Slider, thẻ công suất & nhiệt độ trực quan, Dynamic Island Toast và đổi 4 ngôn ngữ tức thì ngay trong WebUI.',
       f2t:'Sạch 100% Play Integrity',
-      f2d:'Loại bỏ hoàn toàn system/ (core/bin/vfcs_boost + skip_mount) và cô lập debugfs trong mount namespace riêng (unshare -m + rprivate, hỗ trợ cả busybox & toybox).',
+      f2d:'Loại bỏ hoàn toàn <code>system/</code> (<code>core/bin/vfcs_boost</code> + <code>skip_mount</code>) và cô lập <code>debugfs</code> trong mount namespace riêng (<code>unshare -m</code> + <code>rprivate</code>, hỗ trợ cả <code>busybox</code> &amp; <code>toybox</code>).',
       f3t:'Turbo 80W · Tiêm thẳng DCHG_FCC (17500 mA OC)',
-      f3d:'Nút 1 chạm Turbo 80W & công tắc Ép xung CAL_OC mở trần từ 14100 mA lên 17500 mA, tiêm trực tiếp DCHG_FCC kéo công suất đầu vào sát 75–80W khi pin thấp.',
+      f3d:'Nút 1 chạm <b>Turbo 80W</b> &amp; công tắc Ép xung <code>CAL_OC</code> mở trần từ <code>14100 mA</code> lên <code>17500 mA</code>, tiêm trực tiếp <code>DCHG_FCC</code> kéo công suất đầu vào sát 75–80W khi pin thấp.',
       f4t:'3 Cấu hình Nhiệt độ Pin thông minh',
-      f4d:'Hết bị bóp sớm ở 41–42°C: chọn trực tiếp trên WebUI giữa An toàn (40.5–43°C), Turbo 80W (45–49.5°C) hoặc Sò lạnh (47.5–51°C) song song cảm biến bo mạch.',
+      f4d:'Hết bị bóp sớm ở <code>41–42°C</code>: chọn trực tiếp trên WebUI giữa <b>An toàn</b> (<code>40.5–43°C</code>), <b>Turbo 80W</b> (<code>45–49.5°C</code>) hoặc <b>Sò lạnh</b> (<code>47.5–51°C</code>) song song cảm biến bo mạch.',
+      tSafe:'An toàn', tTurbo:'Turbo 80W', tCooler:'Sò lạnh',
       f5t:'Ngủ sâu & Chống đóng băng',
-      f5d:'Rút sạc là ngủ sâu gần 0% pin nền, tự chuyển tiến trình sang /sys/fs/cgroup/unfrozen, đo CPU 10 giây trực tiếp và xuất gói chẩn đoán 1 chạm.',
+      f5d:'Rút sạc là ngủ sâu gần 0% pin nền, tự chuyển tiến trình sang <code>/sys/fs/cgroup/unfrozen</code>, đo CPU 10 giây trực tiếp và xuất gói chẩn đoán 1 chạm.',
       spEye:'THÔNG SỐ PHẦN CỨNG V2352A', spTitle:'Chuẩn đo đạc thực tế trên Z9 Turbo',
       sp1:'Thiết bị mục tiêu', sp2:'Vi xử lý', sp3:'Trần dòng DT / Ép xung OC', sp4:'Kênh tiêm dòng PMIC',
       sp5:'Chế độ nhanh 1 chạm', sp6:'3 Cấu hình nhiệt độ pin', sp7:'Ngưỡng bảo vệ bo mạch', sp8:'Khôi phục nguyên bản',
       piT:'✓ Giữ nguyên tích xanh Play Integrity',
-      piD:'0 OverlayFS vào /system (core/bin/ + skip_mount) và cô lập hoàn toàn debugfs trong private mount namespace.',
+      piD:'0 OverlayFS vào <code>/system</code> (<code>core/bin/</code> + <code>skip_mount</code>) và cô lập hoàn toàn <code>debugfs</code> trong private mount namespace.',
       inEye:'HƯỚNG DẪN CÀI ĐẶT', inTitle:'4 bước nhanh gọn',
       s1t:'Tải gói Turbo 80W v4.3.5 (.zip)', s1d:'Bấm nút Tải xuống ở đầu trang hoặc cập nhật trực tiếp qua updateJson trong KernelSU / Magisk.',
       s2t:'Flash trong KernelSU / SukiSU / APatch / Magisk', s2d:'Tự động cấp quyền 0755 và dọn sạch tệp tạm bản cũ nếu có.',
@@ -614,10 +1327,10 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
       s4t:'Mở WebUI & Bật Turbo 80W', s4d:'Vào tab Sạc bấm 1 chạm Kích hoạt Turbo 80W, hoặc chọn cấu hình nhiệt độ pin & ngôn ngữ VI/EN/RU/ZH.',
       authDesc:'Tác giả & Bảo trì dự án iQOO Z9 Turbo (V2352A) Charge Boost · Mở mã nguồn trên GitHub',
       authRel:'Bản phát hành mới nhất',
-      copy:'Sao chép', copied:'Đã chép!'
+      copy:'Sao chép', copied:'✓ Đã chép'
     },
     en: {
-      navFeat:'Features', navSpec:'V2352A Specs', navInstall:'Install',
+      navDemo:'Live WebUI', navFeat:'Features', navSpec:'V2352A Specs', navInstall:'Install',
       badge:'v4.3.5-z9turbo-80w · Turbo 80W · 17500 mA OC · Play Integrity Clean',
       h1a:'Turbo 80W Charge Boost for',
       heroDesc:'Dedicated pure engine for iQOO Z9 Turbo (V2352A · Snapdragon 8s Gen 3 · 80W FlashCharge). Unlocks 17500 mA OC + 3 battery thermal profiles (43 / 49.5 / 51°C) fixing early 41°C throttling, 1-tap Turbo 80W preset, iOS 18 Liquid Glass 4-language WebUI & 100% Play Integrity Clean.',
@@ -629,18 +1342,19 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
       f1t:'iOS 18 Liquid Glass WebUI · Instant 4 Languages',
       f1d:'Apple HIG styling with True OLED Dark & iOS Light themes, floating glass capsule tabs, custom iOS slider, Dynamic Island toasts, and instant VI/EN/RU/ZH switching.',
       f2t:'100% Play Integrity Clean',
-      f2d:'Zero system/ directory (core/bin/vfcs_boost + skip_mount) and hardened private debugfs isolation (unshare -m + rprivate for both busybox & toybox).',
+      f2d:'Zero <code>system/</code> directory (<code>core/bin/vfcs_boost</code> + <code>skip_mount</code>) and hardened private <code>debugfs</code> isolation (<code>unshare -m</code> + <code>rprivate</code> for both <code>busybox</code> &amp; <code>toybox</code>).',
       f3t:'Turbo 80W · Direct DCHG_FCC (17500 mA OC)',
-      f3d:'One-tap Turbo 80W preset & CAL_OC toggle lift the ceiling from 14100 mA to 17500 mA via direct DCHG_FCC injection to approach 75–80W at low SOC.',
+      f3d:'One-tap <b>Turbo 80W</b> preset &amp; <code>CAL_OC</code> toggle lift the ceiling from <code>14100 mA</code> to <code>17500 mA</code> via direct <code>DCHG_FCC</code> injection to approach 75–80W at low SOC.',
       f4t:'3 Smart Battery Thermal Profiles',
-      f4d:'Fixes early 41–42°C throttling: switch directly in WebUI between Safe (40.5–43°C), Turbo 80W (45–49.5°C), or Cooler (47.5–51°C) alongside board thermal monitoring.',
+      f4d:'Fixes early <code>41–42°C</code> throttling: switch directly in WebUI between <b>Safe</b> (<code>40.5–43°C</code>), <b>Turbo 80W</b> (<code>45–49.5°C</code>), or <b>Cooler</b> (<code>47.5–51°C</code>) alongside board thermal monitoring.',
+      tSafe:'Safe', tTurbo:'Turbo 80W', tCooler:'Cooler',
       f5t:'Deep Idle & Anti-Freeze',
-      f5d:'Near-zero unplugged battery drain, automatic /sys/fs/cgroup/unfrozen migration, 10s live CPU sampling, and one-tap diagnostic bundle export.',
+      f5d:'Near-zero unplugged battery drain, automatic <code>/sys/fs/cgroup/unfrozen</code> migration, 10s live CPU sampling, and one-tap diagnostic bundle export.',
       spEye:'V2352A HARDWARE SPECS', spTitle:'Calibrated Strictly for Z9 Turbo',
       sp1:'Target Device', sp2:'Processor', sp3:'DT / Overclock Ceiling', sp4:'PMIC Voter Channel',
       sp5:'One-Tap Fast Preset', sp6:'3 Battery Thermal Tiers', sp7:'Board Safeguards', sp8:'Stock Restore',
       piT:'✓ Play Integrity Green Checkmarks Preserved',
-      piD:'Zero /system OverlayFS mounts (core/bin/ + skip_mount) and complete private mount-namespace debugfs isolation.',
+      piD:'Zero <code>/system</code> OverlayFS mounts (<code>core/bin/</code> + <code>skip_mount</code>) and complete private mount-namespace <code>debugfs</code> isolation.',
       inEye:'INSTALLATION', inTitle:'Ready in 4 Steps',
       s1t:'Download Turbo 80W v4.3.5 (.zip)', s1d:'Click Download above or update seamlessly in-app via updateJson.',
       s2t:'Flash in KernelSU / SukiSU / APatch / Magisk', s2d:'Automatically sets 0755 permissions and cleans up legacy temp files.',
@@ -648,10 +1362,10 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
       s4t:'Open WebUI & Tap Turbo 80W', s4d:'Tap Enable Turbo 80W on the Charge tab, or pick a battery thermal tier & VI/EN/RU/ZH.',
       authDesc:'Author & Maintainer of iQOO Z9 Turbo (V2352A) Charge Boost · Open Source on GitHub',
       authRel:'Latest Release',
-      copy:'Copy', copied:'Copied!'
+      copy:'Copy', copied:'✓ Copied'
     },
     ru: {
-      navFeat:'Функции', navSpec:'Параметры V2352A', navInstall:'Установка',
+      navDemo:'WebUI', navFeat:'Функции', navSpec:'Параметры V2352A', navInstall:'Установка',
       badge:'v4.3.5-z9turbo-80w · Turbo 80W · 17500 mA OC · Play Integrity Clean',
       h1a:'Turbo 80W ускорение зарядки для',
       heroDesc:'Чистое ядро специально для iQOO Z9 Turbo (V2352A · Snapdragon 8s Gen 3 · FlashCharge 80 Вт). Разгон до 17500 мА + 3 термопрофиля батареи (43 / 49.5 / 51°C) без раннего сброса на 41°C, режим Turbo 80W в 1 клик, интерфейс iOS 18 на 4 языках и чистый Play Integrity.',
@@ -663,18 +1377,19 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
       f1t:'iOS 18 Liquid Glass WebUI · 4 языка сразу',
       f1d:'Темы True OLED Dark и iOS Light, парящая стеклянная панель вкладок, слайдер iOS, уведомления Dynamic Island и мгновенный выбор VI/EN/RU/ZH.',
       f2t:'100% Чистый Play Integrity',
-      f2d:'Без папки system/ (core/bin/vfcs_boost + skip_mount) и усиленная изоляция debugfs в приватном mount namespace (unshare -m + rprivate для busybox и toybox).',
+      f2d:'Без папки <code>system/</code> (<code>core/bin/vfcs_boost</code> + <code>skip_mount</code>) и усиленная изоляция <code>debugfs</code> в приватном mount namespace (<code>unshare -m</code> + <code>rprivate</code> для <code>busybox</code> и <code>toybox</code>).',
       f3t:'Turbo 80W · Прямой DCHG_FCC (17500 мА OC)',
-      f3d:'Кнопка Turbo 80W в 1 клик и переключатель CAL_OC поднимают потолок с 14100 до 17500 мА для зарядки ~75–80 Вт при низком заряде.',
+      f3d:'Кнопка <b>Turbo 80W</b> в 1 клик и переключатель <code>CAL_OC</code> поднимают потолок с <code>14100</code> до <code>17500 мА</code> для зарядки ~75–80 Вт при низком заряде.',
       f4t:'3 профиля температуры батареи',
-      f4d:'Решает сброс на 41–42°C: выбирайте прямо в WebUI между Безопасный (40.5–43°C), Turbo 80W (45–49.5°C) и Кулер (47.5–51°C) вместе с контролем платы.',
+      f4d:'Решает сброс на <code>41–42°C</code>: выбирайте прямо в WebUI между <b>Безопасный</b> (<code>40.5–43°C</code>), <b>Turbo 80W</b> (<code>45–49.5°C</code>) и <b>Кулер</b> (<code>47.5–51°C</code>) вместе с контролем платы.',
+      tSafe:'Безопасный', tTurbo:'Turbo 80W', tCooler:'Кулер',
       f5t:'Глубокий сон и анти-фриз',
-      f5d:'Почти нулевой расход без зарядки, автоперенос в /sys/fs/cgroup/unfrozen, 10-секундный замер ЦП и экспорт диагностики в один клик.',
+      f5d:'Почти нулевой расход без зарядки, автоперенос в <code>/sys/fs/cgroup/unfrozen</code>, 10-секундный замер ЦП и экспорт диагностики в один клик.',
       spEye:'ХАРАКТЕРИСТИКИ V2352A', spTitle:'Точная калибровка для Z9 Turbo',
       sp1:'Устройство', sp2:'Процессор', sp3:'Лимит DT / Разгон OC', sp4:'Канал PMIC Voter',
       sp5:'Пресет в 1 клик', sp6:'3 профиля батареи', sp7:'Защита платы', sp8:'Возврат в сток',
       piT:'✓ Галочки Play Integrity в безопасности',
-      piD:'Ноль OverlayFS в /system (core/bin/ + skip_mount) и полная изоляция debugfs в приватном пространстве имён.',
+      piD:'Ноль OverlayFS в <code>/system</code> (<code>core/bin/</code> + <code>skip_mount</code>) и полная изоляция <code>debugfs</code> в приватном пространстве имён.',
       inEye:'УСТАНОВКА', inTitle:'4 простых шага',
       s1t:'Скачайте Turbo 80W v4.3.5 (.zip)', s1d:'Нажмите кнопку выше или обновитесь прямо через updateJson.',
       s2t:'Прошейте в KernelSU / SukiSU / APatch / Magisk', s2d:'Автоматическая выдача прав 0755 и очистка временных файлов.',
@@ -682,10 +1397,10 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
       s4t:'Откройте WebUI и включите Turbo 80W', s4d:'На вкладке Зарядка нажмите Turbo 80W или выберите термопрофиль батареи и язык VI/EN/RU/ZH.',
       authDesc:'Автор и разработчик iQOO Z9 Turbo (V2352A) Charge Boost · Open Source на GitHub',
       authRel:'Последний релиз',
-      copy:'Копировать', copied:'Скопировано!'
+      copy:'Копировать', copied:'✓ Скопировано'
     },
     zh: {
-      navFeat:'核心特性', navSpec:'V2352A 参数', navInstall:'安装步骤',
+      navDemo:'在线预览', navFeat:'核心特性', navSpec:'V2352A 参数', navInstall:'安装步骤',
       badge:'v4.3.5-z9turbo-80w · 80W 极速 · 17500 mA 超频 · Play Integrity 洁净版',
       h1a:'80W 极速充电专版 ·',
       heroDesc:'专为 iQOO Z9 Turbo（V2352A · 骁龙 8s Gen 3 · 80W 闪充）打造的极速专版。解锁 17500 mA 超频上限与三档电池温控（43 / 49.5 / 51°C）彻底解决 41°C 过早降流，一键开启 80W 极速模式，配 iOS 18 液态玻璃 4 语界面与 100% 洁净 Play Integrity。',
@@ -697,18 +1412,19 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
       f1t:'iOS 18 液态玻璃 WebUI · 4 国语言实时切换',
       f1d:'遵循 Apple HIG：纯黑 OLED 深色 / iOS 浅色、悬浮毛玻璃胶囊栏、灵动岛风格提示，以及 VI/EN/RU/ZH 四语一键实时切换。',
       f2t:'100% 洁净 Play Integrity',
-      f2d:'彻底移除 system/ 目录（core/bin/vfcs_boost + skip_mount），并强化独立私有命名空间挂载 debugfs（同时兼容 busybox 与 toybox）。',
+      f2d:'彻底移除 <code>system/</code> 目录（<code>core/bin/vfcs_boost</code> + <code>skip_mount</code>），并强化独立私有命名空间挂载 <code>debugfs</code>（同时兼容 <code>busybox</code> 与 <code>toybox</code>）。',
       f3t:'80W 极速 · DCHG_FCC 直控 (17500 mA 超频)',
-      f3d:'一键 80W 极速模式与 CAL_OC 开关将上限由 14100 mA 提升至 17500 mA，低电量搭配原装 80W 充电头可直逼 75–80W。',
+      f3d:'一键 <b>80W 极速</b> 模式与 <code>CAL_OC</code> 开关将上限由 <code>14100 mA</code> 提升至 <code>17500 mA</code>，低电量搭配原装 80W 充电头可直逼 75–80W。',
       f4t:'三档智能电池温控策略',
-      f4d:'告别 41–42°C 提前降流：WebUI 随时切换 安全 (40.5–43°C)、80W 极速 (45–49.5°C) 或 散热背夹 (47.5–51°C)，并同步守护板级温度。',
+      f4d:'告别 <code>41–42°C</code> 提前降流：WebUI 随时切换 <b>安全</b> (<code>40.5–43°C</code>)、<b>80W 极速</b> (<code>45–49.5°C</code>) 或 <b>散热背夹</b> (<code>47.5–51°C</code>)，并同步守护板级温度。',
+      tSafe:'安全', tTurbo:'80W 极速', tCooler:'散热背夹',
       f5t:'待机深度休眠与防冻结',
-      f5d:'未插电深度休眠几乎零耗电，自动迁移至 /sys/fs/cgroup/unfrozen 防系统冻结，内置 10 秒 CPU 体检与诊断包导出。',
+      f5d:'未插电深度休眠几乎零耗电，自动迁移至 <code>/sys/fs/cgroup/unfrozen</code> 防系统冻结，内置 10 秒 CPU 体检与诊断包导出。',
       spEye:'V2352A 实测规格', spTitle:'iQOO Z9 Turbo 极速标定参数',
       sp1:'专属机型', sp2:'处理器平台', sp3:'原生 DT / 超频上限', sp4:'PMIC 注入通道',
       sp5:'一键极速模式', sp6:'三档电池温控', sp7:'板级保护阈值', sp8:'原厂交回方式',
       piT:'✓ 完整保留 Play Integrity 绿标',
-      piD:'零 /system OverlayFS 挂载（core/bin/ + skip_mount），debugfs 完全隔离于私有挂载命名空间。',
+      piD:'零 <code>/system</code> OverlayFS 挂载（<code>core/bin/</code> + <code>skip_mount</code>），<code>debugfs</code> 完全隔离于私有挂载命名空间。',
       inEye:'安装指南', inTitle:'四步快速启用',
       s1t:'下载 80W 极速版 v4.3.5 (.zip)', s1d:'点击上方按钮下载，或通过 KernelSU / Magisk updateJson 直接在线升级。',
       s2t:'在 KernelSU / SukiSU / APatch / Magisk 刷入', s2d:'自动赋权 0755 并清理旧版残留临时文件。',
@@ -716,54 +1432,120 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
       s4t:'打开 WebUI 一键开启 80W 极速', s4d:'在「充电」页点击一键开启 80W 极速，或自由定制电池温控与四语界面。',
       authDesc:'iQOO Z9 Turbo (V2352A) 充电加速模块作者与维护者 · GitHub 开源项目',
       authRel:'查看最新发行版',
-      copy:'复制', copied:'已复制!'
+      copy:'复制', copied:'✓ 已复制'
     }
   };
 
+  var RICH_KEYS = { f2d:1, f3d:1, f4d:1, f5d:1, piD:1 };
+  var SUN_PATH = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>';
+  var MOON_PATH = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+
   var curLang = 'vi';
-  function applyLang(l){
+  var curTheme = 'dark';
+
+  function applyTheme(t, reloadFrame){
+    curTheme = (t === 'light') ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', curTheme);
+    var meta = document.getElementById('metaThemeColor');
+    if (meta) meta.setAttribute('content', curTheme === 'light' ? '#F2F4F9' : '#030408');
+    var svg = document.getElementById('themeSvg');
+    if (svg) svg.innerHTML = (curTheme === 'dark') ? SUN_PATH : MOON_PATH;
+    try{ localStorage.setItem('vfcs_ios_theme_v1', curTheme); }catch(e){}
+    if (reloadFrame){
+      var fr = document.getElementById('demoFrame');
+      if (fr) fr.src = './webui.html?lang=' + curLang + '&t=' + Date.now();
+    }
+  }
+
+  function applyLang(l, reloadFrame){
     if (!L[l]) l = 'vi';
     curLang = l;
     document.documentElement.lang = (l === 'zh') ? 'zh-CN' : l;
     var els = document.querySelectorAll('[data-k]');
     for (var i = 0; i < els.length; i++){
       var k = els[i].getAttribute('data-k');
-      if (L[l][k]) els[i].textContent = L[l][k];
+      if (L[l][k]){
+        if (RICH_KEYS[k]) els[i].innerHTML = L[l][k];
+        else els[i].textContent = L[l][k];
+      }
     }
     var btns = document.querySelectorAll('#topLang button');
     for (var j = 0; j < btns.length; j++){
-      btns[j].className = (btns[j].getAttribute('data-l') === l) ? 'on' : '';
+      var on = btns[j].getAttribute('data-l') === l;
+      btns[j].className = on ? 'on' : '';
+      btns[j].setAttribute('aria-pressed', on ? 'true' : 'false');
     }
-    var fr = document.getElementById('demoFrame');
-    if (fr){
-      try{ localStorage.setItem('vfcs_ios_lang_v1', l); }catch(e){}
-      fr.src = './webui.html?lang=' + l;
+    try{ localStorage.setItem('vfcs_ios_lang_v1', l); }catch(e){}
+    if (reloadFrame){
+      var fr = document.getElementById('demoFrame');
+      if (fr) fr.src = './webui.html?lang=' + l;
     }
   }
+
+  // Restore saved preferences or URL ?lang=
+  (function init(){
+    var savedTheme = 'dark';
+    var savedLang = 'vi';
+    try{
+      var st = localStorage.getItem('vfcs_ios_theme_v1');
+      if (st === 'light' || st === 'dark') savedTheme = st;
+      var sl = localStorage.getItem('vfcs_ios_lang_v1');
+      if (sl && L[sl]) savedLang = sl;
+    }catch(e){}
+    try{
+      var q = new URLSearchParams(window.location.search).get('lang');
+      if (q && L[q]) savedLang = q;
+    }catch(e){}
+    applyTheme(savedTheme, false);
+    applyLang(savedLang, savedLang !== 'vi');
+  })();
 
   var lbtns = document.querySelectorAll('#topLang button');
   for (var i = 0; i < lbtns.length; i++){
-    lbtns[i].addEventListener('click', function(){ applyLang(this.getAttribute('data-l')); });
+    lbtns[i].addEventListener('click', function(){
+      applyLang(this.getAttribute('data-l'), true);
+    });
   }
 
   document.getElementById('btnTheme').addEventListener('click', function(){
-    var cur = document.documentElement.getAttribute('data-theme') || 'dark';
-    var nxt = (cur === 'dark') ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', nxt);
-    try{ localStorage.setItem('vfcs_ios_theme_v1', nxt); }catch(e){}
-    var fr = document.getElementById('demoFrame');
-    if (fr) fr.src = './webui.html?lang=' + curLang + '&t=' + Date.now();
+    applyTheme(curTheme === 'dark' ? 'light' : 'dark', true);
   });
+
+  function showCopied(btn){
+    btn.textContent = L[curLang].copied;
+    btn.classList.add('ok');
+    setTimeout(function(){
+      btn.textContent = L[curLang].copy;
+      btn.classList.remove('ok');
+    }, 1700);
+  }
 
   document.getElementById('btnCopy').addEventListener('click', function(){
     var b = this, txt = document.getElementById('cliCmd').textContent;
     if (navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(txt).then(function(){
-        b.textContent = L[curLang].copied;
-        setTimeout(function(){ b.textContent = L[curLang].copy; }, 1600);
+        showCopied(b);
+      }).catch(function(){
+        fallbackCopy(txt, b);
       });
+    } else {
+      fallbackCopy(txt, b);
     }
   });
+
+  function fallbackCopy(txt, btn){
+    try{
+      var ta = document.createElement('textarea');
+      ta.value = txt;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showCopied(btn);
+    }catch(e){}
+  }
 })();
 </script>
 </body>
