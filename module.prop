@@ -1,7 +1,7 @@
 id=v2352a_charge_boost
 name=Tăng tốc sạc iQOO Z9 Turbo (V2352A) [Turbo 80W · iOS 18 UI]
-version=4.3.6-z9turbo-80w
-versionCode=43600
+version=4.3.7-z9turbo-80w
+versionCode=43700
 author=huyzxr (Huy)
 updateJson=https://raw.githubusercontent.com/huyzxr/v2352a-charge-boost-vi/main/update.json
 description=Module tăng tốc sạc Turbo 80W tối ưu riêng cho iQOO Z9 Turbo (V2352A · Snapdragon 8s Gen 3) bởi huyzxr · Mở khóa ép xung 17500 mA · 3 mức nhiệt độ pin (43°C / 49.5°C / 51°C) · Preset 1 chạm Turbo 80W · Giao diện iOS 18 Liquid Glass 4 ngôn ngữ · Sạch 100% Play Integrity. GitHub: https://github.com/huyzxr/v2352a-charge-boost-vi
@@ -10,6 +10,10 @@ description=Module tăng tốc sạc Turbo 80W tối ưu riêng cho iQOO Z9 Turb
 · Tác giả: huyzxr (Huy)
 · GitHub: https://github.com/huyzxr/v2352a-charge-boost-vi
 · Trang Web & Xem trước UI: https://huyzxr.github.io/v2352a-charge-boost-vi/
+
+【v4.3.7-z9turbo-80w: Hào quang sạc sống động quanh điện thoại 3D + Avatar GitHub thời gian thực】
+· Tự động bật hào quang ánh sáng tối giản chuẩn iOS 18 (quầng sáng khuếch tán nhịp thở mềm mại) ôm quanh mô hình 3D iQOO Z9 Turbo ngay khi cắm sạc, đổi sắc nhẹ theo công suất (Xanh dương → Xanh lá → Ngọc lam Turbo 80W), tắt hẳn 0% GPU khi rút sạc.
+· Đồng bộ Avatar GitHub chính chủ của tác giả (huyzxr) theo thời gian thực trong thẻ Thông tin & Tác giả (tự làm mới mỗi 5 phút, tự fallback chữ H khi ngoại tuyến).
 
 【v4.3.6-z9turbo-80w: Mô hình 3D 360° trong suốt trực tiếp ngay Trang chủ (PlayCanvas WebGL)】
 · Đặt trực tiếp mô hình 3D iQOO Z9 Turbo (nền trong suốt, giữ nguyên phản chiếu kim loại/kính PBR) ngay cạnh tên máy trên Trang chủ — xem và kéo xoay 360° trực tiếp không cần bấm mở.

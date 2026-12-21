@@ -8,7 +8,7 @@
     <img src="https://img.shields.io/badge/Live%20Website-huyzxr.github.io-007AFF?style=for-the-badge&logo=apple&logoColor=white" alt="Live Website"/>
   </a>
   <a href="https://github.com/huyzxr/v2352a-charge-boost-vi/releases/latest">
-    <img src="https://img.shields.io/badge/Release-v4.3.6--z9turbo--80w-FF9500?style=for-the-badge&logo=github&logoColor=white" alt="Latest Release"/>
+    <img src="https://img.shields.io/badge/Release-v4.3.7--z9turbo--80w-FF9500?style=for-the-badge&logo=github&logoColor=white" alt="Latest Release"/>
   </a>
   <img src="https://img.shields.io/badge/Device-iQOO%20Z9%20Turbo%20(V2352A)-FFB800?style=for-the-badge" alt="iQOO Z9 Turbo"/>
   <img src="https://img.shields.io/badge/Play%20Integrity-Clean-30D158?style=for-the-badge&logo=googleplay&logoColor=white" alt="Play Integrity Clean"/>
@@ -24,7 +24,7 @@
 </p>
 
 <p>
-  <a href="https://github.com/huyzxr/v2352a-charge-boost-vi/releases/latest/download/v2352a_charge_boost_v4.3.6_z9turbo_80w.zip"><b>⬇️ Tải bản Turbo 80W v4.3.6 (.zip)</b></a>
+  <a href="https://github.com/huyzxr/v2352a-charge-boost-vi/releases/latest/download/v2352a_charge_boost_v4.3.7_z9turbo_80w.zip"><b>⬇️ Tải bản Turbo 80W v4.3.7 (.zip)</b></a>
   &nbsp;·&nbsp;
   <a href="https://huyzxr.github.io/v2352a-charge-boost-vi/"><b>🌐 Trang chủ &amp; Dùng thử iOS WebUI</b></a>
   &nbsp;·&nbsp;
@@ -35,10 +35,11 @@
 
 ---
 
-## ✨ Điểm nổi bật bản `v4.3.6-z9turbo-80w`
+## ✨ Điểm nổi bật bản `v4.3.7-z9turbo-80w`
 
 | Hạng mục | Chi tiết |
 |---|---|
+| **Hào quang sạc 3D & Avatar GitHub (`v4.3.7`)** | Hào quang ánh sáng tối giản chuẩn iOS 18 tự động bật bao quanh mô hình 3D iQOO Z9 Turbo ngay khi cắm sạc (đổi sắc theo công suất: Xanh dương → Xanh lá → Ngọc lam Turbo 80W, tắt `0% GPU` khi rút sạc) + **Avatar tác giả GitHub (`huyzxr`)** đồng bộ tự động theo thời gian thực. |
 | **Mô hình 3D 360° trực tiếp (`v4.3.6`)** | Hiển thị trực tiếp mô hình **iQOO Z9 Turbo 3D 360° nền trong suốt** ngay cạnh tên máy trên Trang chủ (PlayCanvas WebGL chính chủ Vivo, tự lưu đệm 30 ngày, zip nhẹ ~233 KB). Hỗ trợ kéo xoay 360°, đổi **3 màu zin** (Xanh / Trắng / Đen), lật mặt 180°, phóng to toàn màn hình kèm Live HUD sạc và tự ngắt `0% GPU` khi ẩn. |
 | **Nhận sạc tức thì & WebUI 1s (`v4.3.3`)** | Nhận cắm sạc trong **`0.5–2s`** (nhịp chờ thông minh `2s` bật màn / `5s` tắt màn + đánh thức `SIGUSR1` `<20ms` + thử lại `1s` khi bắt tay). WebUI đọc thẳng cảm biến kernel mỗi **`1 giây`** (`~20ms`), lên Công suất/V/A ngay cùng lúc với Dynamic Island. |
 | **Chế độ Turbo 80W (1 chạm)** | Nút **Kích hoạt Turbo 80W** ngay đầu tab **Sạc**: tự chuyển chế độ **Mạnh**, mở trần ép xung **`17500 mA`**, chuyển ngưỡng nhiệt pin sang **Turbo (`45.0–49.5°C`)** và đặt mức dừng **`95%`** (có thể quay về chuẩn DT `14100 mA` bất kỳ lúc nào). |
@@ -66,7 +67,7 @@
 
 ## 📦 Cài đặt & Cách kích hoạt sạc sát 80W
 
-1. Tải tệp **[`v2352a_charge_boost_v4.3.6_z9turbo_80w.zip`](https://github.com/huyzxr/v2352a-charge-boost-vi/releases/latest/download/v2352a_charge_boost_v4.3.6_z9turbo_80w.zip)** (hoặc bấm **Cập nhật** trực tiếp qua `updateJson`).
+1. Tải tệp **[`v2352a_charge_boost_v4.3.7_z9turbo_80w.zip`](https://github.com/huyzxr/v2352a-charge-boost-vi/releases/latest/download/v2352a_charge_boost_v4.3.7_z9turbo_80w.zip)** (hoặc bấm **Cập nhật** trực tiếp qua `updateJson`).
 2. Mở **KernelSU / SukiSU / APatch / Magisk** → **Module** → flash tệp `.zip`.
 3. **Khởi động lại máy** (bắt buộc).
 4. Mở **WebUI** → sang tab **Sạc** → bấm **Kích hoạt Turbo 80W** (1 chạm).

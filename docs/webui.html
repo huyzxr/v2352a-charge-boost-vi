@@ -772,12 +772,13 @@ html[data-theme="dark"] .bp-seg button.on{background:#3A3A3C}
   position:absolute;inset:0;width:100%;height:100%;
   background:transparent;
   border-radius:16px;
-  overflow:hidden;
+  overflow:visible;
 }
 .m3d-stage.fs{
   position:fixed;inset:0;z-index:9999;
   width:100vw;height:100vh;height:100dvh;
   border-radius:0;
+  overflow:hidden;
   background:rgba(16,18,24,.78);
   backdrop-filter:blur(28px) saturate(180%);
   -webkit-backdrop-filter:blur(28px) saturate(180%);
@@ -791,11 +792,145 @@ html[data-theme="light"] .m3d-stage.fs{
   }
 }
 .m3d-frame{
-  position:absolute;inset:0;width:100%;height:100%;border:0;display:block;
+  position:absolute;inset:0;z-index:2;
+  width:100%;height:100%;border:0;display:block;
+  border-radius:16px;
   color-scheme:light dark;
   background:transparent !important;
   background-color:transparent !important;
 }
+.m3d-stage.fs .m3d-frame{border-radius:0}
+
+/* ============================================================
+   Live Charging Aura (Hào quang sạc tối giản chuẩn iOS 18)
+   ============================================================ */
+.m3d-aura{
+  position:absolute;
+  inset:-12px -14px;
+  z-index:1;
+  pointer-events:none;
+  opacity:0;
+  transform:scale(.88);
+  transition:opacity .55s var(--ease), transform .65s var(--ease);
+}
+.m3d-stage.fs .m3d-aura{
+  inset:16% 14%;
+}
+.m3d-aura.on{
+  opacity:1;
+  transform:scale(1);
+}
+.m3d-aura-glow,
+.m3d-aura-ring{
+  position:absolute;inset:0;border-radius:50%;
+  animation-play-state:paused;
+}
+.m3d-aura.on .m3d-aura-glow,
+.m3d-aura.on .m3d-aura-ring{
+  animation-play-state:running;
+}
+
+/* Layer 1: Ánh sáng nền khuếch tán mềm mại ôm thân máy */
+.m3d-aura-glow{
+  inset:8% 6%;
+  filter:blur(22px);
+  background:radial-gradient(ellipse 48% 60% at 50% 50%,
+    rgba(48,209,88,.54) 0%,
+    rgba(48,209,88,.22) 48%,
+    transparent 88%);
+  animation:auraBreath 3.2s ease-in-out infinite;
+}
+.m3d-stage.fs .m3d-aura-glow{filter:blur(52px)}
+
+/* Layer 2: Quầng sáng viền mỏng chuyển động rất chậm, tự nhiên */
+.m3d-aura-ring{
+  inset:14% 16%;
+  filter:blur(14px);
+  opacity:.48;
+  background:conic-gradient(from 0deg,
+    rgba(48,209,88,.72),
+    rgba(110,235,165,.18),
+    rgba(48,209,88,.06),
+    rgba(110,235,165,.22),
+    rgba(48,209,88,.72));
+  animation:auraSpin 7.5s linear infinite;
+}
+.m3d-stage.fs .m3d-aura-ring{filter:blur(32px);opacity:.42}
+
+/* Đang nhận diện: Xanh dương băng iOS dịu nhẹ */
+.m3d-aura.lv-det .m3d-aura-glow{
+  background:radial-gradient(ellipse 48% 60% at 50% 50%,
+    rgba(10,132,255,.46) 0%,
+    rgba(90,200,250,.18) 50%,
+    transparent 88%);
+}
+.m3d-aura.lv-det .m3d-aura-ring{
+  background:conic-gradient(from 0deg,
+    rgba(10,132,255,.68),
+    rgba(90,200,250,.18),
+    rgba(10,132,255,.05),
+    rgba(90,200,250,.22),
+    rgba(10,132,255,.68));
+  animation-duration:8.5s;
+}
+
+/* Turbo 80W (>= 45W): Xanh lục bảo – Ngọc lam trong trẻo */
+.m3d-aura.lv-turbo .m3d-aura-glow{
+  background:radial-gradient(ellipse 50% 62% at 50% 50%,
+    rgba(48,209,88,.62) 0%,
+    rgba(0,229,190,.30) 44%,
+    transparent 88%);
+  animation-duration:2.6s;
+}
+.m3d-aura.lv-turbo .m3d-aura-ring{
+  opacity:.58;
+  background:conic-gradient(from 0deg,
+    rgba(0,235,195,.82),
+    rgba(48,209,88,.24),
+    rgba(0,235,195,.06),
+    rgba(48,209,88,.30),
+    rgba(0,235,195,.82));
+  animation-duration:5.5s;
+}
+
+/* Chế độ Sáng: dịu và trong trẻo hơn */
+html[data-theme="light"] .m3d-aura-glow{opacity:.68}
+html[data-theme="light"] .m3d-aura-ring{opacity:.36}
+@media (prefers-color-scheme: light){
+  html[data-theme="auto"] .m3d-aura-glow{opacity:.68}
+  html[data-theme="auto"] .m3d-aura-ring{opacity:.36}
+}
+
+/* Viền thẻ thiết bị ánh nhẹ tinh tế khi đang sạc */
+.mi-card.devinfo{transition:border-color .4s ease, box-shadow .4s ease}
+.mi-card.devinfo.is-chg{
+  border-color:rgba(48,209,88,.22);
+}
+.mi-card.devinfo.is-chg.lv-turbo{
+  border-color:rgba(0,229,190,.28);
+}
+
+@keyframes auraBreath{
+  0%,100%{transform:scale(.95);opacity:.62}
+  50%{transform:scale(1.05);opacity:.96}
+}
+@keyframes auraSpin{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
+}
+@media (prefers-reduced-motion: reduce){
+  .m3d-aura-glow,.m3d-aura-ring{animation:none !important}
+}
+
+/* Preview Mode Charging Simulator Button */
+.preview-sim-btn{
+  display:inline-flex;align-items:center;gap:5px;
+  margin-top:8px;padding:5px 11px;border-radius:var(--r-pill);
+  border:.5px solid rgba(10,132,255,.35);
+  background:var(--card);color:var(--blue);
+  font-family:var(--font);font-size:11.5px;font-weight:700;cursor:pointer;
+}
+.preview-sim-btn:active{transform:scale(.96)}
 
 /* Inline Transparent Mini Loader */
 .m3d-loader{
@@ -1610,12 +1745,20 @@ html[data-theme="dark"] .lang-seg button.on{background:#3A3A3C}
   padding-bottom:12px;border-bottom:.5px solid var(--sep);
 }
 .about-av{
-  width:40px;height:40px;border-radius:50%;flex:none;
+  width:42px;height:42px;border-radius:50%;flex:none;
+  position:relative;overflow:hidden;
   background:linear-gradient(135deg,#0A84FF,#5E5CE6);
   color:#fff;font-size:15px;font-weight:800;letter-spacing:-.3px;
   display:flex;align-items:center;justify-content:center;
   box-shadow:0 6px 16px -6px rgba(10,132,255,.55);
+  border:1.5px solid var(--edge);
 }
+.about-av-img{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;border-radius:50%;
+  opacity:0;transition:opacity .3s ease;
+}
+.about-av-img.loaded{opacity:1}
 .about-name{font-size:15px;font-weight:700;color:var(--t1);line-height:1.2}
 .about-role{font-size:12px;color:var(--t2);margin-top:2px}
 .about-links{
@@ -1724,10 +1867,14 @@ html[data-theme="dark"] .lang-seg button.on{background:#3A3A3C}
   </div>
 
   <!-- Device Identity Card with Live Inline Transparent 3D Model -->
-  <div class="mi-card devinfo">
+  <div class="mi-card devinfo" id="devCard">
     <div class="devinfo-hero3d">
       <div class="dev3d-slot" id="slot3d">
         <div class="m3d-stage" id="stage3d">
+          <div class="m3d-aura" id="m3dAura" aria-hidden="true">
+            <div class="m3d-aura-glow"></div>
+            <div class="m3d-aura-ring"></div>
+          </div>
           <iframe class="m3d-frame" id="frame3d" title="iQOO Z9 Turbo 360° 3D" allowtransparency="true" allow="accelerometer; gyroscope"></iframe>
 
           <div class="m3d-loader" id="m3dLoader">
@@ -2199,10 +2346,13 @@ html[data-theme="dark"] .lang-seg button.on{background:#3A3A3C}
   <div class="mi-sec"><span data-i18n="secAuthor">Thông tin &amp; Tác giả</span></div>
   <div class="about-card">
     <div class="about-top">
-      <div class="about-av">H</div>
+      <div class="about-av" id="aboutAv">
+        <span class="about-av-fb">H</span>
+        <img class="about-av-img" id="ghAuthorAv" alt="huyzxr" decoding="async" referrerpolicy="no-referrer">
+      </div>
       <div style="min-width:0;flex:1">
         <div class="about-name"><span data-i18n="authorLabel">Tác giả</span>: huyzxr (Huy)</div>
-        <div class="about-role" data-i18n="footerL2">iOS Multi-Lang Edition · v4.3.6-z9turbo-80w</div>
+        <div class="about-role" data-i18n="footerL2">iOS Multi-Lang Edition · v4.3.7-z9turbo-80w</div>
       </div>
     </div>
     <div class="about-links">
@@ -2276,7 +2426,7 @@ var LANG_KEY = 'vfcs_ios_lang_v1';
 (function merge3dI18n(){
   var extra = {
     vi: {
-      footerL2: 'iOS Multi-Lang Edition · v4.3.6-z9turbo-80w',
+      footerL2: 'iOS Multi-Lang Edition · v4.3.7-z9turbo-80w',
       m3dBtnTitle: 'Xem mô hình 3D 360°',
       m3dBtnSub: 'iQOO Z9 Turbo · Xoay tự do & đổi 3 màu',
       m3dSub: 'V2352A · Mô hình 3D chính hãng',
@@ -2298,7 +2448,7 @@ var LANG_KEY = 'vfcs_ios_lang_v1';
       m3dReset: 'Đặt lại'
     },
     en: {
-      footerL2: 'iOS Multi-Lang Edition · v4.3.6-z9turbo-80w',
+      footerL2: 'iOS Multi-Lang Edition · v4.3.7-z9turbo-80w',
       m3dBtnTitle: '360° 3D Model View',
       m3dBtnSub: 'iQOO Z9 Turbo · Interactive 3D & 3 colors',
       m3dSub: 'V2352A · Official 3D Model',
@@ -2320,7 +2470,7 @@ var LANG_KEY = 'vfcs_ios_lang_v1';
       m3dReset: 'Reset'
     },
     ru: {
-      footerL2: 'iOS Multi-Lang Edition · v4.3.6-z9turbo-80w',
+      footerL2: 'iOS Multi-Lang Edition · v4.3.7-z9turbo-80w',
       m3dBtnTitle: '3D-модель 360°',
       m3dBtnSub: 'iQOO Z9 Turbo · Вращение 360° и 3 цвета',
       m3dSub: 'V2352A · Официальная 3D-модель',
@@ -2342,7 +2492,7 @@ var LANG_KEY = 'vfcs_ios_lang_v1';
       m3dReset: 'Сброс'
     },
     zh: {
-      footerL2: 'iOS Multi-Lang Edition · v4.3.6-z9turbo-80w',
+      footerL2: 'iOS Multi-Lang Edition · v4.3.7-z9turbo-80w',
       m3dBtnTitle: '360° 3D 外观模型',
       m3dBtnSub: 'iQOO Z9 Turbo · 自由旋转与三色切换',
       m3dSub: 'V2352A · 官方 3D 模型',
@@ -5993,23 +6143,68 @@ var V3D = {
 function update3DHud(d){
   if (!d) return;
   var hud = $('m3dHud');
-  if (!hud) return;
+  var aura = $('m3dAura');
+  var devCard = $('devCard');
   var isChg = (d.online !== null && d.online !== undefined && Number(d.online) > 0);
   var pw = d.power;
+  var pwW = (pw !== null && pw !== undefined) ? (Number(pw) / 1000) : 0;
+  var isDetecting = isChg && (d._detecting || pw === null || pw === undefined || Number(pw) < 1500);
+
+  // Hào quang sạc xung quanh điện thoại 3D
+  if (aura){
+    if (!isChg){
+      aura.className = 'm3d-aura';
+    } else if (isDetecting){
+      aura.className = 'm3d-aura on lv-det';
+    } else if (pwW >= 45){
+      aura.className = 'm3d-aura on lv-turbo';
+    } else {
+      aura.className = 'm3d-aura on lv-chg';
+    }
+  }
+  if (devCard){
+    if (!isChg){
+      devCard.className = 'mi-card devinfo';
+    } else if (pwW >= 45 && !isDetecting){
+      devCard.className = 'mi-card devinfo is-chg lv-turbo';
+    } else {
+      devCard.className = 'mi-card devinfo is-chg';
+    }
+  }
+
+  if (!hud) return;
   if (!isChg){
     hud.classList.add('idle');
     setText('m3dHudPwr', _tr('stIdle'));
-  } else if (d._detecting || pw === null || pw === undefined || Number(pw) < 1500){
+  } else if (isDetecting){
     hud.classList.remove('idle');
     setText('m3dHudPwr', _tr('detectTag'));
   } else {
     hud.classList.remove('idle');
-    setText('m3dHudPwr', (Number(pw) / 1000).toFixed(1) + 'W');
+    setText('m3dHudPwr', pwW.toFixed(1) + 'W');
   }
   setText('m3dHudSoc', (d.soc === null || d.soc === undefined) ? '—%' : (d.soc + '%'));
   var tc = (d.tempBatt !== null && d.tempBatt !== undefined) ? (d.tempBatt / 10)
          : (d.temp !== null && d.temp !== undefined ? (d.temp / 10) : null);
   setText('m3dHudTmp', tc === null ? '—°C' : (tc.toFixed(1) + '°C'));
+}
+
+/* ============================================================
+   Live GitHub Author Avatar (huyzxr · tự đồng bộ thời gian thực)
+   ============================================================ */
+var GH_AVATAR_LAST = 0;
+function refreshGitHubAvatar(force){
+  var img = $('ghAuthorAv');
+  if (!img) return;
+  var now = Date.now();
+  // Tự làm mới mỗi 5 phút (hoặc ngay lần đầu / khi mở lại WebUI)
+  if (!force && GH_AVATAR_LAST && (now - GH_AVATAR_LAST) < 300000) return;
+  GH_AVATAR_LAST = now;
+  var bucket = Math.floor(now / 300000);
+  var url = 'https://github.com/huyzxr.png?size=160&_t=' + bucket;
+  img.onload = function(){ img.classList.add('loaded'); };
+  img.onerror = function(){ img.classList.remove('loaded'); };
+  if (img.src !== url) img.src = url;
 }
 
 function init3DViewer(){
@@ -6209,16 +6404,41 @@ function boot(){
   bind();
   applyI18n();
   init3DViewer();
+  refreshGitHubAvatar(true);
   initMiui();
   buildPlaceholderTable();
   if (BRIDGE !== 'ksu'){
     var eb = $('errbox');
+    var simStates = [
+      { label: '⚡ Turbo 80W (75.4W)', online: 1, power: 75400, _detecting: false },
+      { label: '⚡ Sạc nhanh (35.0W)', online: 1, power: 35000, _detecting: false },
+      { label: '🔵 Đang nhận diện…',   online: 1, power: 0,     _detecting: true  },
+      { label: '🔌 Rút sạc (Tắt hào quang)', online: 0, power: 0, _detecting: false }
+    ];
+    var simIdx = 0;
+    function applyPreviewSim(){
+      var demo = getPreviewDemoData();
+      var st = simStates[simIdx];
+      demo.online = st.online;
+      demo.power = st.power;
+      demo._detecting = st._detecting;
+      demo.intervening = st.online > 0 && !st._detecting;
+      applyData(demo);
+      var b = $('btnPreviewSim');
+      if (b) b.textContent = 'Thử hào quang: ' + st.label + ' ↻';
+    }
     if (eb){
       eb.className = 'errbox preview-mode';
       eb.style.display = 'block';
-      eb.textContent = _tr('previewBanner');
+      eb.innerHTML = '<div>' + _tr('previewBanner') + '</div>'
+        + '<button type="button" class="preview-sim-btn" id="btnPreviewSim"></button>';
+      var simBtn = $('btnPreviewSim');
+      if (simBtn) simBtn.addEventListener('click', function(){
+        simIdx = (simIdx + 1) % simStates.length;
+        applyPreviewSim();
+      });
     }
-    applyData(getPreviewDemoData());
+    applyPreviewSim();
     return;
   }
   paintBootSnap();
@@ -6237,6 +6457,7 @@ function boot(){
       tick();
       restartPoll(STATE.cost);
       if (V3D.resumeIfOpen) V3D.resumeIfOpen();
+      refreshGitHubAvatar(false);
     }
   });
 }

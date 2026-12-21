@@ -1,3 +1,11 @@
+## v4.3.7-z9turbo-80w (43700) — Hào quang sạc tối giản quanh điện thoại 3D + Avatar GitHub thời gian thực
+
+- **Hào quang sạc tối giản chuẩn iOS 18 bao quanh mô hình 3D iQOO Z9 Turbo**:
+  - Tự động kích hoạt ngay lập tức khi cắm sạc (cả trên Trang chủ lẫn chế độ phóng to toàn màn hình), sử dụng ánh sáng khuếch tán mềm mại nhịp thở + viền ánh sáng studio mỏng xoay chậm ôm sát thân máy.
+  - Đổi sắc tự nhiên theo mức công suất thực từ kernel: **Xanh dương băng** (`Đang nhận diện`) → **Xanh lá pin Apple** (`Sạc nhanh`) → **Xanh lục bảo – Ngọc lam** (`Turbo 80W ≥ 45W`), và tắt êm hoàn toàn (`0% GPU`) khi rút cáp.
+- **Avatar tác giả GitHub (`huyzxr`) theo thời gian thực**:
+  - Thẻ **Thông tin & Tác giả** tự động tải ảnh đại diện mới nhất từ GitHub (`github.com/huyzxr.png?size=160`) và làm mới định kỳ mỗi 5 phút / khi mở lại WebUI; tự fallback chữ `H` gradient mượt mà nếu thiết bị ngoại tuyến.
+
 ## v4.3.6-z9turbo-80w (43600) — Mô hình 3D 360° trong suốt trực tiếp ngay Trang chủ (PlayCanvas WebGL)
 
 - **Mô hình 3D 360° iQOO Z9 Turbo chính hãng trực tiếp ngay Trang chủ**:
