@@ -1,7 +1,7 @@
 id=v2352a_charge_boost
 name=Tăng tốc sạc iQOO Z9 Turbo (V2352A) [Turbo 80W · iOS 18 UI]
-version=4.3.5-z9turbo-80w
-versionCode=43500
+version=4.3.6-z9turbo-80w
+versionCode=43600
 author=huyzxr (Huy)
 updateJson=https://raw.githubusercontent.com/huyzxr/v2352a-charge-boost-vi/main/update.json
 description=Module tăng tốc sạc Turbo 80W tối ưu riêng cho iQOO Z9 Turbo (V2352A · Snapdragon 8s Gen 3) bởi huyzxr · Mở khóa ép xung 17500 mA · 3 mức nhiệt độ pin (43°C / 49.5°C / 51°C) · Preset 1 chạm Turbo 80W · Giao diện iOS 18 Liquid Glass 4 ngôn ngữ · Sạch 100% Play Integrity. GitHub: https://github.com/huyzxr/v2352a-charge-boost-vi
@@ -10,6 +10,11 @@ description=Module tăng tốc sạc Turbo 80W tối ưu riêng cho iQOO Z9 Turb
 · Tác giả: huyzxr (Huy)
 · GitHub: https://github.com/huyzxr/v2352a-charge-boost-vi
 · Trang Web & Xem trước UI: https://huyzxr.github.io/v2352a-charge-boost-vi/
+
+【v4.3.6-z9turbo-80w: Mô hình 3D 360° trong suốt trực tiếp ngay Trang chủ (PlayCanvas WebGL)】
+· Đặt trực tiếp mô hình 3D iQOO Z9 Turbo (nền trong suốt, giữ nguyên phản chiếu kim loại/kính PBR) ngay cạnh tên máy trên Trang chủ — xem và kéo xoay 360° trực tiếp không cần bấm mở.
+· Tích hợp 3 chấm đổi màu zin (Xanh Núi Rừng · Trắng Ánh Sao · Đen Huyền Bí), nút lật mặt 180° và nút phóng to toàn màn hình (dùng chung 1 phiên WebGL không tải lại) kèm Live HUD Công suất / % Pin / Nhiệt độ.
+· Tải trực tiếp từ CDN chính chủ Vivo (lưu đệm 30 ngày, giữ file zip siêu nhẹ ~233 KB); tự động tạm dừng WebGL (0% GPU) khi cuộn khỏi khung nhìn, chuyển tab hoặc ẩn WebUI; hỗ trợ đủ 4 ngôn ngữ (VI/EN/RU/ZH).
 
 【v4.3.5-z9turbo-80w: Dứt điểm lỗi nhảy lặp % pin & nhiệt độ (100%/34°C ↔ 55%/39.9°C)】
 · Chặn tuyệt đối dữ liệu đệm cũ (status.json từ nhiều giờ trước lúc rút sạc) ghi đè ngược lên số liệu thực mới hơn trong cả onStale() lẫn applyData().

@@ -1,3 +1,11 @@
+## v4.3.6-z9turbo-80w (43600) — Mô hình 3D 360° trong suốt trực tiếp ngay Trang chủ (PlayCanvas WebGL)
+
+- **Mô hình 3D 360° iQOO Z9 Turbo chính hãng trực tiếp ngay Trang chủ**:
+  - Đặt mô hình 3D thu gọn (`112 × 172px`) ngay bên cạnh tên máy **iQOO Z9 Turbo** trong thẻ thiết bị — tự động tải và xoay nhẹ ngay khi mở WebUI, chạm tay kéo xoay 360° trực tiếp không cần bấm mở.
+  - **Nền trong suốt 100% (`alpha: true` + đồng bộ `color-scheme: light dark`)**: ẩn lớp nền skybox (`LAYERID_SKYBOX`) nhưng giữ nguyên IBL cubemap nên máy vẫn giữ trọn phản chiếu kim loại/kính PBR và nổi mượt trên nền thẻ Liquid Glass ở cả chế độ **Sáng** lẫn **Tối**.
+  - **Điều khiển gọn ngay cạnh máy**: 3 chấm chuyển nhanh **3 màu zin** (**Xanh Núi Rừng · `山野青`**, **Trắng Ánh Sao · `星芒白`**, **Đen Huyền Bí · `曜夜黑`**), nút **Lật mặt 180°** và nút **Phóng to toàn màn hình** (dùng chung 1 phiên WebGL duy nhất không tải lại, hiển thị thêm Live HUD Công suất / `%` Pin / Nhiệt độ).
+- **Siêu nhẹ & tiết kiệm pin/GPU**: tải trực tiếp từ CDN chính chủ Vivo (tự lưu đệm 30 ngày, giữ file `.zip` module ~233 KB); tự động ngắt WebGL (`autoRender = false` → `0% GPU`) khi cuộn khỏi khung nhìn, chuyển tab hoặc ẩn WebUI; hỗ trợ đủ 4 ngôn ngữ (`VI` / `EN` / `RU` / `ZH`).
+
 ## v4.3.5-z9turbo-80w (43500) — Dứt điểm lỗi nhảy lặp % pin & nhiệt độ cũ/mới
 
 - **Chặn tuyệt đối vòng lặp `status.json` cũ ghi đè số liệu live (`100% / 34.0°C ↔ 55% / 39.9°C`)**:

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>iQOO Z9 Turbo · 3D 360°</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{color-scheme:light dark}
+html,body{
+  width:100%;height:100%;overflow:hidden;
+  color-scheme:light dark;
+  background:transparent !important;
+  background-color:transparent !important;
+  touch-action:none;
+  user-select:none;-webkit-user-select:none;
+}
+#application-canvas{
+  position:fixed !important;
+  inset:0 !important;
+  top:0 !important;
+  left:0 !important;
+  width:100% !important;
+  height:100% !important;
+  margin:0 !important;
+  display:block !important;
+  background:transparent !important;
+  opacity:1 !important;
+  visibility:visible !important;
+  touch-action:none !important;
+  outline:none !important;
+}
+/* Ẩn toàn bộ UI tiếng Trung gốc của Vivo */
+.vivo-3d-container-pl,
+.loading-parent,
+.unsupport-tip-wrap,
+.sell-point,
+.right-model,
+.sell-pop{
+  display:none !important;
+  opacity:0 !important;
+  visibility:hidden !important;
+  pointer-events:none !important;
+}
+</style>
+<script>
+try{
+  if (location.search.indexOf('source=vivoShop') === -1){
+    var sep = location.search ? '&' : '?';
+    history.replaceState(null, '', location.pathname + location.search + sep + 'source=vivoShop' + location.hash);
+  }
+}catch(e){}
+
+window.IMAGE_HOST = 'https://wwwstatic.vivo.com.cn/vivoportal/files/resource/resource360/1713767101969/';
+window.commonFunOf3D = { _initShare: function(){} };
+window.VivoPage = { sys: { share: { show: function(){}, info: function(){}, infoPc: function(){}, shareEvent: { removeAllListeners: function(){} } } } };
+
+(function(){
+  var params = new URLSearchParams(location.search);
+  var pendingColor = parseInt(params.get('color') || '0', 10);
+  if (isNaN(pendingColor) || pendingColor < 0 || pendingColor > 2) pendingColor = 0;
+  var compactMode = params.get('compact') !== '0';
+
+  var appRef = null;
+  var orbitRef = null;
+  var camRef = null;
+  var initView = null;
+  var autoSpin = compactMode; // Tự xoay nhẹ ở chế độ mini để nhìn rõ 3D, chạm vào tự dừng
+  var paused = false;
+  var isReady = false;
+  var errored = false;
+  var loadTimer = null;
+
+  function post(type, payload){
+    try{
+      var msg = Object.assign({ type: type }, payload || {});
+      window.parent.postMessage(msg, '*');
+    }catch(e){}
+  }
+
+  function reportError(reason){
+    if (errored) return;
+    errored = true;
+    if (loadTimer){ clearTimeout(loadTimer); loadTimer = null; }
+    post('v3d:error', { reason: String(reason || 'network') });
+  }
+
+  loadTimer = setTimeout(function(){
+    if (!isReady && !errored) reportError('timeout');
+  }, 45000);
+
+  function getCamAndOrbit(app){
+    if (camRef && orbitRef) return { cam: camRef, orb: orbitRef };
+    try{
+      var cams = app.root.findComponents('camera');
+      for (var i = 0; i < cams.length; i++){
+        camRef = cams[i];
+        var ent = cams[i].entity;
+        if (ent && ent.script && ent.script.orbitCamera){
+          orbitRef = ent.script.orbitCamera;
+          break;
+        }
+      }
+    }catch(e){}
+    return { cam: camRef, orb: orbitRef };
+  }
+
+  function applyTransparentBg(app){
+    try{
+      // Ẩn lớp vẽ nền skybox nhưng GIỮ NGUYÊN app.scene.skybox để giữ phản chiếu ánh sáng kim loại/kính PBR
+      var skyLayer = app.scene && app.scene.layers && app.scene.layers.getLayerById(pc.LAYERID_SKYBOX);
+      if (skyLayer) skyLayer.enabled = false;
+      var cams = app.root.findComponents('camera');
+      for (var i = 0; i < cams.length; i++){
+        cams[i].clearColor = new pc.Color(0, 0, 0, 0);
+        cams[i].clearColorBuffer = true;
+      }
+    }catch(e){}
+  }
+
+  function applyFraming(isCompact, immediate){
+    compactMode = !!isCompact;
+    if (!appRef || !isReady) return;
+    var co = getCamAndOrbit(appRef);
+    var orb = co.orb;
+    if (!orb) return;
+    try{
+      orb.distanceMin = isCompact ? 1.55 : 1.75;
+      orb.distanceMax = isCompact ? 3.2 : 3.6;
+      var targetDist = isCompact ? 2.35 : 2.65;
+      orb.distance = targetDist;
+      if (immediate && orb._removeInertia) orb._removeInertia();
+    }catch(e){}
+  }
+
+  function resizeSafely(){
+    if (!appRef) return;
+    try{
+      var w = Math.max(1, window.innerWidth);
+      var h = Math.max(1, window.innerHeight);
+      appRef.resizeCanvas(w, h);
+      var co = getCamAndOrbit(appRef);
+      if (co.orb && co.orb._checkAspectRatio) co.orb._checkAspectRatio();
+      if (paused) appRef.renderNextFrame = true;
+    }catch(e){}
+  }
+
+  function applyColor(idx, withSpin){
+    idx = Math.max(0, Math.min(2, Number(idx) || 0));
+    pendingColor = idx;
+    if (!appRef || !isReady) return;
+    try{
+      appRef.fire('color:change', idx);
+      if (withSpin) appRef.fire('phone:rotate');
+      if (paused) appRef.renderNextFrame = true;
+    }catch(e){}
+  }
+
+  function setAutoSpin(on){
+    autoSpin = !!on;
+    post('v3d:autoSpinState', { on: autoSpin });
+  }
+
+  function stopAutoSpinOnInteract(){
+    if (autoSpin) setAutoSpin(false);
+    post('v3d:interacted');
+  }
+
+  function setPaused(p){
+    paused = !!p;
+    if (!appRef) return;
+    try{
+      appRef.autoRender = !paused;
+      appRef.timeScale = paused ? 0 : 1;
+      if (!paused){
+        resizeSafely();
+        appRef.renderNextFrame = true;
+      }
+    }catch(e){}
+  }
+
+  function bindCanvasInteraction(){
+    var c = document.getElementById('application-canvas');
+    if (!c || c._v3dBound) return;
+    c._v3dBound = true;
+    c.addEventListener('touchstart', stopAutoSpinOnInteract, { passive: true });
+    c.addEventListener('pointerdown', stopAutoSpinOnInteract, { passive: true });
+    c.addEventListener('mousedown', stopAutoSpinOnInteract, { passive: true });
+  }
+
+  function attachApp(app){
+    if (!app || app._v3dAttached) return;
+    app._v3dAttached = true;
+    appRef = app;
+
+    app.on('preload:progress', function(value){
+      post('v3d:progress', { progress: Math.max(0.08, Math.min(0.99, Number(value) || 0)) });
+    });
+
+    app.on('start', function(){
+      if (loadTimer){ clearTimeout(loadTimer); loadTimer = null; }
+      isReady = true;
+      applyTransparentBg(app);
+      bindCanvasInteraction();
+
+      setTimeout(function(){
+        applyTransparentBg(app);
+        resizeSafely();
+        var co = getCamAndOrbit(app);
+        if (co.orb){
+          applyFraming(compactMode, true);
+          if (compactMode){
+            co.orb.yaw = -24;
+            co.orb.pitch = 6;
+            if (co.orb._removeInertia) co.orb._removeInertia();
+          }
+          initView = { yaw: 0, pitch: 4, distance: 2.65 };
+        }
+        if (pendingColor !== 0){
+          applyColor(pendingColor, false);
+        }
+        post('v3d:ready', { color: pendingColor, autoSpin: autoSpin });
+      }, 60);
+
+      app.on('update', function(dt){
+        if (paused || !autoSpin) return;
+        var co = getCamAndOrbit(app);
+        if (co.orb){
+          var spd = compactMode ? 22 : 26;
+          co.orb.yaw = co.orb.yaw - spd * Math.min(dt, 0.05);
+        }
+      });
+    });
+  }
+
+  function onStartScriptLoaded(){
+    if (typeof pc === 'undefined'){
+      reportError('playcanvas_missing');
+      return;
+    }
+    var existing = pc.Application && pc.Application.getApplication && pc.Application.getApplication();
+    if (existing){
+      attachApp(existing);
+    } else if (pc.script && pc.script.createLoadingScreen){
+      pc.script.createLoadingScreen(function(app){
+        if (app) attachApp(app);
+      });
+    }
+    window.addEventListener('error', function(ev){
+      if (!isReady && ev && ev.message && /webgl|context|network|fetch/i.test(ev.message)){
+        reportError(ev.message);
+      }
+    });
+  }
+
+  window.addEventListener('resize', function(){
+    resizeSafely();
+  });
+
+  window.addEventListener('message', function(ev){
+    var d = ev && ev.data;
+    if (!d || typeof d !== 'object' || !d.type) return;
+    if (d.type === 'v3d:setColor'){
+      applyColor(d.color, d.spin !== false);
+    } else if (d.type === 'v3d:setMode'){
+      applyFraming(!!d.compact, false);
+      setTimeout(function(){
+        resizeSafely();
+        applyFraming(!!d.compact, false);
+      }, 60);
+      setTimeout(resizeSafely, 280);
+    } else if (d.type === 'v3d:spin'){
+      if (appRef && isReady) appRef.fire('phone:rotate');
+    } else if (d.type === 'v3d:autoSpin'){
+      setAutoSpin(d.on);
+    } else if (d.type === 'v3d:flip'){
+      if (appRef && isReady){
+        setAutoSpin(false);
+        var co = getCamAndOrbit(appRef);
+        if (co.orb) co.orb.yaw = co.orb.yaw + 180;
+      }
+    } else if (d.type === 'v3d:reset'){
+      if (appRef && isReady){
+        setAutoSpin(false);
+        var co2 = getCamAndOrbit(appRef);
+        if (co2.orb){
+          co2.orb.yaw = compactMode ? -24 : 0;
+          co2.orb.pitch = compactMode ? 6 : 4;
+          co2.orb.distance = compactMode ? 2.35 : 2.65;
+        }
+      }
+    } else if (d.type === 'v3d:pause'){
+      setPaused(true);
+    } else if (d.type === 'v3d:resume'){
+      setPaused(false);
+      if (appRef && isReady){
+        setTimeout(resizeSafely, 50);
+      }
+    }
+  });
+
+  function loadScript(src, onload, onerror){
+    var s = document.createElement('script');
+    s.src = src;
+    s.crossOrigin = 'anonymous';
+    s.onload = onload;
+    s.onerror = onerror;
+    document.head.appendChild(s);
+  }
+
+  window.addEventListener('DOMContentLoaded', function(){
+    post('v3d:progress', { progress: 0.03 });
+    loadScript(window.IMAGE_HOST + 'playcanvas-stable.min.js', function(){
+      post('v3d:progress', { progress: 0.08 });
+      loadScript(window.IMAGE_HOST + '__settings__.js', function(){
+        // Bật alpha: true để nền WebGL trong suốt hoàn toàn!
+        window.CONTEXT_OPTIONS = window.CONTEXT_OPTIONS || {};
+        window.CONTEXT_OPTIONS.alpha = true;
+        window.CONTEXT_OPTIONS.transparentCanvas = true;
+        window.CONTEXT_OPTIONS.antialias = true;
+        window.CONTEXT_OPTIONS.powerPreference = 'high-performance';
+        loadScript(window.IMAGE_HOST + '__start__.js', function(){
+          onStartScriptLoaded();
+        }, function(){ reportError('start_load_failed'); });
+      }, function(){ reportError('settings_load_failed'); });
+    }, function(){ reportError('engine_load_failed'); });
+  });
+})();
+</script>
+</head>
+<body></body>
+</html>
