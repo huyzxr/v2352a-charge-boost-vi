@@ -306,13 +306,13 @@ cur_active() {
 	echo "$a"
 }
 
-# 档位号 -> 显示名
+# Profile ID -> Display name
 profile_label() {
 	case "$1" in
-		1) echo "Chế độ Mạnh" ;;
-		2) echo "Chế độ Êm dịu" ;;
-		3) echo "Chế độ Nguyên bản" ;;
-		*) echo "Không rõ" ;;
+		1) echo "Aggressive Mode" ;;
+		2) echo "Balanced Mode" ;;
+		3) echo "Stock Mode" ;;
+		*) echo "Unknown" ;;
 	esac
 }
 
@@ -321,7 +321,7 @@ daemon_running() {
 }
 
 # ============================================================
-#  Vẽ menu chọn chế độ
+#  Draw profile selection menu
 # ============================================================
 draw_menu() {
 	local cur=$1 active name mark
@@ -330,20 +330,20 @@ draw_menu() {
 
 	echo ""
 	echo "========================================"
-	echo "  Tăng tốc sạc iQOO Z9 Turbo (V2352A)"
-	echo "  Tác giả: huyzxr (Huy)"
+	echo "  iQOO Z9 Turbo (V2352A) Charge Boost"
+	echo "  Author: huyzxr (Huy)"
 	echo "  GitHub: https://github.com/huyzxr/v2352a-charge-boost-vi"
 	echo "========================================"
 	echo ""
-	echo "  Phím Tăng / Giảm âm lượng    Chọn chế độ"
-	echo "  Nhấn CÙNG LÚC Tăng + Giảm    Xác nhận"
+	echo "  Volume Up / Down             Select mode"
+	echo "  Press BOTH Vol Up + Down     Confirm"
 	echo ""
 	echo "----------------------------------------"
 	local n
 	for n in 1 2 3; do
 		name=$(profile_label "$n")
 		mark=""
-		[ "$n" = "$active" ] && mark="  <- Hiện tại"
+		[ "$n" = "$active" ] && mark="  <- Active"
 		if [ "$n" = "$cur" ]; then
 			printf " ==>  %d. %s%s\n" "$n" "$name" "$mark"
 		else
@@ -352,9 +352,9 @@ draw_menu() {
 	done
 	echo "----------------------------------------"
 	if daemon_running; then
-		echo "  Dịch vụ tăng tốc: Đang chạy"
+		echo "  Boost Daemon: Running"
 	else
-		echo "  Dịch vụ tăng tốc: Đã dừng"
+		echo "  Boost Daemon: Stopped"
 	fi
 	echo "========================================"
 	echo ""
@@ -393,43 +393,43 @@ apply_profile() {
 	return 0
 }
 
-# 应用后的结果描述
+# Summary after applying profile
 after_apply() {
 	local a=$1
 	case "$a" in
-		1) echo "Đã chuyển sang: Chế độ Mạnh (mặc định)" ;;
-		2) echo "Đã chuyển sang: Chế độ Êm dịu" ;;
-		3) echo "Đã chuyển sang: Chế độ Nguyên bản" ;;
+		1) echo "Switched to: Aggressive Mode (default)" ;;
+		2) echo "Switched to: Balanced Mode" ;;
+		3) echo "Switched to: Stock Mode" ;;
 	esac
 	if daemon_running; then
-		echo "  Dịch vụ tăng tốc: Đang chạy"
+		echo "  Boost Daemon: Running"
 	else
-		echo "  Dịch vụ tăng tốc: Đã dừng"
+		echo "  Boost Daemon: Stopped"
 	fi
 	echo ""
-	echo "  Hãy sạc ở nơi thoáng mát, tránh vừa sạc vừa chơi game nặng,"
-	echo "  khi máy nóng hệ thống sẽ can thiệp giảm tốc sớm hơn."
+	echo "  Charge in a well-ventilated area and avoid heavy gaming while fast charging;"
+	echo "  excessive heat causes the system to throttle earlier."
 	echo ""
-	echo "  Bấm nút Chạy (Action) lần nữa để đổi lại chế độ bất cứ lúc nào."
-	echo "  Nếu gặp bất thường, hãy gỡ module, khởi động lại rồi cài đặt lại."
+	echo "  Tap Action again anytime to switch modes."
+	echo "  If you encounter issues, uninstall the module, reboot, and reinstall."
 }
 
 # ============================================================
-#  Phương án dự phòng
+#  Fallback when volume keys cannot be read
 # ============================================================
 fallback_exit() {
 	echo ""
 	echo "========================================"
-	echo "  Không thể đọc phím âm lượng"
+	echo "  Unable to Read Volume Keys"
 	echo "========================================"
 	echo ""
-	echo "  Môi trường máy này không hỗ trợ thao tác phím âm lượng,"
-	echo "  chưa có cài đặt nào bị thay đổi."
+	echo "  This environment does not support volume-key input;"
+	echo "  no settings were changed."
 	echo ""
-	echo "  Chế độ hiện tại: $(profile_label "$(cur_active)")"
+	echo "  Current mode: $(profile_label "$(cur_active)")"
 	echo ""
-	echo "  Hãy thử gỡ module, khởi động lại rồi cài lại."
-	echo "  Nếu vẫn lỗi, hãy dùng WebUI hoặc xuất debugdump để kiểm tra."
+	echo "  Please use the WebUI to configure the module, or export"
+	echo "  a diagnostic bundle (debugdump) if issues persist."
 	echo ""
 	echo "========================================"
 	echo ""
@@ -438,21 +438,21 @@ fallback_exit() {
 }
 
 # ============================================================
-#  Luồng chính
+#  Main Flow
 # ============================================================
 main() {
 	case "$1" in
 		logs|logdump|dump)
 			echo ""
 			echo "========================================"
-			echo "  Tăng tốc sạc iQOO Z9 Turbo · Xuất nhật ký gỡ lỗi"
+			echo "  iQOO Z9 Turbo Charge Boost · Diagnostic Export"
 			echo "========================================"
 			echo ""
 			DUMP_SH="$MODDIR/logdump.sh"
 			[ -f "$DUMP_SH" ] || DUMP_SH="/data/adb/modules/v2352a_charge_boost/logdump.sh"
 			if [ ! -f "$DUMP_SH" ]; then
-				echo "!! Không tìm thấy logdump.sh"
-				echo "   Vị trí dự kiến: $DUMP_SH"
+				echo "!! logdump.sh not found"
+				echo "   Expected path: $DUMP_SH"
 				echo ""
 				sleep 8
 				exit 1
@@ -461,26 +461,26 @@ main() {
 			RC=$?
 			echo ""
 			if [ "$RC" = "0" ]; then
-				echo "  Gợi ý: Gói nhật ký đã được lưu trong /sdcard/Download,"
-				echo "  tên tệp có dạng v2352a_dbg_Ngay_Gio.tar.gz"
+				echo "  Tip: Diagnostic bundle saved in /sdcard/Download,"
+				echo "  filename format: v2352a_dbg_Date_Time.tar.gz"
 			fi
 			echo ""
-			echo "  Nhấn phím âm lượng để thoát…"
+			echo "  Press any volume key to exit…"
 			sleep 10
 			exit 0
 			;;
 	esac
 
-	# Giữ sáng màn hình trong lúc mở menu (tự khôi phục khi thoát)
+	# Keep screen awake while menu is open (automatically restored on exit)
 	screen_keepon
 
-	# Cố gắng đánh thức màn hình
+	# Attempt to wake screen
 	command -v input >/dev/null 2>&1 && input keyevent 224 2>/dev/null
 
-	# Không có node nghĩa là module chưa được nạp đúng cách
+	# Missing control node means module is not properly loaded
 	if [ ! -e "$NODE" ]; then
 		echo ""
-		echo "!! Dịch vụ tăng tốc chưa sẵn sàng, hãy chắc chắn module đã cài đúng và máy đã khởi động lại."
+		echo "!! Charge Boost service is not ready. Ensure the module is installed and reboot your device."
 		echo ""
 		sleep 8
 		exit 1
@@ -492,8 +492,8 @@ main() {
 
 	now_ms >/dev/null 2>&1
 	if [ "$MS_OK" != "1" ]; then
-		echo "  Gợi ý: Lệnh date trên máy không hỗ trợ mili-giây, đã tắt nhận diện tổ hợp phím"
-		echo "  (Hãy bấm thật đồng thời Tăng + Giảm âm lượng, hoặc dùng WebUI để đổi chế độ)"
+		echo "  Note: date command lacks millisecond precision; combo detection disabled"
+		echo "  (Press Vol Up + Down simultaneously, or use WebUI to change modes)"
 		echo ""
 	fi
 
@@ -507,12 +507,12 @@ main() {
 
 		case "$key" in
 			"")
-				echo "  Đã hủy do quá thời gian chờ, không thay đổi cài đặt"
+				echo "  Timed out with no input; no settings changed"
 				echo ""
 				break
 				;;
 			confirm)
-				echo "  Đang xác nhận..."
+				echo "  Applying selection..."
 				echo ""
 				apply_profile "$cur"
 				after_apply "$cur"
@@ -522,14 +522,14 @@ main() {
 				if [ "$cur" -gt 1 ]; then
 					cur=$((cur - 1))
 				else
-					echo "  Đang ở mục trên cùng rồi"
+					echo "  Already at the top item"
 				fi
 				;;
 			down)
 				if [ "$cur" -lt 3 ]; then
 					cur=$((cur + 1))
 				else
-					echo "  Đang ở mục dưới cùng rồi"
+					echo "  Already at the bottom item"
 				fi
 				;;
 		esac

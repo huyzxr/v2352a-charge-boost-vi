@@ -1,55 +1,58 @@
 id=v2352a_charge_boost
-name=Tăng tốc sạc iQOO Z9 Turbo (V2352A) [Turbo 80W · iOS 18 UI]
-version=4.3.7-z9turbo-80w
-versionCode=43700
+name=iQOO Z9 Turbo (V2352A) Charge Boost [Turbo 80W · iOS 18 UI]
+version=4.3.8-z9turbo-80w
+versionCode=43800
 author=huyzxr (Huy)
 updateJson=https://raw.githubusercontent.com/huyzxr/v2352a-charge-boost-vi/main/update.json
-description=Module tăng tốc sạc Turbo 80W tối ưu riêng cho iQOO Z9 Turbo (V2352A · Snapdragon 8s Gen 3) bởi huyzxr · Mở khóa ép xung 17500 mA · 3 mức nhiệt độ pin (43°C / 49.5°C / 51°C) · Preset 1 chạm Turbo 80W · Giao diện iOS 18 Liquid Glass 4 ngôn ngữ · Sạch 100% Play Integrity. GitHub: https://github.com/huyzxr/v2352a-charge-boost-vi
+description=Dedicated Turbo 80W fast-charge boost module for iQOO Z9 Turbo (V2352A · Snapdragon 8s Gen 3) by huyzxr · 17500 mA OC unlock · 3 battery thermal profiles (43°C / 49.5°C / 51°C) · 1-tap Turbo 80W preset · iOS 18 Liquid Glass 4-language WebUI · 100% Play Integrity Clean. GitHub: https://github.com/huyzxr/v2352a-charge-boost-vi
 
-【Tác giả & Liên kết】
-· Tác giả: huyzxr (Huy)
+[Author & Links]
+· Author: huyzxr (Huy)
 · GitHub: https://github.com/huyzxr/v2352a-charge-boost-vi
-· Trang Web & Xem trước UI: https://huyzxr.github.io/v2352a-charge-boost-vi/
+· Website & Live WebUI Preview: https://huyzxr.github.io/v2352a-charge-boost-vi/
 
-【v4.3.7-z9turbo-80w: Hào quang sạc sống động quanh điện thoại 3D + Avatar GitHub thời gian thực】
-· Tự động bật hào quang ánh sáng tối giản chuẩn iOS 18 (quầng sáng khuếch tán nhịp thở mềm mại) ôm quanh mô hình 3D iQOO Z9 Turbo ngay khi cắm sạc, đổi sắc nhẹ theo công suất (Xanh dương → Xanh lá → Ngọc lam Turbo 80W), tắt hẳn 0% GPU khi rút sạc.
-· Đồng bộ Avatar GitHub chính chủ của tác giả (huyzxr) theo thời gian thực trong thẻ Thông tin & Tác giả (tự làm mới mỗi 5 phút, tự fallback chữ H khi ngoại tuyến).
+[v4.3.8-z9turbo-80w: English Default Across GitHub, Module Metadata & WebUI]
+· Switched default language to English for module metadata (module.prop, action.sh, logdump.sh), GitHub README/changelog, GitHub Pages landing site, and iOS 18 Liquid Glass WebUI (all 4 languages EN / VI / RU / ZH remain instantly switchable).
+· Upgraded WebUI language storage key (vfcs_ios_lang_v2) so returning visitors get the new English default cleanly unless they explicitly pick another language.
+· Localized the WebUI browser preview aura simulator and completed English translations for all remaining backend status/health/error messages.
 
-【v4.3.6-z9turbo-80w: Mô hình 3D 360° trong suốt trực tiếp ngay Trang chủ (PlayCanvas WebGL)】
-· Đặt trực tiếp mô hình 3D iQOO Z9 Turbo (nền trong suốt, giữ nguyên phản chiếu kim loại/kính PBR) ngay cạnh tên máy trên Trang chủ — xem và kéo xoay 360° trực tiếp không cần bấm mở.
-· Tích hợp 3 chấm đổi màu zin (Xanh Núi Rừng · Trắng Ánh Sao · Đen Huyền Bí), nút lật mặt 180° và nút phóng to toàn màn hình (dùng chung 1 phiên WebGL không tải lại) kèm Live HUD Công suất / % Pin / Nhiệt độ.
-· Tải trực tiếp từ CDN chính chủ Vivo (lưu đệm 30 ngày, giữ file zip siêu nhẹ ~233 KB); tự động tạm dừng WebGL (0% GPU) khi cuộn khỏi khung nhìn, chuyển tab hoặc ẩn WebUI; hỗ trợ đủ 4 ngôn ngữ (VI/EN/RU/ZH).
+[v4.3.7-z9turbo-80w: Minimalist 3D Charging Aura + Live GitHub Author Avatar]
+· Automatically activates a minimalist iOS 18 breathing ambient aura around the 3D iQOO Z9 Turbo model while charging, smoothly shifting color by live kernel wattage (Ice Blue → Apple Green → Emerald-Teal Turbo 80W) and shutting off completely (0% GPU) when unplugged.
+· Live-syncs the author's GitHub avatar (huyzxr) inside the About & Author card (auto-refreshes every 5 minutes with graceful offline fallback).
 
-【v4.3.5-z9turbo-80w: Dứt điểm lỗi nhảy lặp % pin & nhiệt độ (100%/34°C ↔ 55%/39.9°C)】
-· Chặn tuyệt đối dữ liệu đệm cũ (status.json từ nhiều giờ trước lúc rút sạc) ghi đè ngược lên số liệu thực mới hơn trong cả onStale() lẫn applyData().
-· Tự động ghi tươi lại status.json mỗi khi gọi getjson để bộ nhớ đệm không bao giờ bị kẹt ở số liệu cũ hàng giờ liền.
-· Tối ưu LIVE_SYSFS_CMD thuần shell builtin 0-fork, 0-stderr (không lỗi khi thiếu node phụ), làm mới nền tiết lưu 60s khi rút sạc mà vẫn phủ ngay số liệu kernel sống ~20ms, và loại bỏ giá trị nhiệt độ 0 giả.
+[v4.3.6-z9turbo-80w: Inline Transparent 360° 3D Model Viewer on Home (PlayCanvas WebGL)]
+· Embeds a compact transparent-background 3D iQOO Z9 Turbo model right next to the device title on Home — drag to orbit 360° directly with preserved metallic/glass PBR reflections.
+· Includes 3 official colorways (Mountain Green · Starburst White · Midnight Black), 180° flip toggle, and shared-session fullscreen view with live charging HUD (Wattage / SOC / Temp).
+· Streams from official Vivo CDN (30-day cache, lightweight ~240 KB zip) and automatically pauses WebGL (0% GPU) when scrolled away, switching tabs, or backgrounded.
 
-【v4.3.4-z9turbo-80w: Chống nhấp nháy "Chưa cắm sạc" & Trạng thái "Đang nhận diện" mượt chuẩn iOS】
-· Chống nhấp nháy hoàn toàn khi vừa cắm sạc / FlashCharge bắt tay chuyển áp (5V -> 9V/11V): lọc độ trễ rút cáp (3 nhịp trong 10s đầu bắt tay, 2 nhịp khi sạc ổn định) + xác nhận lại sau 1s trong daemon để không nhả sạc giả hay nháy về "Chưa cắm sạc".
-· Hiển thị trạng thái "Đang nhận diện" (Đang bắt tay dòng sạc…) với hiệu ứng thở mượt chuẩn iOS thay vì nhấp nháy "— W" / "0.0W" / "Chưa cắm sạc", đồng thời giữ mượt công suất gần nhất trong 4s nếu cảm biến thoáng nháy 1 nhịp.
-· Sửa LIVE_SYSFS_CMD đọc cms_class/fastchg_current_now (thay cho cms_class/ibus không tồn tại trên V2352A), không bao giờ tính nhầm dòng xả (-0.48A) thành công suất sạc.
+[v4.3.5-z9turbo-80w: Fixed Stale % / Temp Ping-Pong (100%/34°C ↔ 55%/39.9°C)]
+· Added monotonic timestamp (ts) guard in both onStale() and applyData() so stale cached status.json data can never overwrite newer live telemetry.
+· Atomically refreshes status.json on every vfcs_boost getjson call so cache never goes stale for hours.
+· Optimized LIVE_SYSFS_CMD with pure 0-fork, 0-stderr shell builtins and filtered bogus 0°C sensor readings.
 
-【v4.3.3-z9turbo-80w: Nhận sạc siêu nhanh (<1–2s) & Hiện thông số WebUI tức thì (~20ms)】
-· Nhận dạng cắm sạc nhanh gấp 10 lần: rút ngắn nhịp chờ khi màn hình bật từ 20s -> 2s (tắt màn 5s), thêm đánh thức tức thì qua SIGUSR1 (<20ms) từ WebUI, bắt sớm usb/present + VBUS >= 3.5V, và vá lỗi ngủ lại 20s khi vừa cắm cáp (rc=4/rc=8 giờ thử lại mỗi 1s).
-· Ghi status.json ngay lập tức ở thời điểm cắm/rút sạc hoặc đổi mức dòng/nhiệt (bỏ độ trễ chờ đủ 5 vòng = 10s như cũ), đồng thời cache đường dẫn thermal_zone bo mạch (.tzcache) & bỏ toàn bộ cat fork trong read_input_power/read_ibat/protocol_ready.
-· WebUI đọc trực tiếp cảm biến kernel theo thời gian thực (~20ms, làm mới mỗi 1 giây khi mở trang, tự dừng 0% CPU khi ẩn), hiển thị ngay Công suất / Điện áp / Dòng điện / Nhiệt độ cùng lúc với Dynamic Island mà không còn đứng ở "Chưa cắm sạc".
+[v4.3.4-z9turbo-80w: Zero-Flicker Charger Debounce & Smooth "Detecting" State]
+· Eliminated "Charger Unplugged" flickering during FlashCharge 5V → 9V/11V handshakes using multi-tick WebUI debounce (3 ticks in first 10s, 2 ticks steady) plus 1s daemon unplug confirmation.
+· Added smooth iOS-style breathing "Detecting" state during handshake and 4s last-valid-wattage hold across transient 1-tick sensor dips.
+· Fixed LIVE_SYSFS_CMD to read cms_class/fastchg_current_now on V2352A, avoiding negative discharge current miscalculation.
 
-【v4.3.2-z9turbo-80w: Dứt điểm dao động răng cưa 6W ↔ 60W (Vá read_online_fast + Tối ưu nhiệt tránh mốc NTC 46.8°C)】
-· Vá triệt để lỗi kinh điển read_online_fast(): kiểm tra usb/online & wireless/online (0 fork) TRƯỚC battery/status. Tránh việc vivo DCHG_NTC_EVENT nháy "Not charging" 1 giây khiến daemon tưởng rút cáp -> hủy DCHG_FCC và ngủ sâu 20s làm công suất lên xuống răng cưa 6W <-> 60W liên tục!
-· Hiệu chỉnh đường cong nhiệt pin Turbo 80W (44.5 / 45.0 / 46.2 / 48.5°C · CAP_A=10500 mA · CAP_B=8500 mA · hồi 10s) để giữ nhiệt độ êm ngay dưới vách cứng NTC 46.8°C của vivo, cho công suất ổn định đều đặn 45–60W liên tục thay vì lao vào 46.8°C rồi rớt về 6W.
+[v4.3.3-z9turbo-80w: Instant Charger Detection (<1–2s) & 1s Live Kernel WebUI (~20ms)]
+· 10x faster plug-in detection: adaptive idle polling (2s screen-on / 5s screen-off), instant SIGUSR1 wakeup (<20ms) from WebUI, early usb/present + VBUS >= 3.5V detection, and 1s retry during handshake (rc=4/rc=8).
+· Immediate status.json flush on plug/unplug or current/thermal transitions, cached board thermal_zone path (.tzcache), and 0-fork sysfs reads.
+· Direct kernel telemetry polling every 1 second in WebUI (~20ms, 0% CPU when hidden) matching Dynamic Island timing.
 
-【v4.3.1-z9turbo-80w: Vá 2 lỗi tụt/giật công suất thật trên V2352A + Tùy chọn giữ sạc nhanh khi gọi thoại】
-· Vá lỗi protocol_ready() đọc nhầm debug_chg_protocol_support=0x0 trước chg_protocol_support=0x3f -> chấm dứt lỗi nhả DCHG_FCC oan (rc=8) khi điện áp USB dao động thoáng dưới 5V.
-· Vá lỗi do_once() báo nhầm rc=4 "Không sạc" khi Charge Pump chuyển pha dù đang sạc 32W+ -> giữ công suất ổn định không bị giật rớt về 6W.
-· Bổ sung tùy chọn "Giữ sạc nhanh khi gọi thoại" (CALL_BYPASS) trong tab Sạc + cảnh báo trực tiếp trên Trang chủ khi calling_state=1 làm OriginOS ngắt 80W xuống 12–16W (giữ nguyên 100% bảo vệ quá áp/nhiệt/PMIC phần cứng).
+[v4.3.2-z9turbo-80w: Eliminated 6W ↔ 60W Sawtooth Oscillation]
+· Fixed read_online_fast() to check usb/online & wireless/online (0-fork) before battery/status, preventing brief vivo DCHG_NTC_EVENT "Not charging" blips from resetting DCHG_FCC and sleeping 20s.
+· Tuned Turbo 80W battery thermal curve (44.5 / 45.0 / 46.2 / 48.5°C · CAP_A=10500 mA · CAP_B=8500 mA · 10s recovery) just below vivo's 46.8°C NTC cliff for steady 45–60W sustained output.
 
-【v4.3-z9turbo-80w: Mở khóa Turbo 80W (17500 mA OC) + 3 Cấu hình Nhiệt độ Pin】
-· Giải quyết triệt để tình trạng bóp dòng sớm ở 41–42°C của bản gốc: bổ sung 3 cấu hình nhiệt độ pin tùy chọn ngay trên WebUI — An toàn (40.5–43.0°C), Turbo 80W (45.0–49.5°C, mặc định mới) và Sò lạnh (47.5–51.0°C).
-· Mở lại công tắc Ép xung trần dòng (CAL_OC) ngay trên WebUI và nâng trần từ 14100/15600 mA lên 17500 mA để kéo công suất đầu vào sát 75–80W khi pin thấp (<50%) với củ & cáp FlashCharge 80W zin.
-· Thêm nút 1 chạm "Kích hoạt Turbo 80W" trong tab Sạc (tự bật Mạnh + 17500 mA OC + nhiệt pin 45–49.5°C + dừng 95%).
-· Vá lỗi set_cal() kiểm tra trần trước khi nạp CAL_OC từ profile, giúp lưu dòng phân đoạn 15600–17500 mA không bị từ chối.
-· Giữ 100% Play Integrity Clean (0 mount /system + unshare -m cô lập debugfs) & giao diện iOS 18 Liquid Glass 4 ngôn ngữ (VI/EN/RU/ZH).
+[v4.3.1-z9turbo-80w: Fixed V2352A Protocol Drop & Added Call Fast-Charge Bypass]
+· Fixed protocol_ready() priority to read chg_protocol_support (0x3f) before debug_chg_protocol_support (0x0), preventing false rc=8 releases.
+· Cross-checked input wattage >= 3W and fastchg_current_now >= 300 mA before returning rc=4 during Charge Pump phase transitions.
+· Added optional "Keep Fast Charge During Calls" (CALL_BYPASS) toggle and live calling_state=1 Home warning while preserving all hardware protections.
 
-【Chẩn đoán】
+[v4.3-z9turbo-80w: Turbo 80W Unlock (17500 mA OC) + 3 Battery Thermal Profiles]
+· Solved early 41–42°C stock throttling with 3 selectable battery thermal profiles in WebUI: Safe (40.5–43.0°C), Turbo 80W (44.5–48.5°C, default), and Cooler (47.5–51.0°C).
+· Unlocked Current Overclock (CAL_OC) up to 17500 mA and added a 1-tap Turbo 80W preset card on the Charge tab.
+· Preserved 100% Play Integrity Clean design (zero /system mount + unshare -m private debugfs isolation) and iOS 18 Liquid Glass 4-language UI.
+
+[Diagnostics]
 sh /data/adb/modules/v2352a_charge_boost/core/bin/vfcs_boost {status|getjson|turbo80|setoc|table|votdiag|debugdump|health}

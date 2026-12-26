@@ -61,73 +61,73 @@ mkdir -p "$WORK" 2>/dev/null || exit 1
 say() { echo "$*"; }
 
 # ------------------------------------------------------------------
-# 0. 说明
+# 0. README
 # ------------------------------------------------------------------
 {
-	echo "Tăng tốc sạc vivo V2352A · Gói nhật ký gỡ lỗi"
-	echo "Thời gian tạo: $(date '+%Y-%m-%d %H:%M:%S')"
-	echo "Thư mục module: $MODDIR"
+	echo "iQOO Z9 Turbo (V2352A) Charge Boost · Diagnostic Log Bundle"
+	echo "Created at: $(date '+%Y-%m-%d %H:%M:%S')"
+	echo "Module dir: $MODDIR"
 	echo ""
-	echo "Danh sách nội dung:"
-	echo "  00_README.txt          Tệp hướng dẫn này"
+	echo "Contents:"
+	echo "  00_README.txt          This overview file"
 	echo "  01_module_prop.txt     module.prop"
-	echo "  02_debugdump.txt       Bản chụp đầy đủ vfcs_boost debugdump"
-	echo "  03_daemon.log          Nhật ký tiến trình nền (gồm bản xoay vòng .1)"
-	echo "  04_config.txt          Cấu hình hiện tại + toàn bộ tệp trạng thái runtime"
-	echo "  05_votable.txt         Toàn bộ mục tiêu tầng phán quyết + status đầy đủ"
-	echo "  06_dt_tables.txt       Giải mã byte thô bảng DT"
-	echo "  07_sysfs_snapshot.txt  Giá trị hiện tại các node sysfs quan trọng"
-	echo "  08_dmesg.txt           Các dòng liên quan trong dmesg"
-	echo "  09_getprop.txt         Các thuộc tính hệ thống liên quan"
-	echo "  10_processes.txt       Tiến trình liên quan + trạng thái daemon"
-	echo "  11_logcat.txt          logcat liên quan đến module (nếu có)"
-	echo "  12_meta.txt            Phiên bản / Thiết bị / Kernel"
+	echo "  02_debugdump.txt       Full vfcs_boost debugdump snapshot"
+	echo "  03_daemon.log          Daemon runtime log (including rotated .1)"
+	echo "  04_config.txt          Current profile + all runtime state files"
+	echo "  05_votable.txt         All pmic-votable targets + full status"
+	echo "  06_dt_tables.txt       Raw decoded Device Tree charging tables"
+	echo "  07_sysfs_snapshot.txt  Key charging & thermal sysfs node values"
+	echo "  08_dmesg.txt           Charging-related dmesg lines"
+	echo "  09_getprop.txt         Relevant system properties"
+	echo "  10_processes.txt       Module processes + daemon liveness"
+	echo "  11_logcat.txt          Module-related logcat lines (if available)"
+	echo "  12_meta.txt            Module Version / Device / Kernel info"
 	echo ""
-	echo "Chỉ cần gửi nguyên gói này để chẩn đoán."
+	echo "Share this archive as-is for troubleshooting."
 } > "$WORK/00_README.txt" 2>/dev/null
 
 if [ -f "$MODDIR/module.prop" ]; then
 	cp -f "$MODDIR/module.prop" "$WORK/01_module_prop.txt" 2>/dev/null
 else
-	echo "Không tồn tại module.prop" > "$WORK/01_module_prop.txt"
+	echo "module.prop not found" > "$WORK/01_module_prop.txt"
 fi
 
 # ------------------------------------------------------------------
-# 1. Bản chụp chính
+# 1. Main debugdump snapshot
 # ------------------------------------------------------------------
 if [ -f "$BOOST" ]; then
 	sh "$BOOST" debugdump > "$WORK/02_debugdump.txt" 2>&1
 else
-	echo "vfcs_boost không tồn tại hoặc không có quyền chạy: $BOOST" > "$WORK/02_debugdump.txt"
+	echo "vfcs_boost not found or not executable: $BOOST" > "$WORK/02_debugdump.txt"
 fi
 
 # ------------------------------------------------------------------
-# 2. Nhật ký daemon
+# 2. Daemon log
 # ------------------------------------------------------------------
 if [ -f "$LOG" ]; then
 	cp -f "$LOG" "$WORK/03_daemon.log" 2>/dev/null
 	[ -f "$LOG.1" ] && cat "$LOG.1" >> "$WORK/03_daemon.log" 2>/dev/null
 else
-	echo "(Không có tệp nhật ký $LOG)" > "$WORK/03_daemon.log"
+	echo "(No log file found at $LOG)" > "$WORK/03_daemon.log"
 fi
 
 # ------------------------------------------------------------------
-# 3. Cấu hình + bản ghi trạng thái runtime
+# 3. Profile + runtime state files
 # ------------------------------------------------------------------
 {
 	echo "===== profile ====="
 	if [ -f /data/adb/v2352a_charge_boost.profile ]; then
 		cat /data/adb/v2352a_charge_boost.profile 2>/dev/null
 	else
-		echo "(Không có tệp profile, đang dùng mặc định)"
+		echo "(No profile file, using defaults)"
 	fi
 	echo ""
-	echo "===== Các tệp trạng thái runtime ====="
+	echo "===== Runtime state files ====="
 	for f in /data/adb/v2352a_charge_boost.*; do
 		[ -f "$f" ] || continue
 		case "$f" in
 			*.status.json)
-				echo "--- $f ($(wc -c < "$f" 2>/dev/null) bytes, xem nội dung tại 02_debugdump.txt)"
+				echo "--- $f ($(wc -c < "$f" 2>/dev/null) bytes, see 02_debugdump.txt)"
 				continue ;;
 			esac
 		echo "--- $f ($(wc -c < "$f" 2>/dev/null) bytes)"
@@ -157,7 +157,7 @@ fi
 		fi
 	fi
 	if [ -d "$V" ]; then
-		echo "Thư mục gốc: $V"
+		echo "Root path: $V"
 		for d in "$V"/*; do
 			[ -d "$d" ] || continue
 			n=${d##*/}
@@ -169,17 +169,17 @@ fi
 			cat "$d/status" 2>/dev/null
 		done
 	else
-		echo "pmic-votable không tồn tại (debugfs chưa gắn hoặc không có kênh này)"
+		echo "pmic-votable not found (debugfs unmounted or channel unavailable)"
 	fi
 } > "$WORK/05_votable.txt" 2>&1
 
 # ------------------------------------------------------------------
-# 5. Giải mã thô bảng DT
+# 5. Raw Device Tree table dump
 # ------------------------------------------------------------------
 {
 	B=/sys/firmware/devicetree/base/soc/qcom,pmic_glink/cms_v5
-	echo "===== Giải mã thô bảng DT của máy (big-endian uint32) ====="
-	echo "Đường dẫn: $B"
+	echo "===== Raw Device Tree Tables (big-endian uint32) ====="
+	echo "Path: $B"
 	echo ""
 	for sub in "" "/single_charger_board"; do
 		D="$B$sub"
@@ -191,7 +191,7 @@ fi
 			echo ""
 		done
 	done
-	echo "===== Node giới hạn toàn cục ====="
+	echo "===== Global ceiling node ====="
 	for f in /sys/firmware/devicetree/base/soc/vfcs/vivo,fchg-curr-max-ma /sys/firmware/devicetree/base/vfcs/vivo,fchg-curr-max-ma /sys/firmware/devicetree/base/vivo,fchg-curr-max-ma; do
 		[ -r "$f" ] || continue
 		echo "$f = $(od -An -tu1 -v "$f" 2>/dev/null | awk '{print $1*16777216+$2*65536+$3*256+$4}')"
@@ -199,7 +199,7 @@ fi
 } > "$WORK/06_dt_tables.txt" 2>&1
 
 # ------------------------------------------------------------------
-# 6. Bản chụp sysfs
+# 6. sysfs snapshot
 # ------------------------------------------------------------------
 {
 	echo "===== /sys/class/vfcs_class ====="
@@ -208,7 +208,7 @@ fi
 		printf '%-24s = %s\n' "${f##*/}" "$(cat "$f" 2>/dev/null | head -c 200 | tr '\n' '|')"
 	done
 	echo ""
-	echo "===== Các mục quan trọng của battery ====="
+	echo "===== Key battery nodes ====="
 	for n in status present capacity voltage_now current_now current_avg temp health charge_counter charge_full charge_full_design cycle_count chg_voltage charger_voltage chg_type charging_speed voltage_max soc_decimal power_now; do
 		f="/sys/class/power_supply/battery/$n"
 		[ -e "$f" ] || continue
@@ -222,7 +222,7 @@ fi
 		printf '%-24s = %s\n' "usb/$n" "$(cat "$f" 2>/dev/null)"
 	done
 	echo ""
-	echo "===== Các mục quan trọng của cms_class ====="
+	echo "===== Key cms_class nodes ====="
 	for n in htccc_enable factory_mode_state scene_mode scene_level scene_disable fastchg_current_now fastchg_is_ok adapter_power vfloat_voltage charging_technology charging_speed primary_board_temp main_batt_temp sub_batt_temp bat_btb_therm chg_pmos_temp battery_health_cyclecount battery_health_learning_soh cms_enable disable_charge; do
 		f="/sys/class/cms_class/$n"
 		[ -e "$f" ] || continue
@@ -242,31 +242,31 @@ fi
 # 7. dmesg
 # ------------------------------------------------------------------
 {
-	echo "===== Sạc / Lão hóa / voter (500 dòng gần nhất) ====="
+	echo "===== Charging / Aging / Voter (last 500 lines) ====="
 	dmesg 2>/dev/null | grep -iE 'cms_v5|cms_check|aging|vfcs|voter|fchg_fcc|force_active|USER_FCC' | tail -n 500
 } > "$WORK/08_dmesg.txt" 2>&1
 
 # ------------------------------------------------------------------
-# 8. Thuộc tính
+# 8. Properties
 # ------------------------------------------------------------------
 {
 	getprop 2>/dev/null | grep -iE 'vivo|bbk|charge|batt|ro.product.model|build.version|board.platform'
 } > "$WORK/09_getprop.txt" 2>&1
 
 # ------------------------------------------------------------------
-# 9. Tiến trình
+# 9. Processes
 # ------------------------------------------------------------------
 {
-	echo "===== Tiến trình liên quan đến module ====="
+	echo "===== Module-related processes ====="
 	ps -A -o pid,ppid,args 2>/dev/null | grep -iE 'vfcs_boost|v2352a|__daemon' | grep -v grep
 	echo ""
-	echo "===== Kiểm tra daemon còn sống ====="
+	echo "===== Daemon liveness check ====="
 	if [ -f /data/adb/v2352a_charge_boost.pid ]; then
 		p=$(cat /data/adb/v2352a_charge_boost.pid 2>/dev/null)
 		echo "pidfile = $p"
-		if kill -0 "$p" 2>/dev/null; then echo "Đang chạy: Có"; else echo "Đang chạy: Không (pidfile tồn dư)"; fi
+		if kill -0 "$p" 2>/dev/null; then echo "Alive: Yes"; else echo "Alive: No (stale pidfile)"; fi
 	else
-		echo "Không có pidfile (daemon chưa chạy hoặc đang ở chế độ Nguyên bản)"
+		echo "No pidfile (daemon not running or in Stock mode)"
 	fi
 } > "$WORK/10_processes.txt" 2>&1
 
@@ -276,10 +276,10 @@ fi
 if command -v logcat >/dev/null 2>&1; then
 	logcat -d -t 800 2>/dev/null | grep -iE 'vivo.*charg|vfcs|cms_v5|batt' | tail -n 400 > "$WORK/11_logcat.txt" 2>/dev/null
 fi
-[ -s "$WORK/11_logcat.txt" ] || echo "(logcat không có dòng liên quan hoặc không khả dụng)" > "$WORK/11_logcat.txt"
+[ -s "$WORK/11_logcat.txt" ] || echo "(No relevant logcat entries or logcat unavailable)" > "$WORK/11_logcat.txt"
 
 # ------------------------------------------------------------------
-# 11. Thông tin chung
+# 11. Metadata
 # ------------------------------------------------------------------
 {
 	echo "===== Module ====="
@@ -287,7 +287,7 @@ fi
 	echo "version     : $(sed -n 's/^version=//p' "$MODDIR/module.prop" 2>/dev/null)"
 	echo "versionCode : $(sed -n 's/^versionCode=//p' "$MODDIR/module.prop" 2>/dev/null)"
 	echo ""
-	echo "===== Thiết bị ====="
+	echo "===== Device ====="
 	echo "ro.product.model        = $(getprop ro.product.model)"
 	echo "ro.product.model.bbk    = $(getprop ro.product.model.bbk)"
 	echo "ro.product.vendor.model = $(getprop ro.product.vendor.model)"
@@ -304,7 +304,7 @@ fi
 } > "$WORK/12_meta.txt" 2>&1
 
 # ------------------------------------------------------------------
-# 12. Đóng gói (toybox tar + gzip)
+# 12. Archive (toybox tar + gzip)
 # ------------------------------------------------------------------
 PARENT=$(dirname "$WORK")
 BASE=$(basename "$WORK")
@@ -316,20 +316,20 @@ RC=$?
 if [ "$RC" = "0" ] && [ -s "$OUT" ]; then
 	SZ=$(wc -c < "$OUT" 2>/dev/null)
 	say "=================================================="
-	say " Đã tạo gói nhật ký gỡ lỗi"
+	say " Diagnostic log bundle created"
 	say "=================================================="
 	say ""
-	say " Tệp: $OUT"
-	say " Dung lượng: $SZ bytes"
-	say " Thư mục gốc: $WORK"
+	say " File    : $OUT"
+	say " Size    : $SZ bytes"
+	say " Workdir : $WORK"
 	say ""
-	say " Chỉ cần gửi tệp này đi (mở được bằng trình giải nén bất kỳ)"
-	say " Có thể tự xóa thư mục gốc nếu không cần."
+	say " Share this archive as-is (standard .tar.gz format)."
+	say " You may remove the temporary workdir if not needed."
 	say "=================================================="
 	RESULT_PATH="$OUT"
 else
-	say "!! Đóng gói thất bại (rc=$RC). Các tệp gốc nằm tại: $WORK"
-	say "   Có thể lấy trực tiếp từng tệp trong thư mục đó."
+	say "!! Archiving failed (rc=$RC). Raw files kept in: $WORK"
+	say "   You can inspect individual files directly from that folder."
 	RESULT_PATH="$WORK"
 fi
 
