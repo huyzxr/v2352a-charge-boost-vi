@@ -1,3 +1,12 @@
+## v4.4.0-z9turbo-80w (44000) — Ultra-Fast Native 3KB 3D Screen Mirror (Zero UI Jank)
+
+- **Native 3 KB freestanding ARM64 downsampler (`core/bin/scr_snap`)**:
+  - Pipes raw `/system/bin/screencap` RGBA directly in RAM (`1 MB` pipe + `256 KB` buffer, completely eliminating `screencap -p` software zlib PNG compression) and writes an uncompressed `180×400` BMP atomically (`~122 ms` end-to-end vs `~1930 ms` before — over **10× faster**).
+  - Built-in FNV-1a pixel-hash diffing (`exit 2` when unchanged) skips disk writes, WebView fetches, and GPU uploads completely while the screen is static.
+- **Zero-jank WebGL & 120Hz touch optimization**:
+  - Switched the 3D OLED screen texture from `1024×1024` (`4 MB`) to **`512×512` (`1 MB`, 4× faster GPU upload)** with off-main-thread decoding via `fetch()` + `createImageBitmap()`.
+  - Adaptive burst cadence (`75 ms` right after interaction → `380 ms` idle) plus automatic capture deferral while actively scrolling or orbiting the 3D phone so 120Hz touch remains butter-smooth (with automatic fallback to `screencap -p` if needed).
+
 ## v4.3.9-z9turbo-80w (43900) — Live Real-Screen Mirror on 3D Phone & Clean Aura-Free Look
 
 - **Live Real-Screen Mirroring on the 3D iQOO Z9 Turbo OLED display**:

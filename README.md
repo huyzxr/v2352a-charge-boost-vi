@@ -8,7 +8,7 @@
     <img src="https://img.shields.io/badge/Live%20Website-huyzxr.github.io-007AFF?style=for-the-badge&logo=apple&logoColor=white" alt="Live Website"/>
   </a>
   <a href="https://github.com/huyzxr/v2352a-charge-boost-vi/releases/latest">
-    <img src="https://img.shields.io/badge/Release-v4.3.9--z9turbo--80w-FF9500?style=for-the-badge&logo=github&logoColor=white" alt="Latest Release"/>
+    <img src="https://img.shields.io/badge/Release-v4.4.0--z9turbo--80w-FF9500?style=for-the-badge&logo=github&logoColor=white" alt="Latest Release"/>
   </a>
   <img src="https://img.shields.io/badge/Device-iQOO%20Z9%20Turbo%20(V2352A)-FFB800?style=for-the-badge" alt="iQOO Z9 Turbo"/>
   <img src="https://img.shields.io/badge/Play%20Integrity-Clean-30D158?style=for-the-badge&logo=googleplay&logoColor=white" alt="Play Integrity Clean"/>
@@ -24,7 +24,7 @@
 </p>
 
 <p>
-  <a href="https://github.com/huyzxr/v2352a-charge-boost-vi/releases/latest/download/v2352a_charge_boost_v4.3.9_z9turbo_80w.zip"><b>⬇️ Download Turbo 80W v4.3.9 (.zip)</b></a>
+  <a href="https://github.com/huyzxr/v2352a-charge-boost-vi/releases/latest/download/v2352a_charge_boost_v4.4.0_z9turbo_80w.zip"><b>⬇️ Download Turbo 80W v4.4.0 (.zip)</b></a>
   &nbsp;·&nbsp;
   <a href="https://huyzxr.github.io/v2352a-charge-boost-vi/"><b>🌐 Website &amp; Live iOS WebUI Preview</b></a>
   &nbsp;·&nbsp;
@@ -35,11 +35,11 @@
 
 ---
 
-## ✨ Highlights in `v4.3.9-z9turbo-80w`
+## ✨ Highlights in `v4.4.0-z9turbo-80w`
 
 | Feature | Details |
 |---|---|
-| **Live 3D Real-Screen Mirror (`v4.3.9`)** | Projects your **real live phone screen** directly onto the 3D **iQOO Z9 Turbo** OLED display via KernelSU `screencap` (clean transparent background without aura clutter, preserved across all 3 official colors, auto-pauses at `0% CPU/GPU` when hidden; browser preview mirrors live WebUI theme & stats). |
+| **Ultra-Fast Native 3D Screen Mirror (`v4.4.0`)** | Freestanding **3 KB ARM64 native helper (`core/bin/scr_snap`)** pipes raw `screencap` in RAM to an uncompressed `180×400` BMP (`~122 ms`, zero zlib, FNV-1a unchanged-frame skip) + `512×512` OLED texture + off-main-thread `createImageBitmap()` decoding + adaptive burst cadence & scroll/drag deferral for locked 120Hz smoothness. |
 | **English Default & Live GitHub Avatar (`v4.3.8`)** | Default language is **English** across module name & metadata (`module.prop`, `action.sh`, `logdump.sh`), GitHub README/changelog, GitHub Pages, and WebUI (instant 4-language switch **EN / VI / RU / ZH**), plus live-synced **GitHub author avatar (`huyzxr`)**. |
 | **Inline 360° 3D Model Viewer (`v4.3.6`)** | Displays an interactive transparent-background **360° 3D iQOO Z9 Turbo** model right on the Home device card (official Vivo PlayCanvas WebGL, cached 30 days, lightweight ~240 KB zip). Drag to spin 360°, switch **3 official colorways** (Mountain Green / Starburst White / Midnight Black), flip 180°, expand fullscreen with Live HUD, and auto-pause (`0% GPU`) when hidden. |
 | **Instant Plug Detection & 1s WebUI (`v4.3.3–v4.3.5`)** | Detects plug-in within **`0.5–2s`** (smart `2s` screen-on / `5s` screen-off polling + `<20ms` `SIGUSR1` wakeup + `1s` handshake retry). WebUI polls live kernel sysfs every **`1 second`** (`~20ms`) with zero-flicker debounce and monotonic stale-cache protection. |
@@ -68,7 +68,7 @@
 
 ## 📦 Installation & How to Reach Near-80W Charging
 
-1. Download **[`v2352a_charge_boost_v4.3.9_z9turbo_80w.zip`](https://github.com/huyzxr/v2352a-charge-boost-vi/releases/latest/download/v2352a_charge_boost_v4.3.9_z9turbo_80w.zip)** (or tap **Update** directly via `updateJson`).
+1. Download **[`v2352a_charge_boost_v4.4.0_z9turbo_80w.zip`](https://github.com/huyzxr/v2352a-charge-boost-vi/releases/latest/download/v2352a_charge_boost_v4.4.0_z9turbo_80w.zip)** (or tap **Update** directly via `updateJson`).
 2. Open **KernelSU / SukiSU / APatch / Magisk** → **Modules** → flash the `.zip`.
 3. **Reboot your device** (required).
 4. Open **WebUI** → go to the **Charge** tab → tap **Enable Turbo 80W** (1-tap preset).

@@ -1,7 +1,7 @@
 id=v2352a_charge_boost
 name=iQOO Z9 Turbo (V2352A) Charge Boost [Turbo 80W · iOS 18 UI]
-version=4.3.9-z9turbo-80w
-versionCode=43900
+version=4.4.0-z9turbo-80w
+versionCode=44000
 author=huyzxr (Huy)
 updateJson=https://raw.githubusercontent.com/huyzxr/v2352a-charge-boost-vi/main/update.json
 description=Dedicated Turbo 80W fast-charge boost module for iQOO Z9 Turbo (V2352A · Snapdragon 8s Gen 3) by huyzxr · 17500 mA OC unlock · 3 battery thermal profiles (43°C / 49.5°C / 51°C) · 1-tap Turbo 80W preset · iOS 18 Liquid Glass 4-language WebUI · 100% Play Integrity Clean. GitHub: https://github.com/huyzxr/v2352a-charge-boost-vi
@@ -10,6 +10,10 @@ description=Dedicated Turbo 80W fast-charge boost module for iQOO Z9 Turbo (V235
 · Author: huyzxr (Huy)
 · GitHub: https://github.com/huyzxr/v2352a-charge-boost-vi
 · Website & Live WebUI Preview: https://huyzxr.github.io/v2352a-charge-boost-vi/
+
+[v4.4.0-z9turbo-80w: Ultra-Fast Native 3KB Screen Mirror (Zero UI Jank, ~5-6 FPS)]
+· Added a freestanding 3 KB ARM64 native helper (core/bin/scr_snap) that pipes raw screencap in RAM (1 MB pipe, 256 KB buffer, zero PNG zlib overhead), downsamples directly to an uncompressed 180×400 BMP (~122 ms end-to-end vs ~1930 ms before), and skips disk/GPU updates via FNV-1a pixel-hash diffing when the screen is idle.
+· Optimized WebGL texture pipeline: switched to a 512×512 OLED texture (4× less GPU upload), off-main-thread decoding via fetch() + createImageBitmap(), adaptive burst cadence (~75 ms on interaction -> 380 ms idle), and automatic capture deferral during active scroll/3D orbit for locked 120Hz fluidity.
 
 [v4.3.9-z9turbo-80w: Live Real-Screen Mirror on 3D Phone & Clean Aura-Free Look]
 · Live real-screen projection onto the 3D iQOO Z9 Turbo OLED display: captures the actual device screen periodically via KernelSU screencap and maps it upright onto the 3D phone across all 3 official colors (auto-pauses at 0% CPU when hidden or off-screen; browser preview mirrors live WebUI state & light/dark theme).

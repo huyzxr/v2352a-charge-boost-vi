@@ -71,8 +71,10 @@ window.VivoPage = { sys: { share: { show: function(){}, info: function(){}, info
   var errored = false;
   var loadTimer = null;
 
-  // Live Screen Texture Canvas (matches exact screen UV of asset 171616090: x=10..458, y=12..1007, flipY=false)
+  // Live Screen Texture Canvas (512x512 -> 4x faster GPU upload! Exact UV rect: x=5..229, y=6..502, flipY=false)
   var SCR_MAT_IDS = [168791990, 169149452, 169149455];
+  var SCR_SIZE = 512;
+  var SCR_X = 5, SCR_Y = 6, SCR_W = 224, SCR_H = 496;
   var scrCanvas = null;
   var scrCtx = null;
   var scrTex = null;
@@ -130,15 +132,15 @@ window.VivoPage = { sys: { share: { show: function(){}, info: function(){}, info
     if (scrTex || !app) return;
     try{
       scrCanvas = document.createElement('canvas');
-      scrCanvas.width = 1024;
-      scrCanvas.height = 1024;
-      scrCtx = scrCanvas.getContext('2d');
+      scrCanvas.width = SCR_SIZE;
+      scrCanvas.height = SCR_SIZE;
+      scrCtx = scrCanvas.getContext('2d', { alpha: false });
       scrCtx.fillStyle = '#000000';
-      scrCtx.fillRect(0, 0, 1024, 1024);
+      scrCtx.fillRect(0, 0, SCR_SIZE, SCR_SIZE);
 
       scrTex = new pc.Texture(app.graphicsDevice, {
-        width: 1024,
-        height: 1024,
+        width: SCR_SIZE,
+        height: SCR_SIZE,
         format: pc.PIXELFORMAT_RGBA8,
         mipmaps: false,
         minFilter: pc.FILTER_LINEAR,
@@ -191,6 +193,14 @@ window.VivoPage = { sys: { share: { show: function(){}, info: function(){}, info
     }catch(e){}
   }
 
+  function paintImageSource(imgObj){
+    try{
+      scrCtx.drawImage(imgObj, SCR_X, SCR_Y, SCR_W, SCR_H);
+      uploadScreenCanvas();
+      post('v3d:screenOk');
+    }catch(e){}
+  }
+
   function applyRealScreenImage(src){
     if (!src) return;
     if (!scrCtx || !scrTex){
@@ -199,16 +209,32 @@ window.VivoPage = { sys: { share: { show: function(){}, info: function(){}, info
     }
     if (scrImgLoading) return;
     scrImgLoading = true;
+
+    // Off-main-thread decode via fetch + createImageBitmap (zero UI/WebGL stutter!)
+    if (typeof fetch === 'function' && typeof createImageBitmap === 'function' && src.indexOf('data:') !== 0){
+      fetch(src, { cache: 'no-store' })
+        .then(function(r){
+          if (!r.ok) throw new Error('http_' + r.status);
+          return r.blob();
+        })
+        .then(function(blob){ return createImageBitmap(blob); })
+        .then(function(bmp){
+          scrImgLoading = false;
+          paintImageSource(bmp);
+          if (bmp && bmp.close) bmp.close();
+        })
+        .catch(function(){
+          scrImgLoading = false;
+          post('v3d:screenErr');
+        });
+      return;
+    }
+
     var img = new Image();
+    img.decoding = 'async';
     img.onload = function(){
       scrImgLoading = false;
-      try{
-        scrCtx.fillStyle = '#000000';
-        scrCtx.fillRect(0, 0, 1024, 1024);
-        scrCtx.drawImage(img, 10, 12, 448, 995);
-        uploadScreenCanvas();
-        post('v3d:screenOk');
-      }catch(e){}
+      paintImageSource(img);
     };
     img.onerror = function(){
       scrImgLoading = false;
@@ -224,11 +250,14 @@ window.VivoPage = { sys: { share: { show: function(){}, info: function(){}, info
       return;
     }
     var ctx = scrCtx;
+    ctx.save();
+    ctx.fillStyle = '#000000';
+    ctx.fillRect(0, 0, SCR_SIZE, SCR_SIZE);
+    // Scale 1024 coordinate space cleanly to 512x512
+    ctx.scale(0.5, 0.5);
     var x0 = 10, y0 = 12, w = 448, h = 995;
     var dark = !!d.dark;
 
-    ctx.fillStyle = '#000000';
-    ctx.fillRect(0, 0, 1024, 1024);
     ctx.fillStyle = dark ? '#000000' : '#F2F2F7';
     ctx.fillRect(x0, y0, w, h);
 
@@ -327,6 +356,7 @@ window.VivoPage = { sys: { share: { show: function(){}, info: function(){}, info
     ctx.fillText('Charge', x0 + w / 2 + 12, y0 + h - 59);
     ctx.fillText('Advanced', x0 + w - 106, y0 + h - 59);
     ctx.textAlign = 'left';
+    ctx.restore();
 
     uploadScreenCanvas();
   }
@@ -396,9 +426,20 @@ window.VivoPage = { sys: { share: { show: function(){}, info: function(){}, info
     var c = document.getElementById('application-canvas');
     if (!c || c._v3dBound) return;
     c._v3dBound = true;
-    c.addEventListener('touchstart', stopAutoSpinOnInteract, { passive: true });
-    c.addEventListener('pointerdown', stopAutoSpinOnInteract, { passive: true });
-    c.addEventListener('mousedown', stopAutoSpinOnInteract, { passive: true });
+    function onDown(){
+      stopAutoSpinOnInteract();
+      post('v3d:dragState', { dragging: true });
+    }
+    function onUp(){
+      post('v3d:dragState', { dragging: false });
+    }
+    c.addEventListener('touchstart', onDown, { passive: true });
+    c.addEventListener('touchend', onUp, { passive: true });
+    c.addEventListener('touchcancel', onUp, { passive: true });
+    c.addEventListener('pointerdown', onDown, { passive: true });
+    c.addEventListener('pointerup', onUp, { passive: true });
+    c.addEventListener('mousedown', onDown, { passive: true });
+    window.addEventListener('mouseup', onUp, { passive: true });
   }
 
   function attachApp(app){

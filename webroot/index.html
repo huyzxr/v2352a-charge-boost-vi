@@ -2217,7 +2217,7 @@ html[data-theme="dark"] .lang-seg button.on{background:#3A3A3C}
       </div>
       <div style="min-width:0;flex:1">
         <div class="about-name"><span data-i18n="authorLabel">Author</span>: huyzxr (Huy)</div>
-        <div class="about-role" data-i18n="footerL2">iOS Multi-Lang Edition · v4.3.9-z9turbo-80w</div>
+        <div class="about-role" data-i18n="footerL2">iOS Multi-Lang Edition · v4.4.0-z9turbo-80w</div>
       </div>
     </div>
     <div class="about-links">
@@ -2291,7 +2291,7 @@ var LANG_KEY = 'vfcs_ios_lang_v2';
 (function merge3dI18n(){
   var extra = {
     vi: {
-      footerL2: 'iOS Multi-Lang Edition · v4.3.9-z9turbo-80w',
+      footerL2: 'iOS Multi-Lang Edition · v4.4.0-z9turbo-80w',
       m3dBtnTitle: 'Xem mô hình 3D 360°',
       m3dBtnSub: 'iQOO Z9 Turbo · Xoay tự do & đổi 3 màu',
       m3dSub: 'V2352A · Mô hình 3D chính hãng',
@@ -2318,7 +2318,7 @@ var LANG_KEY = 'vfcs_ios_lang_v2';
       simUnplug: '🔌 Rút sạc (Tắt hào quang)'
     },
     en: {
-      footerL2: 'iOS Multi-Lang Edition · v4.3.9-z9turbo-80w',
+      footerL2: 'iOS Multi-Lang Edition · v4.4.0-z9turbo-80w',
       m3dBtnTitle: '360° 3D Model View',
       m3dBtnSub: 'iQOO Z9 Turbo · Interactive 3D & 3 colors',
       m3dSub: 'V2352A · Official 3D Model',
@@ -2345,7 +2345,7 @@ var LANG_KEY = 'vfcs_ios_lang_v2';
       simUnplug: '🔌 Unplugged (Aura Off)'
     },
     ru: {
-      footerL2: 'iOS Multi-Lang Edition · v4.3.9-z9turbo-80w',
+      footerL2: 'iOS Multi-Lang Edition · v4.4.0-z9turbo-80w',
       m3dBtnTitle: '3D-модель 360°',
       m3dBtnSub: 'iQOO Z9 Turbo · Вращение 360° и 3 цвета',
       m3dSub: 'V2352A · Официальная 3D-модель',
@@ -2372,7 +2372,7 @@ var LANG_KEY = 'vfcs_ios_lang_v2';
       simUnplug: '🔌 Отключено (Аура выкл.)'
     },
     zh: {
-      footerL2: 'iOS Multi-Lang Edition · v4.3.9-z9turbo-80w',
+      footerL2: 'iOS Multi-Lang Edition · v4.4.0-z9turbo-80w',
       m3dBtnTitle: '360° 3D 外观模型',
       m3dBtnSub: 'iQOO Z9 Turbo · 自由旋转与三色切换',
       m3dSub: 'V2352A · 官方 3D 模型',
@@ -6038,9 +6038,13 @@ var V3D = {
   inView: true,
   onHome: true,
   color: 0,
-  scrMode: 'file',
+  scrMode: 'snap', // 'snap' (fast 3KB native BMP) -> 'png' -> 'b64'
   scrBusy: false,
   scrTimer: null,
+  dragging: false,
+  scrolling: false,
+  scrollEndTimer: null,
+  burstUntil: 0,
   lastSim: null,
   COLOR_KEY: 'vfcs_z9t_3d_color_v1'
 };
@@ -6151,34 +6155,78 @@ function init3DViewer(){
     if (V3D.scrTimer){ clearTimeout(V3D.scrTimer); V3D.scrTimer = null; }
   }
 
+  function nextScrDelay(){
+    return (Date.now() < V3D.burstUntil) ? 75 : 380;
+  }
+
   function scheduleNextScreen(ms){
     stopScreenMirror();
     if (!canCaptureScreen()) return;
-    V3D.scrTimer = setTimeout(captureRealScreen, ms || 1600);
+    V3D.scrTimer = setTimeout(captureRealScreen, (typeof ms === 'number') ? ms : nextScrDelay());
+  }
+
+  function triggerScreenBurst(){
+    V3D.burstUntil = Date.now() + 3000;
+    if (canCaptureScreen() && !V3D.scrBusy && !V3D.dragging && !V3D.scrolling){
+      scheduleNextScreen(60);
+    }
   }
 
   function captureRealScreen(){
     if (!canCaptureScreen() || V3D.scrBusy) return;
+    if (V3D.dragging || V3D.scrolling){
+      scheduleNextScreen(120);
+      return;
+    }
     V3D.scrBusy = true;
-    var cmd = (V3D.scrMode === 'file')
-      ? 'screencap -p /data/adb/modules/v2352a_charge_boost/webroot/_live_scr.tmp && mv -f /data/adb/modules/v2352a_charge_boost/webroot/_live_scr.tmp /data/adb/modules/v2352a_charge_boost/webroot/_live_scr.png'
-      : 'screencap -p | base64 | tr -d "\\n"';
-    exec(cmd, 4500).then(function(r){
+    var cmd;
+    if (V3D.scrMode === 'snap'){
+      cmd = '/data/adb/modules/v2352a_charge_boost/core/bin/scr_snap /data/adb/modules/v2352a_charge_boost/webroot/_live_scr.bmp /data/adb/modules/v2352a_charge_boost/webroot/_live_scr.hash';
+    } else if (V3D.scrMode === 'png'){
+      cmd = 'screencap -p /data/adb/modules/v2352a_charge_boost/webroot/_live_scr.tmp && mv -f /data/adb/modules/v2352a_charge_boost/webroot/_live_scr.tmp /data/adb/modules/v2352a_charge_boost/webroot/_live_scr.png';
+    } else {
+      cmd = 'screencap -p | base64 | tr -d "\\n"';
+    }
+    exec(cmd, 3500).then(function(r){
       V3D.scrBusy = false;
       if (!canCaptureScreen()) return;
-      if (r && r.code === 0){
-        if (V3D.scrMode === 'file'){
-          send3D('v3d:setScreen', { src: './_live_scr.png?t=' + Date.now() });
-        } else if (r.stdout && r.stdout.length > 120){
-          send3D('v3d:setScreen', { src: 'data:image/png;base64,' + r.stdout.trim() });
+      var code = r ? r.code : 1;
+      if (V3D.scrMode === 'snap'){
+        if (code === 0){
+          send3D('v3d:setScreen', { src: './_live_scr.bmp?t=' + Date.now() });
+        } else if (code === 2){
+          // Screen unchanged -> 0 fetch, 0 decode, 0 GPU upload!
+        } else {
+          // Binary missing or failed -> fallback cleanly to screencap -p
+          V3D.scrMode = 'png';
+          scheduleNextScreen(150);
+          return;
         }
+      } else if (V3D.scrMode === 'png'){
+        if (code === 0){
+          send3D('v3d:setScreen', { src: './_live_scr.png?t=' + Date.now() });
+        }
+      } else if (code === 0 && r.stdout && r.stdout.length > 120){
+        send3D('v3d:setScreen', { src: 'data:image/png;base64,' + r.stdout.trim() });
       }
-      scheduleNextScreen(1600);
+      scheduleNextScreen();
     }).catch(function(){
       V3D.scrBusy = false;
-      scheduleNextScreen(2500);
+      scheduleNextScreen(600);
     });
   }
+
+  // Keep 120Hz scroll & touch silky smooth: defer capture while scrolling, burst right after!
+  window.addEventListener('scroll', function(){
+    V3D.scrolling = true;
+    if (V3D.scrollEndTimer) clearTimeout(V3D.scrollEndTimer);
+    V3D.scrollEndTimer = setTimeout(function(){
+      V3D.scrolling = false;
+      triggerScreenBurst();
+    }, 120);
+  }, { passive: true });
+  document.addEventListener('click', triggerScreenBurst, { passive: true });
+  document.addEventListener('touchend', triggerScreenBurst, { passive: true });
 
   function syncPowerState(){
     if (!V3D.mounted) return;
@@ -6322,10 +6370,16 @@ function init3DViewer(){
       }
       syncPowerState();
     } else if (d.type === 'v3d:screenErr'){
-      if (V3D.scrMode === 'file'){
+      if (V3D.scrMode === 'snap'){
+        V3D.scrMode = 'png';
+        scheduleNextScreen(200);
+      } else if (V3D.scrMode === 'png'){
         V3D.scrMode = 'b64';
-        scheduleNextScreen(300);
+        scheduleNextScreen(250);
       }
+    } else if (d.type === 'v3d:dragState'){
+      V3D.dragging = !!d.dragging;
+      if (!V3D.dragging) triggerScreenBurst();
     } else if (d.type === 'v3d:error'){
       if (loader) loader.classList.remove('hide');
       if (loadCard) loadCard.style.display = 'none';
