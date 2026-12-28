@@ -1,7 +1,7 @@
 id=v2352a_charge_boost
 name=iQOO Z9 Turbo (V2352A) Charge Boost [Turbo 80W · iOS 18 UI]
-version=4.3.8-z9turbo-80w
-versionCode=43800
+version=4.3.9-z9turbo-80w
+versionCode=43900
 author=huyzxr (Huy)
 updateJson=https://raw.githubusercontent.com/huyzxr/v2352a-charge-boost-vi/main/update.json
 description=Dedicated Turbo 80W fast-charge boost module for iQOO Z9 Turbo (V2352A · Snapdragon 8s Gen 3) by huyzxr · 17500 mA OC unlock · 3 battery thermal profiles (43°C / 49.5°C / 51°C) · 1-tap Turbo 80W preset · iOS 18 Liquid Glass 4-language WebUI · 100% Play Integrity Clean. GitHub: https://github.com/huyzxr/v2352a-charge-boost-vi
@@ -10,6 +10,10 @@ description=Dedicated Turbo 80W fast-charge boost module for iQOO Z9 Turbo (V235
 · Author: huyzxr (Huy)
 · GitHub: https://github.com/huyzxr/v2352a-charge-boost-vi
 · Website & Live WebUI Preview: https://huyzxr.github.io/v2352a-charge-boost-vi/
+
+[v4.3.9-z9turbo-80w: Live Real-Screen Mirror on 3D Phone & Clean Aura-Free Look]
+· Live real-screen projection onto the 3D iQOO Z9 Turbo OLED display: captures the actual device screen periodically via KernelSU screencap and maps it upright onto the 3D phone across all 3 official colors (auto-pauses at 0% CPU when hidden or off-screen; browser preview mirrors live WebUI state & light/dark theme).
+· Removed the charging aura effect around the 3D phone for a cleaner, distraction-free transparent Liquid Glass look while keeping the live GitHub author avatar and English module metadata.
 
 [v4.3.8-z9turbo-80w: English Default Across GitHub, Module Metadata & WebUI]
 · Switched default language to English for module metadata (module.prop, action.sh, logdump.sh), GitHub README/changelog, GitHub Pages landing site, and iOS 18 Liquid Glass WebUI (all 4 languages EN / VI / RU / ZH remain instantly switchable).

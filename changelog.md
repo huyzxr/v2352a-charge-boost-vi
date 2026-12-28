@@ -1,3 +1,10 @@
+## v4.3.9-z9turbo-80w (43900) — Live Real-Screen Mirror on 3D Phone & Clean Aura-Free Look
+
+- **Live Real-Screen Mirroring on the 3D iQOO Z9 Turbo OLED display**:
+  - Maps the real device screen directly onto the 3D phone's OLED display (`屏幕` UV, upright `flipY=false`, preserved across all 3 official colors) via KernelSU `screencap` (~320ms on Snapdragon 8s Gen 3, with automatic base64 fallback).
+  - Auto-pauses completely (`0% CPU / 0% GPU`) when hidden, scrolled off-screen, or switching tabs; browser preview dynamically mirrors the active WebUI theme and live charging stats.
+- **Clean transparent 3D presentation**: removed the charging aura effect for a clean, distraction-free iOS 18 Liquid Glass look while preserving English defaults across `module.prop`, GitHub Pages, and WebUI, plus the real-time GitHub author avatar (`huyzxr`).
+
 ## v4.3.8-z9turbo-80w (43800) — English Default for GitHub, Module Info & WebUI
 
 - **English set as the default language everywhere**:

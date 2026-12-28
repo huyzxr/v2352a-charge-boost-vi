@@ -31,7 +31,7 @@ html,body{
   touch-action:none !important;
   outline:none !important;
 }
-/* Ẩn toàn bộ UI tiếng Trung gốc của Vivo */
+/* Hide stock Vivo Chinese UI overlay */
 .vivo-3d-container-pl,
 .loading-parent,
 .unsupport-tip-wrap,
@@ -65,12 +65,20 @@ window.VivoPage = { sys: { share: { show: function(){}, info: function(){}, info
   var appRef = null;
   var orbitRef = null;
   var camRef = null;
-  var initView = null;
-  var autoSpin = compactMode; // Tự xoay nhẹ ở chế độ mini để nhìn rõ 3D, chạm vào tự dừng
+  var autoSpin = compactMode;
   var paused = false;
   var isReady = false;
   var errored = false;
   var loadTimer = null;
+
+  // Live Screen Texture Canvas (matches exact screen UV of asset 171616090: x=10..458, y=12..1007, flipY=false)
+  var SCR_MAT_IDS = [168791990, 169149452, 169149455];
+  var scrCanvas = null;
+  var scrCtx = null;
+  var scrTex = null;
+  var scrImgLoading = false;
+  var pendingScreenSrc = null;
+  var pendingSimData = null;
 
   function post(type, payload){
     try{
@@ -108,7 +116,6 @@ window.VivoPage = { sys: { share: { show: function(){}, info: function(){}, info
 
   function applyTransparentBg(app){
     try{
-      // Ẩn lớp vẽ nền skybox nhưng GIỮ NGUYÊN app.scene.skybox để giữ phản chiếu ánh sáng kim loại/kính PBR
       var skyLayer = app.scene && app.scene.layers && app.scene.layers.getLayerById(pc.LAYERID_SKYBOX);
       if (skyLayer) skyLayer.enabled = false;
       var cams = app.root.findComponents('camera');
@@ -119,6 +126,211 @@ window.VivoPage = { sys: { share: { show: function(){}, info: function(){}, info
     }catch(e){}
   }
 
+  function initScreenTexture(app){
+    if (scrTex || !app) return;
+    try{
+      scrCanvas = document.createElement('canvas');
+      scrCanvas.width = 1024;
+      scrCanvas.height = 1024;
+      scrCtx = scrCanvas.getContext('2d');
+      scrCtx.fillStyle = '#000000';
+      scrCtx.fillRect(0, 0, 1024, 1024);
+
+      scrTex = new pc.Texture(app.graphicsDevice, {
+        width: 1024,
+        height: 1024,
+        format: pc.PIXELFORMAT_RGBA8,
+        mipmaps: false,
+        minFilter: pc.FILTER_LINEAR,
+        magFilter: pc.FILTER_LINEAR,
+        addressU: pc.ADDRESS_CLAMP_TO_EDGE,
+        addressV: pc.ADDRESS_CLAMP_TO_EDGE,
+        flipY: false
+      });
+
+      function bindMat(mat){
+        if (!mat) return;
+        mat.diffuseMap = scrTex;
+        mat.emissiveMap = scrTex;
+        mat.emissive.set(0.95, 0.95, 0.95);
+        mat.emissiveIntensity = 0.95;
+        mat.diffuse.set(0.15, 0.15, 0.15);
+        mat.update();
+      }
+
+      for (var i = 0; i < SCR_MAT_IDS.length; i++){
+        var ma = app.assets.get(SCR_MAT_IDS[i]);
+        if (ma && ma.resource) bindMat(ma.resource);
+      }
+      var scrEnt = app.root.findByName('屏幕');
+      if (scrEnt && scrEnt.model && scrEnt.model.meshInstances){
+        var mis = scrEnt.model.meshInstances;
+        for (var j = 0; j < mis.length; j++){
+          if (mis[j].node && mis[j].node.name === 'PRT_BS_TW_PD2328_body2'){
+            bindMat(mis[j].material);
+          }
+        }
+      }
+
+      if (pendingScreenSrc){
+        var src = pendingScreenSrc; pendingScreenSrc = null;
+        applyRealScreenImage(src);
+      } else if (pendingSimData){
+        var sim = pendingSimData; pendingSimData = null;
+        renderSimulatedScreen(sim);
+      }
+    }catch(e){}
+  }
+
+  function uploadScreenCanvas(){
+    if (!scrTex || !scrCanvas) return;
+    try{
+      scrTex.setSource(scrCanvas);
+      scrTex.upload();
+      if (appRef && paused) appRef.renderNextFrame = true;
+    }catch(e){}
+  }
+
+  function applyRealScreenImage(src){
+    if (!src) return;
+    if (!scrCtx || !scrTex){
+      pendingScreenSrc = src;
+      return;
+    }
+    if (scrImgLoading) return;
+    scrImgLoading = true;
+    var img = new Image();
+    img.onload = function(){
+      scrImgLoading = false;
+      try{
+        scrCtx.fillStyle = '#000000';
+        scrCtx.fillRect(0, 0, 1024, 1024);
+        scrCtx.drawImage(img, 10, 12, 448, 995);
+        uploadScreenCanvas();
+        post('v3d:screenOk');
+      }catch(e){}
+    };
+    img.onerror = function(){
+      scrImgLoading = false;
+      post('v3d:screenErr');
+    };
+    img.src = src;
+  }
+
+  function renderSimulatedScreen(d){
+    if (!d) return;
+    if (!scrCtx || !scrTex){
+      pendingSimData = d;
+      return;
+    }
+    var ctx = scrCtx;
+    var x0 = 10, y0 = 12, w = 448, h = 995;
+    var dark = !!d.dark;
+
+    ctx.fillStyle = '#000000';
+    ctx.fillRect(0, 0, 1024, 1024);
+    ctx.fillStyle = dark ? '#000000' : '#F2F2F7';
+    ctx.fillRect(x0, y0, w, h);
+
+    function rrect(x, y, rw, rh, r, fill, stroke){
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + rw, y, x + rw, y + rh, r);
+      ctx.arcTo(x + rw, y + rh, x, y + rh, r);
+      ctx.arcTo(x, y + rh, x, y, r);
+      ctx.arcTo(x, y, x + rw, y, r);
+      ctx.closePath();
+      if (fill){ ctx.fillStyle = fill; ctx.fill(); }
+      if (stroke){ ctx.strokeStyle = stroke; ctx.lineWidth = 1.5; ctx.stroke(); }
+    }
+
+    var t1 = dark ? '#FFFFFF' : '#000000';
+    var t2 = dark ? 'rgba(235,235,245,0.68)' : 'rgba(60,60,67,0.70)';
+    var card = dark ? '#1C1C1E' : '#FFFFFF';
+    var edge = dark ? 'rgba(255,255,255,0.10)' : 'rgba(0,0,0,0.07)';
+
+    var now = new Date();
+    var hh = String(now.getHours()).padStart(2, '0');
+    var mm = String(now.getMinutes()).padStart(2, '0');
+    ctx.fillStyle = t1;
+    ctx.font = '700 22px -apple-system, Roboto, sans-serif';
+    ctx.fillText(hh + ':' + mm, x0 + 26, y0 + 44);
+    var socNum = (d.soc !== undefined && d.soc !== null) ? d.soc : 58;
+    rrect(x0 + w - 82, y0 + 24, 52, 24, 7, d.charging ? '#30D158' : (dark ? '#3A3A3C' : '#D1D1D6'));
+    ctx.fillStyle = d.charging ? '#000' : t1;
+    ctx.font = '800 15px -apple-system, Roboto, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(String(socNum), x0 + w - 56, y0 + 42);
+    ctx.textAlign = 'left';
+
+    ctx.fillStyle = t1;
+    ctx.font = '800 34px -apple-system, Roboto, sans-serif';
+    ctx.fillText(d.charging ? 'Active' : 'Standby', x0 + 24, y0 + 114);
+    ctx.fillStyle = t2;
+    ctx.font = '500 18px -apple-system, Roboto, sans-serif';
+    ctx.fillText('iQOO Z9 Turbo · V2352A', x0 + 24, y0 + 144);
+
+    rrect(x0 + 20, y0 + 178, w - 40, 218, 28, card, edge);
+    ctx.fillStyle = d.charging ? '#30D158' : t2;
+    ctx.font = '700 18px -apple-system, Roboto, sans-serif';
+    ctx.fillText('⚡ Charge Power', x0 + 42, y0 + 220);
+    ctx.fillStyle = t1;
+    ctx.font = '800 54px -apple-system, Roboto, sans-serif';
+    ctx.fillText(d.pwrText || '—', x0 + 42, y0 + 292);
+
+    ctx.fillStyle = '#FF9500';
+    ctx.font = '700 18px -apple-system, Roboto, sans-serif';
+    ctx.fillText('🌡 Battery Temp', x0 + 246, y0 + 220);
+    ctx.fillStyle = (d.tempVal >= 42) ? '#FF453A' : '#FF9F0A';
+    ctx.font = '800 42px -apple-system, Roboto, sans-serif';
+    ctx.fillText(d.tmpText || '—°C', x0 + 246, y0 + 286);
+    rrect(x0 + 246, y0 + 306, 152, 10, 5, dark ? '#2C2C2E' : '#E5E5EA');
+    rrect(x0 + 246, y0 + 306, 108, 10, 5, (d.tempVal >= 42) ? '#FF453A' : '#30D158');
+
+    rrect(x0 + 20, y0 + 416, w - 40, 210, 28, card, edge);
+    rrect(x0 + 42, y0 + 444, 154, 32, 16, 'rgba(255,149,0,0.16)');
+    ctx.fillStyle = '#FF9F0A';
+    ctx.font = '700 16px -apple-system, Roboto, sans-serif';
+    ctx.fillText('● Turbo 80W · OC', x0 + 54, y0 + 466);
+    ctx.fillStyle = t1;
+    ctx.font = '800 30px -apple-system, Roboto, sans-serif';
+    ctx.fillText('iQOO Z9 Turbo', x0 + 42, y0 + 516);
+    ctx.fillStyle = t2;
+    ctx.font = '500 17px -apple-system, Roboto, sans-serif';
+    ctx.fillText('Snapdragon 8s Gen 3 · DCHG_FCC', x0 + 42, y0 + 548);
+
+    rrect(x0 + 20, y0 + 648, (w - 56) / 2, 180, 26, card, edge);
+    ctx.fillStyle = t2;
+    ctx.font = '600 18px -apple-system, Roboto, sans-serif';
+    ctx.fillText('Battery SOC', x0 + 40, y0 + 690);
+    ctx.fillStyle = t1;
+    ctx.font = '800 48px -apple-system, Roboto, sans-serif';
+    ctx.fillText(socNum + '%', x0 + 40, y0 + 756);
+    rrect(x0 + 40, y0 + 784, 150, 10, 5, dark ? '#2C2C2E' : '#E5E5EA');
+    rrect(x0 + 40, y0 + 784, Math.max(12, Math.round(150 * Math.min(100, socNum) / 100)), 10, 5, '#30D158');
+
+    rrect(x0 + 36 + (w - 56) / 2, y0 + 648, (w - 56) / 2, 180, 26, card, edge);
+    ctx.fillStyle = t2;
+    ctx.font = '600 18px -apple-system, Roboto, sans-serif';
+    ctx.fillText('Status', x0 + 56 + (w - 56) / 2, y0 + 690);
+    ctx.fillStyle = d.charging ? '#30D158' : '#0A84FF';
+    ctx.font = '800 30px -apple-system, Roboto, sans-serif';
+    ctx.fillText(d.charging ? 'FlashCharge' : 'Ready', x0 + 56 + (w - 56) / 2, y0 + 752);
+
+    rrect(x0 + 36, y0 + h - 102, w - 72, 74, 37, dark ? 'rgba(34,34,38,0.92)' : 'rgba(255,255,255,0.92)', edge);
+    rrect(x0 + 46, y0 + h - 92, 120, 54, 27, 'rgba(10,132,255,0.18)');
+    ctx.fillStyle = '#0A84FF';
+    ctx.font = '700 18px -apple-system, Roboto, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('Home', x0 + 106, y0 + h - 59);
+    ctx.fillStyle = t2;
+    ctx.fillText('Charge', x0 + w / 2 + 12, y0 + h - 59);
+    ctx.fillText('Advanced', x0 + w - 106, y0 + h - 59);
+    ctx.textAlign = 'left';
+
+    uploadScreenCanvas();
+  }
+
   function applyFraming(isCompact, immediate){
     compactMode = !!isCompact;
     if (!appRef || !isReady) return;
@@ -126,7 +338,7 @@ window.VivoPage = { sys: { share: { show: function(){}, info: function(){}, info
     var orb = co.orb;
     if (!orb) return;
     try{
-      orb.distanceMin = isCompact ? 1.55 : 1.75;
+      orb.distanceMin = isCompact ? 1.65 : 1.75;
       orb.distanceMax = isCompact ? 3.2 : 3.6;
       var targetDist = isCompact ? 2.35 : 2.65;
       orb.distance = targetDist;
@@ -203,6 +415,7 @@ window.VivoPage = { sys: { share: { show: function(){}, info: function(){}, info
       isReady = true;
       applyTransparentBg(app);
       bindCanvasInteraction();
+      initScreenTexture(app);
 
       setTimeout(function(){
         applyTransparentBg(app);
@@ -215,7 +428,6 @@ window.VivoPage = { sys: { share: { show: function(){}, info: function(){}, info
             co.orb.pitch = 6;
             if (co.orb._removeInertia) co.orb._removeInertia();
           }
-          initView = { yaw: 0, pitch: 4, distance: 2.65 };
         }
         if (pendingColor !== 0){
           applyColor(pendingColor, false);
@@ -254,15 +466,17 @@ window.VivoPage = { sys: { share: { show: function(){}, info: function(){}, info
     });
   }
 
-  window.addEventListener('resize', function(){
-    resizeSafely();
-  });
+  window.addEventListener('resize', resizeSafely);
 
   window.addEventListener('message', function(ev){
     var d = ev && ev.data;
     if (!d || typeof d !== 'object' || !d.type) return;
     if (d.type === 'v3d:setColor'){
       applyColor(d.color, d.spin !== false);
+    } else if (d.type === 'v3d:setScreen'){
+      applyRealScreenImage(d.src);
+    } else if (d.type === 'v3d:setSimScreen'){
+      renderSimulatedScreen(d);
     } else if (d.type === 'v3d:setMode'){
       applyFraming(!!d.compact, false);
       setTimeout(function(){
@@ -294,9 +508,7 @@ window.VivoPage = { sys: { share: { show: function(){}, info: function(){}, info
       setPaused(true);
     } else if (d.type === 'v3d:resume'){
       setPaused(false);
-      if (appRef && isReady){
-        setTimeout(resizeSafely, 50);
-      }
+      if (appRef && isReady) setTimeout(resizeSafely, 50);
     }
   });
 
@@ -314,7 +526,6 @@ window.VivoPage = { sys: { share: { show: function(){}, info: function(){}, info
     loadScript(window.IMAGE_HOST + 'playcanvas-stable.min.js', function(){
       post('v3d:progress', { progress: 0.08 });
       loadScript(window.IMAGE_HOST + '__settings__.js', function(){
-        // Bật alpha: true để nền WebGL trong suốt hoàn toàn!
         window.CONTEXT_OPTIONS = window.CONTEXT_OPTIONS || {};
         window.CONTEXT_OPTIONS.alpha = true;
         window.CONTEXT_OPTIONS.transparentCanvas = true;
