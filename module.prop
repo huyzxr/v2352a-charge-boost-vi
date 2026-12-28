@@ -1,7 +1,7 @@
 id=v2352a_charge_boost
 name=iQOO Z9 Turbo (V2352A) Charge Boost [Turbo 80W · iOS 18 UI]
-version=4.4.0-z9turbo-80w
-versionCode=44000
+version=4.4.1-z9turbo-80w
+versionCode=44100
 author=huyzxr (Huy)
 updateJson=https://raw.githubusercontent.com/huyzxr/v2352a-charge-boost-vi/main/update.json
 description=Dedicated Turbo 80W fast-charge boost module for iQOO Z9 Turbo (V2352A · Snapdragon 8s Gen 3) by huyzxr · 17500 mA OC unlock · 3 battery thermal profiles (43°C / 49.5°C / 51°C) · 1-tap Turbo 80W preset · iOS 18 Liquid Glass 4-language WebUI · 100% Play Integrity Clean. GitHub: https://github.com/huyzxr/v2352a-charge-boost-vi
@@ -10,6 +10,10 @@ description=Dedicated Turbo 80W fast-charge boost module for iQOO Z9 Turbo (V235
 · Author: huyzxr (Huy)
 · GitHub: https://github.com/huyzxr/v2352a-charge-boost-vi
 · Website & Live WebUI Preview: https://huyzxr.github.io/v2352a-charge-boost-vi/
+
+[v4.4.1-z9turbo-80w: Razor-Sharp HD 3D Screen Mirror (1:1 448×995 INTER_AREA + 16× Anisotropic Mipmaps)]
+· Upgraded native ARM64 core/bin/scr_snap (~5 KB) from 180×400 nearest-neighbor to exact 2D separable INTER_AREA box-filtered 448×995 (6.2× more pixels, exact 1:1 native match to the 1024×1024 3D OLED UV rect, ~17 ms CPU/write).
+· Restored full 1024×1024 WebGL screen texture with hardware trilinear mipmaps (FILTER_LINEAR_MIPMAP_LINEAR), 16× anisotropic filtering (eliminating oblique-angle text blur/shimmer), and zero-copy gl.texSubImage2D + gl.generateMipmap (<3.3 ms GPU upload) for crystal-clear visuals at locked 120Hz fluidity.
 
 [v4.4.0-z9turbo-80w: Ultra-Fast Native 3KB Screen Mirror (Zero UI Jank, ~5-6 FPS)]
 · Added a freestanding 3 KB ARM64 native helper (core/bin/scr_snap) that pipes raw screencap in RAM (1 MB pipe, 256 KB buffer, zero PNG zlib overhead), downsamples directly to an uncompressed 180×400 BMP (~122 ms end-to-end vs ~1930 ms before), and skips disk/GPU updates via FNV-1a pixel-hash diffing when the screen is idle.

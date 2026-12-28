@@ -71,10 +71,11 @@ window.VivoPage = { sys: { share: { show: function(){}, info: function(){}, info
   var errored = false;
   var loadTimer = null;
 
-  // Live Screen Texture Canvas (512x512 -> 4x faster GPU upload! Exact UV rect: x=5..229, y=6..502, flipY=false)
+  // Live Screen Texture (1024x1024 full-res + trilinear mipmaps + anisotropic filtering)
+  // Exact 1:1 native UV rect: x=10..458 (448px), y=12..1007 (995px), flipY=false
   var SCR_MAT_IDS = [168791990, 169149452, 169149455];
-  var SCR_SIZE = 512;
-  var SCR_X = 5, SCR_Y = 6, SCR_W = 224, SCR_H = 496;
+  var SCR_SIZE = 1024;
+  var SCR_X = 10, SCR_Y = 12, SCR_W = 448, SCR_H = 995;
   var scrCanvas = null;
   var scrCtx = null;
   var scrTex = null;
@@ -135,20 +136,28 @@ window.VivoPage = { sys: { share: { show: function(){}, info: function(){}, info
       scrCanvas.width = SCR_SIZE;
       scrCanvas.height = SCR_SIZE;
       scrCtx = scrCanvas.getContext('2d', { alpha: false });
+      scrCtx.imageSmoothingEnabled = true;
+      scrCtx.imageSmoothingQuality = 'high';
       scrCtx.fillStyle = '#000000';
       scrCtx.fillRect(0, 0, SCR_SIZE, SCR_SIZE);
 
+      var maxAniso = (app.graphicsDevice && app.graphicsDevice.maxAnisotropy)
+        ? Math.min(16, app.graphicsDevice.maxAnisotropy) : 1;
       scrTex = new pc.Texture(app.graphicsDevice, {
         width: SCR_SIZE,
         height: SCR_SIZE,
         format: pc.PIXELFORMAT_RGBA8,
-        mipmaps: false,
-        minFilter: pc.FILTER_LINEAR,
+        mipmaps: true,
+        minFilter: pc.FILTER_LINEAR_MIPMAP_LINEAR,
         magFilter: pc.FILTER_LINEAR,
+        anisotropy: maxAniso,
         addressU: pc.ADDRESS_CLAMP_TO_EDGE,
         addressV: pc.ADDRESS_CLAMP_TO_EDGE,
         flipY: false
       });
+      // Allocate initial GPU texture storage & mip chain once
+      scrTex.setSource(scrCanvas);
+      scrTex.upload();
 
       function bindMat(mat){
         if (!mat) return;
@@ -193,12 +202,52 @@ window.VivoPage = { sys: { share: { show: function(){}, info: function(){}, info
     }catch(e){}
   }
 
+  function tryDirectSubUpload(imgObj){
+    try{
+      if (!appRef || !appRef.graphicsDevice || !scrTex) return false;
+      if (scrTex._needsUpload || scrTex._needsMipmapsUpload) return false;
+      var w = imgObj.naturalWidth || imgObj.width || 0;
+      var h = imgObj.naturalHeight || imgObj.height || 0;
+      if (w !== SCR_W || h !== SCR_H) return false;
+      var gl = appRef.graphicsDevice.gl;
+      var glTex = (scrTex.impl && scrTex.impl._glTexture) || scrTex._glTexture;
+      if (!gl || !glTex) return false;
+      var prevTex = gl.getParameter(gl.TEXTURE_BINDING_2D);
+      var prevFlip = gl.getParameter(gl.UNPACK_FLIP_Y_WEBGL);
+      var prevPremul = gl.getParameter(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL);
+      gl.bindTexture(gl.TEXTURE_2D, glTex);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+      gl.texSubImage2D(gl.TEXTURE_2D, 0, SCR_X, SCR_Y, gl.RGBA, gl.UNSIGNED_BYTE, imgObj);
+      gl.generateMipmap(gl.TEXTURE_2D);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, prevFlip);
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, prevPremul);
+      gl.bindTexture(gl.TEXTURE_2D, prevTex);
+      if (appRef && paused) appRef.renderNextFrame = true;
+      return true;
+    }catch(e){
+      return false;
+    }
+  }
+
   function paintImageSource(imgObj){
     try{
-      scrCtx.drawImage(imgObj, SCR_X, SCR_Y, SCR_W, SCR_H);
-      uploadScreenCanvas();
+      // Zero-copy 1:1 GPU sub-rect upload when image matches native 448x995 UV rect!
+      if (!tryDirectSubUpload(imgObj)){
+        scrCtx.drawImage(imgObj, SCR_X, SCR_Y, SCR_W, SCR_H);
+        uploadScreenCanvas();
+      }
       post('v3d:screenOk');
     }catch(e){}
+  }
+
+  function finishScreenLoad(){
+    scrImgLoading = false;
+    if (pendingScreenSrc){
+      var next = pendingScreenSrc;
+      pendingScreenSrc = null;
+      applyRealScreenImage(next);
+    }
   }
 
   function applyRealScreenImage(src){
@@ -207,7 +256,10 @@ window.VivoPage = { sys: { share: { show: function(){}, info: function(){}, info
       pendingScreenSrc = src;
       return;
     }
-    if (scrImgLoading) return;
+    if (scrImgLoading){
+      pendingScreenSrc = src;
+      return;
+    }
     scrImgLoading = true;
 
     // Off-main-thread decode via fetch + createImageBitmap (zero UI/WebGL stutter!)
@@ -219,13 +271,13 @@ window.VivoPage = { sys: { share: { show: function(){}, info: function(){}, info
         })
         .then(function(blob){ return createImageBitmap(blob); })
         .then(function(bmp){
-          scrImgLoading = false;
           paintImageSource(bmp);
           if (bmp && bmp.close) bmp.close();
+          finishScreenLoad();
         })
         .catch(function(){
-          scrImgLoading = false;
           post('v3d:screenErr');
+          finishScreenLoad();
         });
       return;
     }
@@ -233,12 +285,12 @@ window.VivoPage = { sys: { share: { show: function(){}, info: function(){}, info
     var img = new Image();
     img.decoding = 'async';
     img.onload = function(){
-      scrImgLoading = false;
       paintImageSource(img);
+      finishScreenLoad();
     };
     img.onerror = function(){
-      scrImgLoading = false;
       post('v3d:screenErr');
+      finishScreenLoad();
     };
     img.src = src;
   }
@@ -253,8 +305,6 @@ window.VivoPage = { sys: { share: { show: function(){}, info: function(){}, info
     ctx.save();
     ctx.fillStyle = '#000000';
     ctx.fillRect(0, 0, SCR_SIZE, SCR_SIZE);
-    // Scale 1024 coordinate space cleanly to 512x512
-    ctx.scale(0.5, 0.5);
     var x0 = 10, y0 = 12, w = 448, h = 995;
     var dark = !!d.dark;
 

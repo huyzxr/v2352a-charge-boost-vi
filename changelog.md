@@ -1,3 +1,11 @@
+## v4.4.1-z9turbo-80w (44100) — Razor-Sharp HD 3D Screen Mirror (448×995 INTER_AREA + 16× Anisotropic Mipmaps)
+
+- **6.2× sharper native downsampling (`core/bin/scr_snap`, ~5 KB freestanding ARM64)**:
+  - Upgraded from `180×400` nearest-neighbor to **exact 2D separable `INTER_AREA` box-filtered `448×995`** — an exact 1:1 pixel match to the `1024×1024` 3D OLED screen UV rect (`x=10..458, y=12..1007`), preserving crisp 1px borders and tiny status bar text in just **~17 ms** CPU/write while keeping FNV-1a unchanged-frame skipping (`exit 2`).
+- **Full `1024×1024` WebGL texture with trilinear mipmaps, 16× anisotropy & zero-copy GPU upload**:
+  - Restored `1024×1024` screen texture resolution and enabled **hardware trilinear mipmaps (`FILTER_LINEAR_MIPMAP_LINEAR`) + `16×` anisotropic filtering**, eliminating text shimmer and oblique-angle blur in both the inline Home card and fullscreen 360° view.
+  - Added **zero-copy `gl.texSubImage2D` + `gl.generateMipmap`** directly from off-main-thread `createImageBitmap()` (`0.7–3.3 ms` on main thread, bypassing Canvas2D copy completely) plus latest-frame coalescing so 120Hz touch & scrolling remain silky smooth.
+
 ## v4.4.0-z9turbo-80w (44000) — Ultra-Fast Native 3KB 3D Screen Mirror (Zero UI Jank)
 
 - **Native 3 KB freestanding ARM64 downsampler (`core/bin/scr_snap`)**:

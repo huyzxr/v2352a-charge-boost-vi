@@ -14,7 +14,7 @@ rm -f /data/adb/v2352a_charge_boost.vivo_orig /data/adb/v2352a_charge_boost.univ
 
 ui_print "=========================================="
 ui_print "  iQOO Z9 Turbo (V2352A) Charge Boost"
-ui_print "  Version : v4.4.0-z9turbo-80w (Fast 3KB Native 3D Screen Mirror)"
+ui_print "  Version : v4.4.1-z9turbo-80w (HD 448x995 Native 3D Screen Mirror)"
 ui_print "  UI      : iOS 18 Liquid Glass · EN/VI/RU/ZH"
 ui_print "  Channel : DCHG_FCC · 14100 mA DT / 17500 mA OC"
 ui_print "  Thermal : 3 Battery Profiles (43 / 49.5 / 51C)"
