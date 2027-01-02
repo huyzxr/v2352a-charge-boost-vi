@@ -1,3 +1,13 @@
+## v4.4.2-z9turbo-80w (44200) — Glasmio iOS 27 Liquid Glass WebUI Redesign
+
+- **Complete Glasmio (iOS 27 Liquid Glass) visual system (`webroot/index.html`)**:
+  - Rebuilt palette, typography, and curvature directly from the **NEORUAA/Glasmio** design system: `#F2F2F6` Light / pure OLED `#000000` Dark grouped canvas, continuous `26px` cards, sentence-case section titles, Glasmio `#0088FF` / `#0091FF` accent, multi-rim optical Liquid Glass specular bevels, and a progressive scroll-edge top blur header with a floating `[EN | Theme]` glass toolbar pill and detached status orb.
+- **Authentic Glasmio controls & lens interactions**:
+  - **Glasmio Switch (`63×28px` track, `37×24px` elongated pill thumb)** and **Glasmio Slider (`38×24px` elongated thumb)** that lift and deform into clear refractive glass lenses on press/drag.
+  - **Floating `62px` Liquid Glass Tab Bar** with a GPU-composited sliding glass lens pill (`translate3d`) supporting both spring tap pulses and continuous finger-drag tab switching.
+  - **Capsule Glass & Glass Prominent buttons** (`50px` primary/Turbo actions), full-capsule segmented controls, `38px` floating Liquid Glass language sheets with grabber handle & circular close orb, and `34px` alert dialogs with capsule action buttons.
+- **Preserved all hardware & 3D features**: keeps the inline transparent 360° 3D iQOO Z9 Turbo with `448×995` HD `INTER_AREA` live screen mirror, live GitHub author avatar, 4-language switching (`EN / VI / RU / ZH`), and fixed browser preview tab switching so demo mode never triggers connection errors.
+
 ## v4.4.1-z9turbo-80w (44100) — Razor-Sharp HD 3D Screen Mirror (448×995 INTER_AREA + 16× Anisotropic Mipmaps)
 
 - **6.2× sharper native downsampling (`core/bin/scr_snap`, ~5 KB freestanding ARM64)**:

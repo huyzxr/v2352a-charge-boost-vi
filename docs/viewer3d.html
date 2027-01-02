@@ -308,7 +308,7 @@ window.VivoPage = { sys: { share: { show: function(){}, info: function(){}, info
     var x0 = 10, y0 = 12, w = 448, h = 995;
     var dark = !!d.dark;
 
-    ctx.fillStyle = dark ? '#000000' : '#F2F2F7';
+    ctx.fillStyle = dark ? '#000000' : '#F2F2F6';
     ctx.fillRect(x0, y0, w, h);
 
     function rrect(x, y, rw, rh, r, fill, stroke){
@@ -396,15 +396,15 @@ window.VivoPage = { sys: { share: { show: function(){}, info: function(){}, info
     ctx.font = '800 30px -apple-system, Roboto, sans-serif';
     ctx.fillText(d.charging ? 'FlashCharge' : 'Ready', x0 + 56 + (w - 56) / 2, y0 + 752);
 
-    rrect(x0 + 36, y0 + h - 102, w - 72, 74, 37, dark ? 'rgba(34,34,38,0.92)' : 'rgba(255,255,255,0.92)', edge);
-    rrect(x0 + 46, y0 + h - 92, 120, 54, 27, 'rgba(10,132,255,0.18)');
-    ctx.fillStyle = '#0A84FF';
+    rrect(x0 + 36, y0 + h - 102, w - 72, 74, 37, dark ? 'rgba(32,32,36,0.78)' : 'rgba(252,252,255,0.82)', dark ? 'rgba(255,255,255,0.22)' : 'rgba(255,255,255,0.92)');
+    rrect(x0 + 44, y0 + h - 94, 120, 58, 29, dark ? 'rgba(255,255,255,0.16)' : 'rgba(118,118,128,0.16)');
+    ctx.fillStyle = dark ? '#0091FF' : '#0088FF';
     ctx.font = '700 18px -apple-system, Roboto, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('Home', x0 + 106, y0 + h - 59);
+    ctx.fillText('Home', x0 + 104, y0 + h - 59);
     ctx.fillStyle = t2;
     ctx.fillText('Charge', x0 + w / 2 + 12, y0 + h - 59);
-    ctx.fillText('Advanced', x0 + w - 106, y0 + h - 59);
+    ctx.fillText('Advanced', x0 + w - 104, y0 + h - 59);
     ctx.textAlign = 'left';
     ctx.restore();
 
